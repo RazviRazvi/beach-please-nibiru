@@ -1,0 +1,15 @@
+# Dependencies & build caches (prebuilt plug-and-play bundles live in app/ and admin/site/)
+**/node_modules/
+**/dist/
+source/banda-crew/release/
+**/__pycache__/
+*.pyc
+*.tsbuildinfo
+
+# Local runtime state & OS noise
+admin/data/
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+*.log

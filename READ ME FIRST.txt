@@ -1,0 +1,52 @@
+Beach, Please! and NIBIRU: two festival apps and their admin panels
+
+START EVERYTHING
+  Mac:      double-click "Start on Mac.command"
+  Windows:  double-click "Start on Windows.bat"
+  Or run:   node start.mjs
+
+It needs Node.js 20 or newer (nodejs.org). There is nothing else to install, and it works offline.
+If a Mac blocks the file, open Terminal in this folder and run: node start.mjs
+
+  Beach, Please! app           http://localhost:5190/
+  NIBIRU app                  http://localhost:5190/?app=nibiru
+  Beach, Please! admin panel   http://localhost:5180/#/bp/vision
+  NIBIRU admin panel          http://localhost:5180/#/nb/vision
+
+JUST THE APPS
+  Double-click "Beach Please app.html" or "NIBIRU app.html". No Node.js needed.
+  Keep app/ whole: banda.html needs the folders and offline-files.js next to it (the 3D maps and the onboarding videos).
+  "Report a problem" only reaches the admin panel while everything is started as above, on the same computer.
+
+BEFORE YOU SHARE IT
+  - This is a demo. Users, sales and most reports in the admin panel are made up, and it has no login.
+  - "Call 112" explains 112 but does not dial.
+  - The prizes are proposals. Prices were read on nibiru.net on 12 December 2026 and change over time.
+  - The festivals approved the use of their logos. Artist pictures and some photos are still not cleared: ask before putting this online.
+
+IN THIS VERSION
+  The V11 app, with two things from the Crew, Please! build:
+  - The Map tab is the 3D festival map: Beach, Please! and NIBIRU each have their own (NIBIRU: the 171 places of nibiru.net/harta),
+    with search, categories, GPS and place sheets.
+  - The onboarding: first launch (wristband scan, interests, your night as a story) and the Discover tour (personality
+    questions, meet IRL safely, consent). It comes after the opening splash.
+  - New: NIBIRU has its own onboarding, in pink, on the 2027 season (74 nights on the Promenade, Center Stage, the Arena
+    festivals, the Ferris Wheel). Opening the NIBIRU app as a guest starts it.
+  - Repaired on 12 December 2026:
+    the Map has its header back; every "show on the map" button opens the place on the 3D map, with "Show the way";
+    the onboarding has no pills and uses the app's real sets, people and maps; both maps keep working without signal
+    (opened once through the links above, not from a double-clicked file).
+  - Meetups: a meeting point agreed in a chat is pinned on the map and gets its own beacon light. The people meeting hold up the
+    same color. Two meetups that are on at the same time never get the same light on one phone; between phones the computer
+    running "Start" hands the lights out (admin/beacons.mjs). There are 22 lights; if all are in use, one may repeat at another meeting place.
+
+WHAT'S INSIDE
+  app/      both apps: banda.html, plus the map, 3D and onboarding files it loads
+  admin/    both admin panels, ready to run
+  source/   the code, for developers
+    banda-crew/        builds app/: V11's scripts + the 3D maps + the onboardings ("npm install", then "npm run build:banda"; "npm run dev" to work on it)
+    artist-filters/    everything added to the app in V11. "python3 build.py" rebuilds source/mockups/banda_v11_festival_mockup.html
+    rebuild.sh         runs all the steps at once, from artist-filters/ to app/
+    mockups/           the V10 mockup the build starts from
+    admin-dashboard/   the admin panel ("npm start")
+    banda-app/         the earlier app with the Artist Studio, for fan clips and artist videos ("npm install", then "npm run dev")

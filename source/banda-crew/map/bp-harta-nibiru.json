@@ -1,0 +1,3052 @@
+{
+ "festival": "Beach, Please! - Nibiru, Costinesti",
+ "source": "Official Beach, Please! festival map (Instagram @beachplease, 'Official map', + beach-please.ro site map)",
+ "coords": "pos_m: metres, x = east, y = north, origin = centre of the festival site; px: pixel on renders/bp-nibiru-harta-sus.png",
+ "render_topdown": {
+  "file": "renders/bp-nibiru-harta-sus.png",
+  "width": 3000,
+  "height": 2400,
+  "metres_per_px": 0.2333
+ },
+ "outline_m": [
+  [
+   -274.2,
+   209.1
+  ],
+  [
+   -223.3,
+   203.7
+  ],
+  [
+   -173.8,
+   203.8
+  ],
+  [
+   -135.3,
+   222.6
+  ],
+  [
+   -82.2,
+   193.6
+  ],
+  [
+   -45.4,
+   177.4
+  ],
+  [
+   38.9,
+   156.7
+  ],
+  [
+   113.3,
+   161.2
+  ],
+  [
+   178.1,
+   171.1
+  ],
+  [
+   247.0,
+   170.4
+  ],
+  [
+   279.7,
+   154.9
+  ],
+  [
+   287.2,
+   115.8
+  ],
+  [
+   279.6,
+   86.2
+  ],
+  [
+   260.6,
+   36.9
+  ],
+  [
+   243.9,
+   21.3
+  ],
+  [
+   230.4,
+   -12.9
+  ],
+  [
+   229.3,
+   -59.1
+  ],
+  [
+   230.7,
+   -111.9
+  ],
+  [
+   243.9,
+   -175.4
+  ],
+  [
+   249.4,
+   -205.3
+  ],
+  [
+   181.8,
+   -231.5
+  ],
+  [
+   107.5,
+   -216.8
+  ],
+  [
+   62.8,
+   -199.9
+  ],
+  [
+   -48.7,
+   -197.4
+  ],
+  [
+   -85.6,
+   -210.2
+  ],
+  [
+   -204.2,
+   -238.6
+  ],
+  [
+   -245.7,
+   -239.5
+  ],
+  [
+   -277.3,
+   -164.1
+  ],
+  [
+   -280.4,
+   -150.1
+  ],
+  [
+   -285.2,
+   -98.6
+  ],
+  [
+   -280.0,
+   -43.2
+  ],
+  [
+   -278.6,
+   22.1
+  ],
+  [
+   -273.2,
+   96.6
+  ],
+  [
+   -271.3,
+   150.7
+  ]
+ ],
+ "entrances": [
+  {
+   "name": "Intrare principala (Fast Lane)",
+   "pos_m": [
+    -274.7,
+    210.4
+   ],
+   "px": [
+    190,
+    326
+   ]
+  },
+  {
+   "name": "Intrare sud-est (Fast Lane)",
+   "pos_m": [
+    249.6,
+    -209.7
+   ],
+   "px": [
+    2437,
+    2127
+   ]
+  }
+ ],
+ "stages": {
+  "A": {
+   "name": "Beach, Please! Stage",
+   "c": [
+    -151.3,
+    -172.4
+   ],
+   "yaw": -0.09424777960769382,
+   "w": 163.5,
+   "d": 32.0,
+   "runway_tip": [
+    -154.0,
+    -112.5
+   ],
+   "px": [
+    719,
+    1967
+   ]
+  },
+  "B": {
+   "name": "Essence Stage",
+   "c": [
+    218.8,
+    135.0
+   ],
+   "yaw": -0.5550147021341967,
+   "w": 67.5,
+   "d": 24.9,
+   "px": [
+    2305,
+    650
+   ]
+  },
+  "C": {
+   "name": "Nibiru Arena",
+   "c": [
+    22.0,
+    -182.9
+   ],
+   "yaw": -0.03141592653589792,
+   "w": 127.9,
+   "d": 28.4,
+   "px": [
+    1461,
+    2012
+   ]
+  },
+  "D": {
+   "name": "The Fool Stand-Up Comedy",
+   "c": [
+    105.3,
+    -53.8
+   ],
+   "yaw": 0.10821041362364847,
+   "w": 35.5,
+   "d": 21.3,
+   "px": [
+    1818,
+    1459
+   ]
+  }
+ },
+ "points": [
+  {
+   "kind": "stage",
+   "kind_ro": "Scena",
+   "marker": "A",
+   "name": "Beach, Please! Stage",
+   "pos_m": [
+    -154.0,
+    -112.5
+   ],
+   "px": [
+    707,
+    1710
+   ]
+  },
+  {
+   "kind": "stage",
+   "kind_ro": "Scena",
+   "marker": "B",
+   "name": "Essence Stage",
+   "pos_m": [
+    193.8,
+    122.7
+   ],
+   "px": [
+    2198,
+    702
+   ]
+  },
+  {
+   "kind": "stage",
+   "kind_ro": "Scena",
+   "marker": "C",
+   "name": "Nibiru Arena",
+   "pos_m": [
+    22.1,
+    -183.3
+   ],
+   "px": [
+    1462,
+    2014
+   ]
+  },
+  {
+   "kind": "stage",
+   "kind_ro": "Scena",
+   "marker": "D",
+   "name": "The Fool Stand-Up Comedy",
+   "pos_m": [
+    105.3,
+    -53.8
+   ],
+   "px": [
+    1818,
+    1459
+   ]
+  },
+  {
+   "kind": "music",
+   "kind_ro": "Music spot",
+   "marker": "R",
+   "name": "Domeniile Mitroi",
+   "pos_m": [
+    -83.9,
+    146.7
+   ],
+   "px": [
+    1008,
+    599
+   ]
+  },
+  {
+   "kind": "music",
+   "kind_ro": "Music spot",
+   "marker": "S",
+   "name": "The Bus",
+   "pos_m": [
+    -124.2,
+    32.8
+   ],
+   "px": [
+    835,
+    1088
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "E",
+   "name": "Hype Play",
+   "pos_m": [
+    149.3,
+    -95.6
+   ],
+   "px": [
+    2007,
+    1638
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "F",
+   "name": "Amusement Park",
+   "pos_m": [
+    -134.6,
+    168.5
+   ],
+   "px": [
+    790,
+    506
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "G",
+   "name": "Dinner in the Sky",
+   "pos_m": [
+    -214.0,
+    81.5
+   ],
+   "px": [
+    450,
+    879
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "H",
+   "name": "Ferris Wheel",
+   "pos_m": [
+    -149.7,
+    68.9
+   ],
+   "px": [
+    726,
+    933
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "I",
+   "name": "Nibiru Space Theatre",
+   "pos_m": [
+    97.9,
+    6.5
+   ],
+   "px": [
+    1787,
+    1200
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "J",
+   "name": "Lidl Tower",
+   "pos_m": [
+    -41.5,
+    -21.0
+   ],
+   "px": [
+    1189,
+    1318
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "K",
+   "name": "Internet Cafe: Aryo Gaming",
+   "pos_m": [
+    146.7,
+    14.6
+   ],
+   "px": [
+    1996,
+    1166
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "L",
+   "name": "Soundwaves Tattoo",
+   "pos_m": [
+    166.6,
+    1.7
+   ],
+   "px": [
+    2081,
+    1221
+   ]
+  },
+  {
+   "kind": "sport",
+   "kind_ro": "Sport",
+   "marker": "N",
+   "name": "Basket Court by BT",
+   "pos_m": [
+    -61.6,
+    81.9
+   ],
+   "px": [
+    1103,
+    877
+   ]
+  },
+  {
+   "kind": "sport",
+   "kind_ro": "Sport",
+   "marker": "O",
+   "name": "Padel Courts by Lidl",
+   "pos_m": [
+    -32.5,
+    85.2
+   ],
+   "px": [
+    1228,
+    863
+   ]
+  },
+  {
+   "kind": "sport",
+   "kind_ro": "Sport",
+   "marker": "P",
+   "name": "Roller Rink by Energy Games",
+   "pos_m": [
+    -218.3,
+    29.6
+   ],
+   "px": [
+    432,
+    1101
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "A",
+   "name": "Lidl",
+   "pos_m": [
+    -107.7,
+    45.1
+   ],
+   "px": [
+    906,
+    1035
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "B",
+   "name": "Lidl Store",
+   "pos_m": [
+    232.8,
+    74.6
+   ],
+   "px": [
+    2365,
+    908
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "C",
+   "name": "Coca Cola",
+   "pos_m": [
+    -196.7,
+    45.7
+   ],
+   "px": [
+    524,
+    1032
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "D",
+   "name": "BT",
+   "pos_m": [
+    -154.6,
+    45.9
+   ],
+   "px": [
+    705,
+    1031
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "E",
+   "name": "eMAG",
+   "pos_m": [
+    -150.3,
+    94.0
+   ],
+   "px": [
+    723,
+    825
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "E",
+   "name": "eMAG",
+   "pos_m": [
+    -60.2,
+    36.8
+   ],
+   "px": [
+    1109,
+    1070
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "F",
+   "name": "Essence",
+   "pos_m": [
+    -155.6,
+    82.1
+   ],
+   "px": [
+    700,
+    876
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "G",
+   "name": "GLO Hilo Join the Circle",
+   "pos_m": [
+    -35.2,
+    -109.6
+   ],
+   "px": [
+    1216,
+    1698
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "H",
+   "name": "Sprite",
+   "pos_m": [
+    -140.5,
+    85.1
+   ],
+   "px": [
+    765,
+    863
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "I",
+   "name": "Bump App",
+   "pos_m": [
+    -125.9,
+    88.4
+   ],
+   "px": [
+    828,
+    849
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "J",
+   "name": "Henkel",
+   "pos_m": [
+    -113.8,
+    80.0
+   ],
+   "px": [
+    879,
+    885
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "K",
+   "name": "Takis",
+   "pos_m": [
+    -132.7,
+    68.2
+   ],
+   "px": [
+    798,
+    936
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "L",
+   "name": "ASAP Romania",
+   "pos_m": [
+    -118.3,
+    64.1
+   ],
+   "px": [
+    860,
+    953
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "M",
+   "name": "Bumbu",
+   "pos_m": [
+    -104.2,
+    68.9
+   ],
+   "px": [
+    921,
+    933
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "N",
+   "name": "OPPO",
+   "pos_m": [
+    -89.2,
+    67.3
+   ],
+   "px": [
+    985,
+    940
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "O",
+   "name": "Velo",
+   "pos_m": [
+    -105.5,
+    98.1
+   ],
+   "px": [
+    915,
+    808
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "P",
+   "name": "Head & Shoulders + Old Spice",
+   "pos_m": [
+    -91.1,
+    89.1
+   ],
+   "px": [
+    977,
+    846
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "Q",
+   "name": "Jagermeister",
+   "pos_m": [
+    -32.4,
+    2.6
+   ],
+   "px": [
+    1228,
+    1217
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "R",
+   "name": "Tuborg",
+   "pos_m": [
+    -45.8,
+    0.2
+   ],
+   "px": [
+    1171,
+    1227
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "S",
+   "name": "Hama",
+   "pos_m": [
+    -29.9,
+    -11.7
+   ],
+   "px": [
+    1239,
+    1278
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "T",
+   "name": "Red Bull",
+   "pos_m": [
+    -136.1,
+    111.6
+   ],
+   "px": [
+    784,
+    750
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "T",
+   "name": "Red Bull",
+   "pos_m": [
+    -31.9,
+    -40.6
+   ],
+   "px": [
+    1230,
+    1402
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "T",
+   "name": "Red Bull",
+   "pos_m": [
+    215.3,
+    -21.4
+   ],
+   "px": [
+    2290,
+    1320
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "U",
+   "name": "Kent",
+   "pos_m": [
+    85.4,
+    -7.4
+   ],
+   "px": [
+    1733,
+    1260
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "V",
+   "name": "Promotors",
+   "pos_m": [
+    108.9,
+    62.0
+   ],
+   "px": [
+    1834,
+    962
+   ]
+  },
+  {
+   "kind": "partner",
+   "kind_ro": "Partener",
+   "marker": "W",
+   "name": "Taco Bell",
+   "pos_m": [
+    223.2,
+    14.3
+   ],
+   "px": [
+    2324,
+    1167
+   ]
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "entrance",
+   "name": "Intrare",
+   "pos_m": [
+    -274.7,
+    210.4
+   ],
+   "px": [
+    190,
+    326
+   ],
+   "facility": "entrance"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "checkin",
+   "name": "Check-in / Fast Lane",
+   "pos_m": [
+    -225.4,
+    174.9
+   ],
+   "px": [
+    401,
+    479
+   ],
+   "facility": "checkin"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "mai",
+   "name": "MAI (Politie)",
+   "pos_m": [
+    -178.8,
+    154.5
+   ],
+   "px": [
+    601,
+    566
+   ],
+   "facility": "mai"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "atm",
+   "name": "ATM",
+   "pos_m": [
+    -157.0,
+    150.5
+   ],
+   "px": [
+    694,
+    583
+   ],
+   "facility": "atm"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "wc",
+   "name": "Toalete",
+   "pos_m": [
+    -263.9,
+    121.6
+   ],
+   "px": [
+    236,
+    707
+   ],
+   "facility": "wc"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "wc",
+   "name": "Toalete",
+   "pos_m": [
+    115.3,
+    146.4
+   ],
+   "px": [
+    1861,
+    601
+   ],
+   "facility": "wc"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "wc",
+   "name": "Toalete",
+   "pos_m": [
+    78.6,
+    -117.5
+   ],
+   "px": [
+    1704,
+    1732
+   ],
+   "facility": "wc"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "hospital",
+   "name": "Spital",
+   "pos_m": [
+    -253.5,
+    54.8
+   ],
+   "px": [
+    281,
+    993
+   ],
+   "facility": "hospital"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -211.1,
+    186.1
+   ],
+   "px": [
+    462,
+    431
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -203.7,
+    187.0
+   ],
+   "px": [
+    494,
+    427
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -196.3,
+    188.0
+   ],
+   "px": [
+    526,
+    422
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -189.2,
+    188.8
+   ],
+   "px": [
+    556,
+    419
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    99.0,
+    122.5
+   ],
+   "px": [
+    1791,
+    703
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    106.9,
+    123.3
+   ],
+   "px": [
+    1825,
+    700
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    114.9,
+    124.2
+   ],
+   "px": [
+    1860,
+    696
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    122.8,
+    125.1
+   ],
+   "px": [
+    1893,
+    692
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -26.4,
+    -51.3
+   ],
+   "px": [
+    1254,
+    1448
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    -25.5,
+    -58.4
+   ],
+   "px": [
+    1258,
+    1478
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    213.1,
+    39.4
+   ],
+   "px": [
+    2280,
+    1059
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    195.8,
+    -87.3
+   ],
+   "px": [
+    2206,
+    1602
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    197.5,
+    -97.9
+   ],
+   "px": [
+    2214,
+    1648
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    200.1,
+    -113.9
+   ],
+   "px": [
+    2225,
+    1716
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "topup",
+   "name": "Top-up",
+   "pos_m": [
+    201.6,
+    -122.9
+   ],
+   "px": [
+    2231,
+    1755
+   ],
+   "facility": "topup"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "deposit",
+   "name": "Sistem garantie-returnare",
+   "pos_m": [
+    -25.9,
+    -66.7
+   ],
+   "px": [
+    1256,
+    1514
+   ],
+   "facility": "deposit"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "deposit",
+   "name": "Sistem garantie-returnare",
+   "pos_m": [
+    223.7,
+    56.4
+   ],
+   "px": [
+    2326,
+    986
+   ],
+   "facility": "deposit"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "deposit",
+   "name": "Sistem garantie-returnare",
+   "pos_m": [
+    264.7,
+    51.2
+   ],
+   "px": [
+    2502,
+    1009
+   ],
+   "facility": "deposit"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "deposit",
+   "name": "Sistem garantie-returnare",
+   "pos_m": [
+    216.2,
+    -96.2
+   ],
+   "px": [
+    2294,
+    1640
+   ],
+   "facility": "deposit"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "info",
+   "name": "Info",
+   "pos_m": [
+    211.1,
+    29.8
+   ],
+   "px": [
+    2272,
+    1100
+   ],
+   "facility": "info"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "tickets",
+   "name": "Bilete",
+   "pos_m": [
+    219.5,
+    26.7
+   ],
+   "px": [
+    2308,
+    1114
+   ],
+   "facility": "tickets"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "tickets",
+   "name": "Bilete",
+   "pos_m": [
+    218.0,
+    -102.8
+   ],
+   "px": [
+    2301,
+    1669
+   ],
+   "facility": "tickets"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "atm",
+   "name": "ATM",
+   "pos_m": [
+    206.9,
+    -135.0
+   ],
+   "px": [
+    2254,
+    1807
+   ],
+   "facility": "atm"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "mai",
+   "name": "MAI (Politie)",
+   "pos_m": [
+    220.6,
+    -168.7
+   ],
+   "px": [
+    2313,
+    1951
+   ],
+   "facility": "mai"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "checkin",
+   "name": "Check-in / Fast Lane",
+   "pos_m": [
+    192.3,
+    -166.1
+   ],
+   "px": [
+    2191,
+    1940
+   ],
+   "facility": "checkin"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "sexshop",
+   "name": "Sex shop by Love Beach",
+   "pos_m": [
+    139.5,
+    -37.9
+   ],
+   "px": [
+    1965,
+    1391
+   ],
+   "facility": "sexshop"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "vip",
+   "name": "Zona VIP",
+   "pos_m": [
+    -233.2,
+    -37.3
+   ],
+   "px": [
+    368,
+    1388
+   ],
+   "facility": "vip"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "vip",
+   "name": "Zona VIP",
+   "pos_m": [
+    -37.6,
+    -135.3
+   ],
+   "px": [
+    1206,
+    1808
+   ],
+   "facility": "vip"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "vip",
+   "name": "Zona VIP",
+   "pos_m": [
+    73.4,
+    -136.5
+   ],
+   "px": [
+    1682,
+    1813
+   ],
+   "facility": "vip"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -112.3,
+    168.0
+   ],
+   "px": [
+    886,
+    508
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -90.1,
+    155.6
+   ],
+   "px": [
+    981,
+    561
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -69.3,
+    148.4
+   ],
+   "px": [
+    1070,
+    592
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    141.8,
+    119.9
+   ],
+   "px": [
+    1975,
+    714
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -75.7,
+    38.2
+   ],
+   "px": [
+    1043,
+    1064
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -34.9,
+    13.5
+   ],
+   "px": [
+    1218,
+    1170
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -213.1,
+    -25.6
+   ],
+   "px": [
+    454,
+    1338
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -213.0,
+    -45.6
+   ],
+   "px": [
+    454,
+    1424
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -44.1,
+    -53.7
+   ],
+   "px": [
+    1178,
+    1458
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    197.7,
+    63.4
+   ],
+   "px": [
+    2214,
+    956
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    128.2,
+    43.5
+   ],
+   "px": [
+    1917,
+    1042
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    168.5,
+    -16.4
+   ],
+   "px": [
+    2089,
+    1298
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    97.1,
+    -44.9
+   ],
+   "px": [
+    1783,
+    1421
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    153.2,
+    -43.4
+   ],
+   "px": [
+    2024,
+    1414
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -28.1,
+    -94.0
+   ],
+   "px": [
+    1247,
+    1631
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    -28.1,
+    -146.2
+   ],
+   "px": [
+    1247,
+    1855
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    67.8,
+    -149.6
+   ],
+   "px": [
+    1658,
+    1869
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "fac",
+   "kind_ro": "Facilitate",
+   "marker": "bar",
+   "name": "Bar",
+   "pos_m": [
+    212.7,
+    -61.0
+   ],
+   "px": [
+    2279,
+    1490
+   ],
+   "facility": "bar"
+  },
+  {
+   "kind": "music",
+   "kind_ro": "Music spot",
+   "marker": "Q",
+   "name": "Eclipse Music Spot",
+   "pos_m": [
+    30.9,
+    58.2
+   ],
+   "px": [
+    1500,
+    979
+   ]
+  },
+  {
+   "kind": "exp",
+   "kind_ro": "Experienta",
+   "marker": "M",
+   "name": "Afro Braids by Nazra",
+   "pos_m": [
+    71.6,
+    38.0
+   ],
+   "px": [
+    1674,
+    1065
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "40",
+   "name": "Galactic Popcorn",
+   "pos_m": [
+    -130.7,
+    142.0
+   ],
+   "px": [
+    807,
+    620
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "1",
+   "name": "American Ice Cream",
+   "pos_m": [
+    -110.2,
+    102.2
+   ],
+   "px": [
+    895,
+    790
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "2",
+   "name": "Eat Here Donuts",
+   "pos_m": [
+    -103.5,
+    102.7
+   ],
+   "px": [
+    924,
+    788
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "3",
+   "name": "Famous Waffles",
+   "pos_m": [
+    -95.4,
+    105.5
+   ],
+   "px": [
+    958,
+    776
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "4",
+   "name": "Pizza Vibe",
+   "pos_m": [
+    -48.9,
+    145.2
+   ],
+   "px": [
+    1158,
+    606
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "5",
+   "name": "Nikos Greek Taverna",
+   "pos_m": [
+    -37.5,
+    145.0
+   ],
+   "px": [
+    1206,
+    607
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "6",
+   "name": "Burgr Factory",
+   "pos_m": [
+    -22.5,
+    145.4
+   ],
+   "px": [
+    1271,
+    605
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "7",
+   "name": "August Rumenit",
+   "pos_m": [
+    5.3,
+    145.8
+   ],
+   "px": [
+    1390,
+    603
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "8",
+   "name": "Splendid Chicken",
+   "pos_m": [
+    18.6,
+    146.0
+   ],
+   "px": [
+    1447,
+    602
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "9",
+   "name": "Cartofisserie",
+   "pos_m": [
+    32.6,
+    145.4
+   ],
+   "px": [
+    1507,
+    605
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "10",
+   "name": "La Mici",
+   "pos_m": [
+    47.1,
+    145.5
+   ],
+   "px": [
+    1569,
+    605
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "11",
+   "name": "Treevi & Bao House",
+   "pos_m": [
+    64.7,
+    145.8
+   ],
+   "px": [
+    1644,
+    603
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "12",
+   "name": "The Food Story",
+   "pos_m": [
+    80.3,
+    146.0
+   ],
+   "px": [
+    1711,
+    602
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "13",
+   "name": "Sea You Noodles",
+   "pos_m": [
+    94.3,
+    146.3
+   ],
+   "px": [
+    1771,
+    601
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "14",
+   "name": "Dominos",
+   "pos_m": [
+    -39.7,
+    103.5
+   ],
+   "px": [
+    1197,
+    785
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "15",
+   "name": "Trenta Pizza",
+   "pos_m": [
+    -0.1,
+    108.9
+   ],
+   "px": [
+    1367,
+    761
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "16",
+   "name": "Shaormeria Baneasa",
+   "pos_m": [
+    18.1,
+    105.1
+   ],
+   "px": [
+    1445,
+    778
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "17",
+   "name": "Pizza Mafia",
+   "pos_m": [
+    -33.5,
+    63.4
+   ],
+   "px": [
+    1224,
+    956
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "18",
+   "name": "Burgerini",
+   "pos_m": [
+    39.0,
+    75.3
+   ],
+   "px": [
+    1534,
+    905
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "19",
+   "name": "Dabo",
+   "pos_m": [
+    48.2,
+    78.2
+   ],
+   "px": [
+    1574,
+    893
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "20",
+   "name": "KFC",
+   "pos_m": [
+    58.4,
+    70.7
+   ],
+   "px": [
+    1617,
+    925
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "21",
+   "name": "Taco Bell",
+   "pos_m": [
+    75.9,
+    72.7
+   ],
+   "px": [
+    1692,
+    917
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "3",
+   "name": "Famous Waffles",
+   "pos_m": [
+    89.2,
+    87.1
+   ],
+   "px": [
+    1749,
+    855
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "22",
+   "name": "Cannoleria",
+   "pos_m": [
+    101.4,
+    84.1
+   ],
+   "px": [
+    1802,
+    868
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "23",
+   "name": "Macaroni",
+   "pos_m": [
+    108.3,
+    78.6
+   ],
+   "px": [
+    1831,
+    891
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "24",
+   "name": "Reina",
+   "pos_m": [
+    120.5,
+    76.0
+   ],
+   "px": [
+    1884,
+    902
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "25",
+   "name": "Bulevard Doner",
+   "pos_m": [
+    122.4,
+    64.1
+   ],
+   "px": [
+    1892,
+    953
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "26",
+   "name": "Texas BBQ",
+   "pos_m": [
+    131.8,
+    62.3
+   ],
+   "px": [
+    1932,
+    961
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "1",
+   "name": "American Ice Cream",
+   "pos_m": [
+    139.2,
+    52.2
+   ],
+   "px": [
+    1964,
+    1004
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "27",
+   "name": "Meat Inc",
+   "pos_m": [
+    142.1,
+    40.8
+   ],
+   "px": [
+    1976,
+    1053
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "28",
+   "name": "Panadrino",
+   "pos_m": [
+    148.4,
+    34.7
+   ],
+   "px": [
+    2003,
+    1079
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "29",
+   "name": "Vafe Obraznice",
+   "pos_m": [
+    131.2,
+    25.4
+   ],
+   "px": [
+    1929,
+    1119
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "30",
+   "name": "Pure Vibe",
+   "pos_m": [
+    139.4,
+    27.5
+   ],
+   "px": [
+    1965,
+    1110
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "31",
+   "name": "Pokka Churros",
+   "pos_m": [
+    155.2,
+    27.4
+   ],
+   "px": [
+    2032,
+    1111
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "2",
+   "name": "Eat Here Donuts",
+   "pos_m": [
+    157.6,
+    17.4
+   ],
+   "px": [
+    2043,
+    1154
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "32",
+   "name": "Buzz Over",
+   "pos_m": [
+    141.8,
+    3.6
+   ],
+   "px": [
+    1975,
+    1213
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "33",
+   "name": "Ruby",
+   "pos_m": [
+    142.1,
+    -3.8
+   ],
+   "px": [
+    1976,
+    1244
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "34",
+   "name": "Kranz",
+   "pos_m": [
+    148.1,
+    9.0
+   ],
+   "px": [
+    2002,
+    1190
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "35",
+   "name": "Lotto",
+   "pos_m": [
+    156.8,
+    -2.3
+   ],
+   "px": [
+    2039,
+    1238
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "36",
+   "name": "Dooz",
+   "pos_m": [
+    149.2,
+    -19.8
+   ],
+   "px": [
+    2007,
+    1313
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "37",
+   "name": "Vitium Burgers",
+   "pos_m": [
+    131.9,
+    -21.8
+   ],
+   "px": [
+    1932,
+    1322
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "38",
+   "name": "Boutique Sweet",
+   "pos_m": [
+    122.1,
+    -27.0
+   ],
+   "px": [
+    1890,
+    1344
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "39",
+   "name": "La Balci",
+   "pos_m": [
+    124.6,
+    -34.4
+   ],
+   "px": [
+    1901,
+    1376
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "41",
+   "name": "Japanos",
+   "pos_m": [
+    3.0,
+    34.7
+   ],
+   "px": [
+    1380,
+    1079
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "42",
+   "name": "Gold Baklava",
+   "pos_m": [
+    6.8,
+    28.6
+   ],
+   "px": [
+    1396,
+    1106
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "43",
+   "name": "Sombrero",
+   "pos_m": [
+    14.3,
+    32.2
+   ],
+   "px": [
+    1428,
+    1090
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "44",
+   "name": "Ikaria",
+   "pos_m": [
+    52.4,
+    31.9
+   ],
+   "px": [
+    1592,
+    1091
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "45",
+   "name": "Le Jambon",
+   "pos_m": [
+    61.2,
+    31.3
+   ],
+   "px": [
+    1629,
+    1094
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "46",
+   "name": "Transalpina",
+   "pos_m": [
+    68.0,
+    31.3
+   ],
+   "px": [
+    1659,
+    1094
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "47",
+   "name": "Krust",
+   "pos_m": [
+    74.9,
+    28.2
+   ],
+   "px": [
+    1688,
+    1107
+   ]
+  },
+  {
+   "kind": "food",
+   "kind_ro": "Mancare",
+   "marker": "48",
+   "name": "Plescavita",
+   "pos_m": [
+    -36.4,
+    92.0
+   ],
+   "px": [
+    1211,
+    834
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "49",
+   "name": "5 To Go",
+   "pos_m": [
+    26.3,
+    73.8
+   ],
+   "px": [
+    1480,
+    912
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "49",
+   "name": "5 To Go",
+   "pos_m": [
+    94.5,
+    81.2
+   ],
+   "px": [
+    1772,
+    880
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "49",
+   "name": "5 To Go",
+   "pos_m": [
+    -6.2,
+    33.0
+   ],
+   "px": [
+    1341,
+    1087
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "50",
+   "name": "Pick Up Coffee",
+   "pos_m": [
+    130.9,
+    17.8
+   ],
+   "px": [
+    1928,
+    1152
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "51",
+   "name": "Tanz",
+   "pos_m": [
+    77.7,
+    61.8
+   ],
+   "px": [
+    1700,
+    963
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "52",
+   "name": "Kaf",
+   "pos_m": [
+    -69.7,
+    101.8
+   ],
+   "px": [
+    1068,
+    792
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "53",
+   "name": "Daiana Dines Store",
+   "pos_m": [
+    87.7,
+    78.4
+   ],
+   "px": [
+    1743,
+    892
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "54",
+   "name": "Book Zone + Coffee",
+   "pos_m": [
+    -2.0,
+    94.4
+   ],
+   "px": [
+    1359,
+    824
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "55",
+   "name": "Domeniile Ostrov",
+   "pos_m": [
+    16.0,
+    41.3
+   ],
+   "px": [
+    1436,
+    1051
+   ]
+  },
+  {
+   "kind": "cafe",
+   "kind_ro": "Cafe / Bar",
+   "marker": "56",
+   "name": "Altos Bar",
+   "pos_m": [
+    26.8,
+    64.1
+   ],
+   "px": [
+    1482,
+    953
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "1",
+   "name": "Porc",
+   "pos_m": [
+    -27.4,
+    101.9
+   ],
+   "px": [
+    1250,
+    791
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "2",
+   "name": "Bogas",
+   "pos_m": [
+    -52.0,
+    62.2
+   ],
+   "px": [
+    1144,
+    962
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "3",
+   "name": "Neovista",
+   "pos_m": [
+    97.9,
+    70.6
+   ],
+   "px": [
+    1787,
+    926
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "4",
+   "name": "Made by Society",
+   "pos_m": [
+    158.5,
+    -22.4
+   ],
+   "px": [
+    2046,
+    1324
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "5",
+   "name": "Noriel",
+   "pos_m": [
+    207.6,
+    -32.4
+   ],
+   "px": [
+    2257,
+    1367
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "6",
+   "name": "Young Rich White",
+   "pos_m": [
+    0.2,
+    43.3
+   ],
+   "px": [
+    1368,
+    1043
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "7",
+   "name": "Ice Concept",
+   "pos_m": [
+    8.1,
+    43.3
+   ],
+   "px": [
+    1402,
+    1043
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "8",
+   "name": "Eau Dubai",
+   "pos_m": [
+    21.2,
+    45.3
+   ],
+   "px": [
+    1458,
+    1034
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "9",
+   "name": "Flash Art",
+   "pos_m": [
+    26.4,
+    45.4
+   ],
+   "px": [
+    1480,
+    1034
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "10",
+   "name": "Secret Fashion Society",
+   "pos_m": [
+    31.7,
+    45.0
+   ],
+   "px": [
+    1503,
+    1035
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "11",
+   "name": "Nibiru Merch Store",
+   "pos_m": [
+    37.3,
+    45.1
+   ],
+   "px": [
+    1527,
+    1035
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "12",
+   "name": "Modish",
+   "pos_m": [
+    44.7,
+    39.2
+   ],
+   "px": [
+    1559,
+    1060
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "13",
+   "name": "Lainer",
+   "pos_m": [
+    49.0,
+    46.0
+   ],
+   "px": [
+    1577,
+    1031
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "14",
+   "name": "FDA",
+   "pos_m": [
+    52.0,
+    39.2
+   ],
+   "px": [
+    1590,
+    1060
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "15",
+   "name": "Party Shop",
+   "pos_m": [
+    56.2,
+    46.1
+   ],
+   "px": [
+    1608,
+    1031
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "16",
+   "name": "Urban Brands",
+   "pos_m": [
+    61.8,
+    45.8
+   ],
+   "px": [
+    1632,
+    1032
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "17",
+   "name": "Maws Shop",
+   "pos_m": [
+    64.6,
+    38.7
+   ],
+   "px": [
+    1644,
+    1062
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "18",
+   "name": "Waves",
+   "pos_m": [
+    79.2,
+    40.2
+   ],
+   "px": [
+    1707,
+    1056
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "19",
+   "name": "Girl Code",
+   "pos_m": [
+    86.1,
+    40.2
+   ],
+   "px": [
+    1736,
+    1056
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "20",
+   "name": "Hamza",
+   "pos_m": [
+    85.9,
+    61.4
+   ],
+   "px": [
+    1735,
+    965
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "21",
+   "name": "Kamalion",
+   "pos_m": [
+    64.7,
+    60.3
+   ],
+   "px": [
+    1644,
+    970
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "22",
+   "name": "Dahlia",
+   "pos_m": [
+    57.9,
+    59.9
+   ],
+   "px": [
+    1615,
+    971
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "23",
+   "name": "Art Area",
+   "pos_m": [
+    51.5,
+    60.3
+   ],
+   "px": [
+    1588,
+    970
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "24",
+   "name": "Southside",
+   "pos_m": [
+    45.3,
+    63.5
+   ],
+   "px": [
+    1561,
+    956
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "25",
+   "name": "Barner",
+   "pos_m": [
+    38.5,
+    60.0
+   ],
+   "px": [
+    1532,
+    971
+   ]
+  },
+  {
+   "kind": "fashion",
+   "kind_ro": "Fashion",
+   "marker": "26",
+   "name": "Grim",
+   "pos_m": [
+    36.2,
+    54.7
+   ],
+   "px": [
+    1522,
+    994
+   ]
+  }
+ ],
+ "legend": {
+  "stages": {
+   "A": "Beach, Please! Stage",
+   "B": "Essence Stage",
+   "C": "Nibiru Arena",
+   "D": "The Fool Stand-Up Comedy"
+  },
+  "music": {
+   "Q": "Eclipse Music Spot",
+   "R": "Domeniile Mitroi",
+   "S": "The Bus"
+  },
+  "experiences": {
+   "E": "Hype Play",
+   "F": "Amusement Park",
+   "G": "Dinner in the Sky",
+   "H": "Ferris Wheel",
+   "I": "Nibiru Space Theatre",
+   "J": "Lidl Tower",
+   "K": "Internet Cafe: Aryo Gaming",
+   "L": "Soundwaves Tattoo",
+   "M": "Afro Braids by Nazra"
+  },
+  "sports": {
+   "N": "Basket Court by BT",
+   "O": "Padel Courts by Lidl",
+   "P": "Roller Rink by Energy Games"
+  },
+  "partners": {
+   "A": "Lidl",
+   "B": "Lidl Store",
+   "C": "Coca Cola",
+   "D": "BT",
+   "E": "eMAG",
+   "F": "Essence",
+   "G": "GLO Hilo Join the Circle",
+   "H": "Sprite",
+   "I": "Bump App",
+   "J": "Henkel",
+   "K": "Takis",
+   "L": "ASAP Romania",
+   "M": "Bumbu",
+   "N": "OPPO",
+   "O": "Velo",
+   "P": "Head & Shoulders + Old Spice",
+   "Q": "Jagermeister",
+   "R": "Tuborg",
+   "S": "Hama",
+   "T": "Red Bull",
+   "U": "Kent",
+   "V": "Promotors",
+   "W": "Taco Bell"
+  },
+  "food": [
+   "American Ice Cream",
+   "Eat Here Donuts",
+   "Famous Waffles",
+   "Pizza Vibe",
+   "Nikos Greek Taverna",
+   "Burgr Factory",
+   "August Rumenit",
+   "Splendid Chicken",
+   "Cartofisserie",
+   "La Mici",
+   "Treevi & Bao House",
+   "The Food Story",
+   "Sea You Noodles",
+   "Dominos",
+   "Trenta Pizza",
+   "Shaormeria Baneasa",
+   "Pizza Mafia",
+   "Burgerini",
+   "Dabo",
+   "KFC",
+   "Taco Bell",
+   "Cannoleria",
+   "Macaroni",
+   "Reina",
+   "Bulevard Doner",
+   "Texas BBQ",
+   "Meat Inc",
+   "Panadrino",
+   "Vafe Obraznice",
+   "Pure Vibe",
+   "Pokka Churros",
+   "Buzz Over",
+   "Ruby",
+   "Kranz",
+   "Lotto",
+   "Dooz",
+   "Vitium Burgers",
+   "Boutique Sweet",
+   "La Balci",
+   "Galactic Popcorn",
+   "Japanos",
+   "Gold Baklava",
+   "Sombrero",
+   "Ikaria",
+   "Le Jambon",
+   "Transalpina",
+   "Krust",
+   "Plescavita"
+  ],
+  "cafe": {
+   "49": "5 To Go",
+   "50": "Pick Up Coffee",
+   "51": "Tanz",
+   "52": "Kaf",
+   "53": "Daiana Dines Store",
+   "54": "Book Zone + Coffee",
+   "55": "Domeniile Ostrov",
+   "56": "Altos Bar"
+  },
+  "fashion": [
+   "Porc",
+   "Bogas",
+   "Neovista",
+   "Made by Society",
+   "Noriel",
+   "Young Rich White",
+   "Ice Concept",
+   "Eau Dubai",
+   "Flash Art",
+   "Secret Fashion Society",
+   "Nibiru Merch Store",
+   "Modish",
+   "Lainer",
+   "FDA",
+   "Party Shop",
+   "Urban Brands",
+   "Maws Shop",
+   "Waves",
+   "Girl Code",
+   "Hamza",
+   "Kamalion",
+   "Dahlia",
+   "Art Area",
+   "Southside",
+   "Barner",
+   "Grim"
+  ]
+ }
+}

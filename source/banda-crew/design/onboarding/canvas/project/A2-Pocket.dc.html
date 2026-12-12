@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding · The festival in your pocket</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:#F4F7F2}a:hover{color:#ffffff}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.15) translateX(-8px)}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(120px) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-120px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #050505; color: #F4F7F2; font-family: Figtree, system-ui, sans-serif">
+  <video ref="{{vid}}" src="/_blob/e2d214852c2d694f2033ddf80156b451" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2); animation: kb 12s ease-in-out infinite alternate"></video>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,.75) 0%, rgba(5,5,5,.35) 40%, rgba(5,5,5,.9) 66%, #050505 82%)"></div>
+
+  <div style="position: absolute; top: 58px; left: 20px; right: 20px; display: flex; align-items: center; gap: 6px">
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden"><span style="display: block; height: 100%; background: #00FF00; transform-origin: left; animation: fill 5s linear infinite"></span></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22)"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22)"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22)"></span>
+    <a href="A6-Welcome.dc.html" style="margin-left: 10px; font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 4px; opacity: .8">Skip</a>
+  </div>
+
+  <div style="position: absolute; top: 112px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="animation: inR .8s cubic-bezier(.2,.9,.2,1) .2s both">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 22px; background: rgba(18,20,18,.82); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -20px rgba(0,0,0,.9); animation: float 4s ease-in-out 1s infinite">
+        <span style="font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #00FF00">TONIGHT'S HEADLINER</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-family: Anton, Impact, sans-serif; font-size: 40px; line-height: 44px">NEMZZZ</span>
+            <span style="font-size: 13px; color: rgba(244,247,242,.72)">Main Stage · 23:20</span>
+          </div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: #00FF00; color: #041004; font-size: 14px; font-weight: 800; animation: pop .5s 1.2s both">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Going
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div style="animation: inL .8s cubic-bezier(.2,.9,.2,1) .45s both">
+        <div style="height: 132px; position: relative; overflow: hidden; border-radius: 22px; background: #0b1030; border: 1px solid rgba(255,255,255,.12); animation: float 5s ease-in-out 1.4s infinite">
+          <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 18px 18px"></div>
+          <div aria-hidden="true" style="position: absolute; left: 30px; top: 70px; width: 90px; height: 3px; border-top: 3px dashed #00FF00; transform: rotate(-24deg); transform-origin: left"></div>
+          <span aria-hidden="true" style="position: absolute; left: 108px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: #EE1178; animation: ping 1.6s ease-out infinite"></span>
+          <span aria-hidden="true" style="position: absolute; left: 108px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: #EE1178; border: 2px solid #fff"></span>
+          <span style="position: absolute; left: 12px; bottom: 10px; font-size: 12px; font-weight: 700">4 min walk</span>
+        </div>
+      </div>
+      <div style="animation: inR .8s cubic-bezier(.2,.9,.2,1) .7s both">
+        <div style="height: 132px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; border-radius: 22px; background: rgba(18,20,18,.82); border: 1px solid rgba(255,255,255,.12); animation: float 4.6s ease-in-out 1.8s infinite">
+          <div style="display: flex">
+            <span style="width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #52EFFF; color: #031417; font-weight: 800; font-size: 14px; border: 2px solid #121412">MI</span>
+            <span style="width: 38px; height: 38px; margin-left: -10px; border-radius: 50%; display: grid; place-items: center; background: #FFA0D1; color: #1d0612; font-weight: 800; font-size: 14px; border: 2px solid #121412">IO</span>
+            <span style="width: 38px; height: 38px; margin-left: -10px; border-radius: 50%; display: grid; place-items: center; background: #FFD84D; color: #1c1600; font-weight: 800; font-size: 14px; border: 2px solid #121412">AN</span>
+          </div>
+          <span style="font-size: 13px; line-height: 17px; font-weight: 700">Your crew is going to 3 of your sets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 54px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 48px; text-transform: uppercase; animation: fade .7s .9s both">The whole festival<br><span style="color: #00FF00">in your pocket</span></h1>
+    <p style="margin: 0; font-size: 16px; line-height: 23px; color: rgba(244,247,242,.78); animation: fade .7s 1.05s both">122 sets on three stages, the live map and your crew, in one place. Works offline when the network gives up.</p>
+    <a href="A3-Wristband.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; margin-top: 6px; border-radius: 999px; background: #00FF00; color: #041004; font-size: 17px; font-weight: 800; text-decoration: none; animation: fade .7s 1.2s both">Continue</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      vid: (el) => { if (!el) return; el.muted = true; el.loop = true; el.playsInline = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); },
+    };
+  }
+}
+</script>
+</body>
+</html>

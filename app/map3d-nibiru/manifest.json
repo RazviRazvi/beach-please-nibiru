@@ -1,0 +1,106 @@
+{
+ "near": {
+  "size": 1100.0,
+  "cx": 0.0,
+  "cy": 40.0
+ },
+ "far": {
+  "size": 4000.0,
+  "cx": 0.0,
+  "cy": 40.0
+ },
+ "up": "glTF +Y up; three (x, z) = (mapX, -mapY)",
+ "people": {
+  "file": "oameni.bin",
+  "stride": 8
+ },
+ "variant": "night",
+ "festival": "nibiru",
+ "home": [
+  60.0,
+  25.0
+ ],
+ "ground": {
+  "near": {
+   "4096": "ground-near-night-4096.webp",
+   "2048": "ground-near-night-2048.webp"
+  },
+  "far": "ground-far-night-1024.webp"
+ },
+ "models": {
+  "core": "festival-core.glb",
+  "trees": "festival-copaci.glb",
+  "surround": "festival-imprejurimi.glb"
+ },
+ "stages": {
+  "B": {
+   "c": [
+    218.8,
+    135.0
+   ],
+   "axis": [
+    0.8499,
+    -0.527
+   ],
+   "front": [
+    -0.527,
+    -0.8499
+   ],
+   "w": 67.5,
+   "d": 24.9,
+   "roof": 22.5
+  },
+  "C": {
+   "c": [
+    22.0,
+    -182.9
+   ],
+   "axis": [
+    0.9995,
+    -0.0314
+   ],
+   "front": [
+    0.0314,
+    0.9995
+   ],
+   "w": 108.7,
+   "d": 28.4,
+   "roof": 22.5
+  },
+  "S": {
+   "c": [
+    -202.8,
+    92.9
+   ],
+   "axis": [
+    0.3206,
+    0.9472
+   ],
+   "front": [
+    -0.9472,
+    0.3206
+   ],
+   "w": 14,
+   "d": 8,
+   "roof": 8.5
+  }
+ },
+ "hype": [
+  [
+   148.6,
+   -111.4
+  ],
+  [
+   136.2,
+   -99.4
+  ],
+  [
+   124.6,
+   -112.1
+  ],
+  [
+   137.6,
+   -123.4
+  ]
+ ]
+}

@@ -1,0 +1,1715 @@
+{
+"source": "nibiru.net/harta (Harta Oficială NIBIRU, OMNIS widget), read 12 Dec 2026; dummy entries dropped",
+"points": [
+{
+"name": "5 to Go",
+"cat": "coffee",
+"lat": 43.96496,
+"lng": 28.64489,
+"m": [
+101.7,
+88.6
+]
+},
+{
+"name": "5 to Go",
+"cat": "coffee",
+"lat": 43.964848,
+"lng": 28.643576,
+"m": [
+2.5,
+41.6
+]
+},
+{
+"name": "ASAP Lidl",
+"cat": "shopping",
+"lat": 43.965397,
+"lng": 28.642427,
+"m": [
+-107.9,
+70.6
+]
+},
+{
+"name": "Alibaba",
+"cat": "shopping",
+"lat": 43.96634,
+"lng": 28.642492,
+"m": [
+-137.4,
+174.6
+]
+},
+{
+"name": "Altos Bar",
+"cat": "nightlife",
+"lat": 43.965015,
+"lng": 28.644081,
+"m": [
+36.1,
+73.1
+]
+},
+{
+"name": "American Ice Cream",
+"cat": "food",
+"lat": 43.964615,
+"lng": 28.64521,
+"m": [
+139.5,
+59.7
+]
+},
+{
+"name": "American Ice Cream",
+"cat": "food",
+"lat": 43.96574,
+"lng": 28.64263,
+"m": [
+-104.6,
+113.2
+]
+},
+{
+"name": "Amid Kebap",
+"cat": "food",
+"lat": 43.965767,
+"lng": 28.641596,
+"m": [
+-186.8,
+88.6
+]
+},
+{
+"name": "Art Area",
+"cat": "beauty",
+"lat": 43.964886,
+"lng": 28.64431,
+"m": [
+58.8,
+65.2
+]
+},
+{
+"name": "Aryo Gaming / No Name Lounge",
+"cat": "activities",
+"lat": 43.964344,
+"lng": 28.645203,
+"m": [
+148.9,
+30.2
+]
+},
+{
+"name": "August Rumenit",
+"cat": "food",
+"lat": 43.965702,
+"lng": 28.644077,
+"m": [
+10.6,
+147.5
+]
+},
+{
+"name": "BG 5",
+"cat": "coffee",
+"lat": 43.96587,
+"lng": 28.641743,
+"m": [
+-179.0,
+103.7
+]
+},
+{
+"name": "BT",
+"cat": "financial",
+"lat": 43.965343,
+"lng": 28.641947,
+"m": [
+-143.7,
+52.0
+]
+},
+{
+"name": "BT X McLaren",
+"cat": "entertainment",
+"lat": 43.96563,
+"lng": 28.641712,
+"m": [
+-172.7,
+76.9
+]
+},
+{
+"name": "Barner",
+"cat": "shopping",
+"lat": 43.964912,
+"lng": 28.644196,
+"m": [
+48.9,
+65.0
+]
+},
+{
+"name": "Basketball",
+"cat": "activities",
+"lat": 43.96605,
+"lng": 28.642616,
+"m": [
+-117.0,
+146.4
+]
+},
+{
+"name": "Basketball",
+"cat": "activities",
+"lat": 43.96594,
+"lng": 28.642982,
+"m": [
+-84.2,
+144.2
+]
+},
+{
+"name": "Basketball Court",
+"cat": "activities",
+"lat": 43.965412,
+"lng": 28.643131,
+"m": [
+-53.1,
+90.9
+]
+},
+{
+"name": "Beer Garden",
+"cat": "nightlife",
+"lat": 43.96606,
+"lng": 28.641539,
+"m": [
+-202.0,
+118.9
+]
+},
+{
+"name": "Blockbuster Line",
+"cat": "entertainment",
+"lat": 43.965977,
+"lng": 28.643002,
+"m": [
+-84.0,
+148.8
+]
+},
+{
+"name": "Bogas",
+"cat": "shopping",
+"lat": 43.965263,
+"lng": 28.643127,
+"m": [
+-48.0,
+74.7
+]
+},
+{
+"name": "Book Zone",
+"cat": "coffee",
+"lat": 43.96535,
+"lng": 28.643866,
+"m": [
+6.9,
+103.7
+]
+},
+{
+"name": "Bossman",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.640696,
+"m": [
+-278.9,
+127.9
+]
+},
+{
+"name": "Boutique Sweets",
+"cat": "shopping",
+"lat": 43.96401,
+"lng": 28.644806,
+"m": [
+129.9,
+-16.6
+]
+},
+{
+"name": "Bulevard Doner",
+"cat": "food",
+"lat": 43.964767,
+"lng": 28.64516,
+"m": [
+130.0,
+74.9
+]
+},
+{
+"name": "Bumbu",
+"cat": "nightlife",
+"lat": 43.96536,
+"lng": 28.64257,
+"m": [
+-95.3,
+70.4
+]
+},
+{
+"name": "Bump",
+"cat": "entertainment",
+"lat": 43.96557,
+"lng": 28.642382,
+"m": [
+-117.8,
+88.2
+]
+},
+{
+"name": "Burgerini",
+"cat": "food",
+"lat": 43.96508,
+"lng": 28.64426,
+"m": [
+47.8,
+84.9
+]
+},
+{
+"name": "Burgers Mafia",
+"cat": "food",
+"lat": 43.9659,
+"lng": 28.6442,
+"m": [
+13.0,
+172.3
+]
+},
+{
+"name": "Burgr Factory",
+"cat": "food",
+"lat": 43.965797,
+"lng": 28.643757,
+"m": [
+-18.1,
+149.3
+]
+},
+{
+"name": "Buzz Over",
+"cat": "health",
+"lat": 43.964172,
+"lng": 28.645115,
+"m": [
+148.3,
+9.2
+]
+},
+{
+"name": "Cannoleria",
+"cat": "food",
+"lat": 43.964943,
+"lng": 28.644936,
+"m": [
+105.9,
+88.0
+]
+},
+{
+"name": "Cartofisserie",
+"cat": "food",
+"lat": 43.965614,
+"lng": 28.644388,
+"m": [
+38.2,
+146.2
+]
+},
+{
+"name": "Cartofisserie",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.64174,
+"m": [
+-196.9,
+155.7
+]
+},
+{
+"name": "Cartofisserie",
+"cat": "food",
+"lat": 43.966354,
+"lng": 28.641499,
+"m": [
+-216.0,
+149.7
+]
+},
+{
+"name": "Churros by Pokka",
+"cat": "food",
+"lat": 43.96596,
+"lng": 28.640667,
+"m": [
+-266.9,
+84.9
+]
+},
+{
+"name": "Cocktail bar + Kiss FM",
+"cat": "nightlife",
+"lat": 43.964607,
+"lng": 28.645102,
+"m": [
+131.3,
+56.0
+]
+},
+{
+"name": "Codițe Afro by Nazra",
+"cat": "beauty",
+"lat": 43.9647,
+"lng": 28.6444,
+"m": [
+72.7,
+47.4
+]
+},
+{
+"name": "Colours Islands",
+"cat": "activities",
+"lat": 43.966015,
+"lng": 28.642754,
+"m": [
+-104.9,
+146.3
+]
+},
+{
+"name": "Dabo",
+"cat": "food",
+"lat": 43.96506,
+"lng": 28.644331,
+"m": [
+54.1,
+84.6
+]
+},
+{
+"name": "Daiana Dines",
+"cat": "coffee",
+"lat": 43.96495,
+"lng": 28.644815,
+"m": [
+96.1,
+85.6
+]
+},
+{
+"name": "Domeniile Mitroi",
+"cat": "food",
+"lat": 43.965958,
+"lng": 28.643147,
+"m": [
+-71.9,
+150.6
+]
+},
+{
+"name": "Domeniile Ostrov",
+"cat": "nightlife",
+"lat": 43.964874,
+"lng": 28.643814,
+"m": [
+20.3,
+50.7
+]
+},
+{
+"name": "Domino's",
+"cat": "food",
+"lat": 43.96552,
+"lng": 28.64345,
+"m": [
+-32.0,
+111.1
+]
+},
+{
+"name": "Dooz",
+"cat": "food",
+"lat": 43.964,
+"lng": 28.645138,
+"m": [
+156.4,
+-8.9
+]
+},
+{
+"name": "Eat Here Donuts",
+"cat": "food",
+"lat": 43.96572,
+"lng": 28.642696,
+"m": [
+-98.6,
+112.8
+]
+},
+{
+"name": "Eat Here Donuts",
+"cat": "food",
+"lat": 43.964283,
+"lng": 28.645323,
+"m": [
+160.5,
+26.7
+]
+},
+{
+"name": "Eau Dubai",
+"cat": "beauty",
+"lat": 43.964844,
+"lng": 28.643932,
+"m": [
+30.6,
+50.6
+]
+},
+{
+"name": "Eclipse Music Spot",
+"cat": "entertainment",
+"lat": 43.9648,
+"lng": 28.6441,
+"m": [
+45.5,
+50.3
+]
+},
+{
+"name": "Emag",
+"cat": "shopping",
+"lat": 43.96573,
+"lng": 28.642159,
+"m": [
+-141.2,
+99.6
+]
+},
+{
+"name": "Energy Games Roller Rink",
+"cat": "activities",
+"lat": 43.96552,
+"lng": 28.641182,
+"m": [
+-210.3,
+50.8
+]
+},
+{
+"name": "Enterprise",
+"cat": "entertainment",
+"lat": 43.96634,
+"lng": 28.642778,
+"m": [
+-114.9,
+182.2
+]
+},
+{
+"name": "Essence",
+"cat": "beauty",
+"lat": 43.965656,
+"lng": 28.64207,
+"m": [
+-145.5,
+89.2
+]
+},
+{
+"name": "FDA",
+"cat": "beauty",
+"lat": 43.964764,
+"lng": 28.644266,
+"m": [
+59.8,
+50.8
+]
+},
+{
+"name": "Famous Waffles",
+"cat": "food",
+"lat": 43.96499,
+"lng": 28.644854,
+"m": [
+97.7,
+90.9
+]
+},
+{
+"name": "Famous Waffles",
+"cat": "food",
+"lat": 43.96571,
+"lng": 28.642763,
+"m": [
+-93.0,
+113.5
+]
+},
+{
+"name": "Florăria Dahlia",
+"cat": "shopping",
+"lat": 43.964867,
+"lng": 28.644377,
+"m": [
+64.8,
+64.9
+]
+},
+{
+"name": "Fly Tower",
+"cat": "entertainment",
+"lat": 43.966167,
+"lng": 28.642626,
+"m": [
+-120.5,
+159.4
+]
+},
+{
+"name": "Galactic Popcorn",
+"cat": "food",
+"lat": 43.966072,
+"lng": 28.642536,
+"m": [
+-124.1,
+146.7
+]
+},
+{
+"name": "Girl Code",
+"cat": "shopping",
+"lat": 43.964672,
+"lng": 28.644611,
+"m": [
+90.3,
+50.0
+]
+},
+{
+"name": "Gold Baklava",
+"cat": "food",
+"lat": 43.964798,
+"lng": 28.643705,
+"m": [
+14.5,
+39.6
+]
+},
+{
+"name": "Grim",
+"cat": "shopping",
+"lat": 43.964924,
+"lng": 28.644163,
+"m": [
+45.9,
+65.4
+]
+},
+{
+"name": "Hamza",
+"cat": "shopping",
+"lat": 43.964806,
+"lng": 28.644669,
+"m": [
+90.0,
+66.1
+]
+},
+{
+"name": "Head & Shoulders + Old Spice",
+"cat": "shopping",
+"lat": 43.965508,
+"lng": 28.642883,
+"m": [
+-76.2,
+94.7
+]
+},
+{
+"name": "Help Desk",
+"cat": "government",
+"lat": 43.96422,
+"lng": 28.64596,
+"m": [
+212.9,
+36.8
+]
+},
+{
+"name": "Henkel",
+"cat": "shopping",
+"lat": 43.965492,
+"lng": 28.64246,
+"m": [
+-108.8,
+81.8
+]
+},
+{
+"name": "Hook a Duck",
+"cat": "activities",
+"lat": 43.96603,
+"lng": 28.642687,
+"m": [
+-110.7,
+146.2
+]
+},
+{
+"name": "House of Glo",
+"cat": "nightlife",
+"lat": 43.96395,
+"lng": 28.642696,
+"m": [
+-33.7,
+-79.2
+]
+},
+{
+"name": "Hype Play",
+"cat": "activities",
+"lat": 43.963207,
+"lng": 28.644516,
+"m": [
+136.6,
+-111.4
+]
+},
+{
+"name": "ICE Concept",
+"cat": "shopping",
+"lat": 43.964893,
+"lng": 28.64375,
+"m": [
+14.5,
+51.1
+]
+},
+{
+"name": "Ikaria",
+"cat": "food",
+"lat": 43.9646,
+"lng": 28.6442,
+"m": [
+60.6,
+31.3
+]
+},
+{
+"name": "Jagermeister",
+"cat": "nightlife",
+"lat": 43.964703,
+"lng": 28.64322,
+"m": [
+-20.1,
+16.4
+]
+},
+{
+"name": "Japanos",
+"cat": "food",
+"lat": 43.96483,
+"lng": 28.643642,
+"m": [
+8.4,
+41.4
+]
+},
+{
+"name": "KAF",
+"cat": "coffee",
+"lat": 43.96562,
+"lng": 28.643093,
+"m": [
+-63.8,
+112.5
+]
+},
+{
+"name": "KFC",
+"cat": "food",
+"lat": 43.964977,
+"lng": 28.644434,
+"m": [
+65.2,
+78.4
+]
+},
+{
+"name": "Kamalion",
+"cat": "shopping",
+"lat": 43.964848,
+"lng": 28.644444,
+"m": [
+70.7,
+64.6
+]
+},
+{
+"name": "Kozel",
+"cat": "activities",
+"lat": 43.9652,
+"lng": 28.6412,
+"m": [
+-197.1,
+16.6
+]
+},
+{
+"name": "Krantz",
+"cat": "food",
+"lat": 43.965767,
+"lng": 28.640203,
+"m": [
+-296.3,
+51.6
+]
+},
+{
+"name": "Kranz",
+"cat": "food",
+"lat": 43.964195,
+"lng": 28.645187,
+"m": [
+153.1,
+13.6
+]
+},
+{
+"name": "Krust",
+"cat": "food",
+"lat": 43.964607,
+"lng": 28.64443,
+"m": [
+78.5,
+38.1
+]
+},
+{
+"name": "LIDL",
+"cat": "shopping",
+"lat": 43.96447,
+"lng": 28.64658,
+"m": [
+252.5,
+80.4
+]
+},
+{
+"name": "LIDL Tower #2",
+"cat": "shopping",
+"lat": 43.9652,
+"lng": 28.64252,
+"m": [
+-93.4,
+51.7
+]
+},
+{
+"name": "La Bâlci",
+"cat": "food",
+"lat": 43.963924,
+"lng": 28.644804,
+"m": [
+132.9,
+-26.0
+]
+},
+{
+"name": "La Mici",
+"cat": "food",
+"lat": 43.96559,
+"lng": 28.644539,
+"m": [
+51.0,
+147.7
+]
+},
+{
+"name": "La Mici",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.642262,
+"m": [
+-155.8,
+169.6
+]
+},
+{
+"name": "Lainer",
+"cat": "beauty",
+"lat": 43.96477,
+"lng": 28.644232,
+"m": [
+56.9,
+50.6
+]
+},
+{
+"name": "Lidl Tower #1",
+"cat": "shopping",
+"lat": 43.96447,
+"lng": 28.643099,
+"m": [
+-21.1,
+-12.1
+]
+},
+{
+"name": "Little New York",
+"cat": "food",
+"lat": 43.966156,
+"lng": 28.642523,
+"m": [
+-128.2,
+155.5
+]
+},
+{
+"name": "Lobster Pot Line",
+"cat": "entertainment",
+"lat": 43.966,
+"lng": 28.642826,
+"m": [
+-98.7,
+146.6
+]
+},
+{
+"name": "Lotto",
+"cat": "food",
+"lat": 43.9641,
+"lng": 28.6452,
+"m": [
+157.6,
+3.6
+]
+},
+{
+"name": "MEAT Inc",
+"cat": "food",
+"lat": 43.966156,
+"lng": 28.64206,
+"m": [
+-164.6,
+143.2
+]
+},
+{
+"name": "Macaroni",
+"cat": "food",
+"lat": 43.964905,
+"lng": 28.644987,
+"m": [
+111.3,
+85.3
+]
+},
+{
+"name": "Made by Society",
+"cat": "nightlife",
+"lat": 43.963955,
+"lng": 28.645208,
+"m": [
+163.5,
+-11.9
+]
+},
+{
+"name": "Maws Shop",
+"cat": "beauty",
+"lat": 43.96473,
+"lng": 28.644394,
+"m": [
+71.1,
+50.5
+]
+},
+{
+"name": "Meat Inc",
+"cat": "food",
+"lat": 43.964497,
+"lng": 28.6453,
+"m": [
+150.9,
+49.3
+]
+},
+{
+"name": "Medical",
+"cat": "health",
+"lat": 43.96292,
+"lng": 28.64525,
+"m": [
+204.8,
+-123.0
+]
+},
+{
+"name": "Modish",
+"cat": "shopping",
+"lat": 43.96478,
+"lng": 28.644197,
+"m": [
+53.8,
+50.7
+]
+},
+{
+"name": "Muzeul Planetelor",
+"cat": "entertainment",
+"lat": 43.9646,
+"lng": 28.6417,
+"m": [
+-135.8,
+-35.2
+]
+},
+{
+"name": "Neovista",
+"cat": "beauty",
+"lat": 43.964867,
+"lng": 28.644882,
+"m": [
+104.5,
+78.3
+]
+},
+{
+"name": "Nibiru",
+"cat": "entertainment",
+"lat": 43.9646,
+"lng": 28.6429,
+"m": [
+-41.5,
+-3.3
+]
+},
+{
+"name": "Nibiru Arena",
+"cat": "entertainment",
+"lat": 43.963524,
+"lng": 28.643019,
+"m": [
+7.3,
+-116.8
+]
+},
+{
+"name": "Nibiru Central Stage",
+"cat": "entertainment",
+"lat": 43.964993,
+"lng": 28.646189,
+"m": [
+202.6,
+126.8
+]
+},
+{
+"name": "Nibiru Space Theater",
+"cat": "entertainment",
+"lat": 43.9642,
+"lng": 28.6444,
+"m": [
+91.0,
+-6.8
+]
+},
+{
+"name": "Nikos Greek Taverna",
+"cat": "food",
+"lat": 43.96584,
+"lng": 28.643614,
+"m": [
+-30.9,
+150.2
+]
+},
+{
+"name": "Noriel",
+"cat": "shopping",
+"lat": 43.963734,
+"lng": 28.64571,
+"m": [
+211.1,
+-22.5
+]
+},
+{
+"name": "Oppo",
+"cat": "shopping",
+"lat": 43.965313,
+"lng": 28.642702,
+"m": [
+-83.2,
+68.8
+]
+},
+{
+"name": "PORC",
+"cat": "food",
+"lat": 43.96546,
+"lng": 28.643583,
+"m": [
+-19.4,
+108.1
+]
+},
+{
+"name": "Padel Court",
+"cat": "activities",
+"lat": 43.9653,
+"lng": 28.643518,
+"m": [
+-18.6,
+89.1
+]
+},
+{
+"name": "Padel Court",
+"cat": "activities",
+"lat": 43.965343,
+"lng": 28.643381,
+"m": [
+-31.0,
+90.1
+]
+},
+{
+"name": "Panadrino",
+"cat": "food",
+"lat": 43.964447,
+"lng": 28.645273,
+"m": [
+150.6,
+43.2
+]
+},
+{
+"name": "Party Shop",
+"cat": "shopping",
+"lat": 43.964756,
+"lng": 28.64432,
+"m": [
+64.4,
+51.4
+]
+},
+{
+"name": "Pendul",
+"cat": "entertainment",
+"lat": 43.966236,
+"lng": 28.642445,
+"m": [
+-137.3,
+162.1
+]
+},
+{
+"name": "Pick Up Coffee",
+"cat": "coffee",
+"lat": 43.96434,
+"lng": 28.645107,
+"m": [
+141.5,
+27.2
+]
+},
+{
+"name": "Pista cu masinute",
+"cat": "activities",
+"lat": 43.966457,
+"lng": 28.642477,
+"m": [
+-142.9,
+186.9
+]
+},
+{
+"name": "Pizza Bonita",
+"cat": "food",
+"lat": 43.96596,
+"lng": 28.640434,
+"m": [
+-285.2,
+78.7
+]
+},
+{
+"name": "Pizza Mafia",
+"cat": "food",
+"lat": 43.965187,
+"lng": 28.643366,
+"m": [
+-26.4,
+72.8
+]
+},
+{
+"name": "Pizza Mafia",
+"cat": "food",
+"lat": 43.96622,
+"lng": 28.64136,
+"m": [
+-222.0,
+131.5
+]
+},
+{
+"name": "Pizza Vibe",
+"cat": "food",
+"lat": 43.965866,
+"lng": 28.643454,
+"m": [
+-44.4,
+148.7
+]
+},
+{
+"name": "Poarta Acces",
+"cat": "transport",
+"lat": 43.96392,
+"lng": 28.64334,
+"m": [
+18.0,
+-65.3
+]
+},
+{
+"name": "Pokka",
+"cat": "food",
+"lat": 43.96433,
+"lng": 28.645348,
+"m": [
+160.8,
+32.5
+]
+},
+{
+"name": "Pure Vibe",
+"cat": "food",
+"lat": 43.964382,
+"lng": 28.645147,
+"m": [
+143.1,
+32.8
+]
+},
+{
+"name": "Rebound Island",
+"cat": "activities",
+"lat": 43.966095,
+"lng": 28.642443,
+"m": [
+-132.3,
+146.7
+]
+},
+{
+"name": "Red Bull",
+"cat": "nightlife",
+"lat": 43.964355,
+"lng": 28.643032,
+"m": [
+-22.2,
+-26.4
+]
+},
+{
+"name": "RedBull",
+"cat": "nightlife",
+"lat": 43.9639,
+"lng": 28.645792,
+"m": [
+211.4,
+-2.3
+]
+},
+{
+"name": "Reina",
+"cat": "food",
+"lat": 43.96481,
+"lng": 28.645124,
+"m": [
+125.6,
+78.6
+]
+},
+{
+"name": "Republica Pljeskavica",
+"cat": "food",
+"lat": 43.966312,
+"lng": 28.641596,
+"m": [
+-206.8,
+147.7
+]
+},
+{
+"name": "Ring Toss",
+"cat": "activities",
+"lat": 43.96605,
+"lng": 28.642923,
+"m": [
+-92.9,
+154.6
+]
+},
+{
+"name": "Roata Panoramică",
+"cat": "entertainment",
+"lat": 43.96554,
+"lng": 28.642056,
+"m": [
+-142.3,
+76.2
+]
+},
+{
+"name": "Ruby",
+"cat": "food",
+"lat": 43.96414,
+"lng": 28.6451,
+"m": [
+148.3,
+5.3
+]
+},
+{
+"name": "Scena",
+"cat": "entertainment",
+"lat": 43.963184,
+"lng": 28.643082,
+"m": [
+24.7,
+-152.0
+]
+},
+{
+"name": "Scena",
+"cat": "entertainment",
+"lat": 43.965847,
+"lng": 28.64143,
+"m": [
+-202.8,
+92.9
+]
+},
+{
+"name": "Sea You Noodles",
+"cat": "food",
+"lat": 43.965446,
+"lng": 28.645054,
+"m": [
+96.7,
+145.7
+]
+},
+{
+"name": "Secret Fashion Society",
+"cat": "shopping",
+"lat": 43.964836,
+"lng": 28.643967,
+"m": [
+33.7,
+50.7
+]
+},
+{
+"name": "Selly",
+"cat": "entertainment",
+"lat": 43.9646,
+"lng": 28.6429,
+"m": [
+-41.5,
+-3.3
+]
+},
+{
+"name": "Shaormeria Baneasa",
+"cat": "food",
+"lat": 43.96536,
+"lng": 28.644106,
+"m": [
+25.4,
+111.2
+]
+},
+{
+"name": "Shaormeria Băneasă",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.642523,
+"m": [
+-135.3,
+176.5
+]
+},
+{
+"name": "Signature by G",
+"cat": "shopping",
+"lat": 43.96482,
+"lng": 28.644014,
+"m": [
+38.0,
+50.2
+]
+},
+{
+"name": "Sombrero",
+"cat": "food",
+"lat": 43.96478,
+"lng": 28.643772,
+"m": [
+20.4,
+39.4
+]
+},
+{
+"name": "Soundwaves Tattoo",
+"cat": "beauty",
+"lat": 43.96416,
+"lng": 28.645327,
+"m": [
+165.4,
+13.5
+]
+},
+{
+"name": "Southside",
+"cat": "nightlife",
+"lat": 43.964916,
+"lng": 28.64425,
+"m": [
+53.0,
+66.9
+]
+},
+{
+"name": "Splendid Chicken",
+"cat": "food",
+"lat": 43.96568,
+"lng": 28.644228,
+"m": [
+23.2,
+149.1
+]
+},
+{
+"name": "Splendid Chicken",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.64148,
+"m": [
+-217.3,
+148.8
+]
+},
+{
+"name": "Sprite",
+"cat": "food",
+"lat": 43.965637,
+"lng": 28.6423,
+"m": [
+-126.7,
+93.2
+]
+},
+{
+"name": "Stay Fit",
+"cat": "activities",
+"lat": 43.964592,
+"lng": 28.64315,
+"m": [
+-21.6,
+2.5
+]
+},
+{
+"name": "Taco Bell",
+"cat": "food",
+"lat": 43.964924,
+"lng": 28.644632,
+"m": [
+82.7,
+77.9
+]
+},
+{
+"name": "TacoBell",
+"cat": "food",
+"lat": 43.9641,
+"lng": 28.64592,
+"m": [
+214.2,
+22.7
+]
+},
+{
+"name": "Takis",
+"cat": "food",
+"lat": 43.96542,
+"lng": 28.642288,
+"m": [
+-119.7,
+69.4
+]
+},
+{
+"name": "Tanz Coffee",
+"cat": "coffee",
+"lat": 43.96482,
+"lng": 28.64458,
+"m": [
+82.4,
+65.2
+]
+},
+{
+"name": "Texas BBQ",
+"cat": "food",
+"lat": 43.964672,
+"lng": 28.645212,
+"m": [
+137.5,
+66.0
+]
+},
+{
+"name": "Texas Bar B Q",
+"cat": "food",
+"lat": 43.966156,
+"lng": 28.641596,
+"m": [
+-201.1,
+130.8
+]
+},
+{
+"name": "The Bus",
+"cat": "entertainment",
+"lat": 43.9652,
+"lng": 28.642,
+"m": [
+-134.3,
+37.9
+]
+},
+{
+"name": "The Food Story",
+"cat": "food",
+"lat": 43.965496,
+"lng": 28.644905,
+"m": [
+83.2,
+147.2
+]
+},
+{
+"name": "The Fool",
+"cat": "entertainment",
+"lat": 43.96392,
+"lng": 28.644451,
+"m": [
+105.3,
+-35.8
+]
+},
+{
+"name": "Transalpina",
+"cat": "food",
+"lat": 43.96462,
+"lng": 28.644367,
+"m": [
+73.0,
+37.9
+]
+},
+{
+"name": "Treevi Pizza",
+"cat": "food",
+"lat": 43.96635,
+"lng": 28.642,
+"m": [
+-176.4,
+162.6
+]
+},
+{
+"name": "Treevi/Bao House",
+"cat": "food",
+"lat": 43.96553,
+"lng": 28.644735,
+"m": [
+68.6,
+146.4
+]
+},
+{
+"name": "Trenta Pizza",
+"cat": "food",
+"lat": 43.966156,
+"lng": 28.640667,
+"m": [
+-274.1,
+106.1
+]
+},
+{
+"name": "Trenta Pizza",
+"cat": "food",
+"lat": 43.96542,
+"lng": 28.643915,
+"m": [
+8.2,
+112.6
+]
+},
+{
+"name": "Troll Escape Rooms",
+"cat": "entertainment",
+"lat": 43.96504,
+"lng": 28.64319,
+"m": [
+-34.9,
+52.1
+]
+},
+{
+"name": "Tuborg",
+"cat": "nightlife",
+"lat": 43.964718,
+"lng": 28.643044,
+"m": [
+-34.5,
+13.3
+]
+},
+{
+"name": "Urban Braids",
+"cat": "beauty",
+"lat": 43.964737,
+"lng": 28.644365,
+"m": [
+68.6,
+50.5
+]
+},
+{
+"name": "Ursus Beer Station",
+"cat": "nightlife",
+"lat": 43.964043,
+"lng": 28.645178,
+"m": [
+157.9,
+-3.2
+]
+},
+{
+"name": "Ursus Cooler",
+"cat": "nightlife",
+"lat": 43.96562,
+"lng": 28.642931,
+"m": [
+-76.5,
+108.2
+]
+},
+{
+"name": "Ursus Remix",
+"cat": "nightlife",
+"lat": 43.964,
+"lng": 28.645855,
+"m": [
+212.7,
+10.2
+]
+},
+{
+"name": "Ursus Sports Bar",
+"cat": "activities",
+"lat": 43.965557,
+"lng": 28.643291,
+"m": [
+-45.9,
+110.9
+]
+},
+{
+"name": "Vafe Obraznice",
+"cat": "food",
+"lat": 43.964394,
+"lng": 28.645098,
+"m": [
+138.8,
+32.8
+]
+},
+{
+"name": "Velo",
+"cat": "entertainment",
+"lat": 43.96562,
+"lng": 28.64278,
+"m": [
+-88.4,
+104.2
+]
+},
+{
+"name": "Vending Machines",
+"cat": "food",
+"lat": 43.965256,
+"lng": 28.64567,
+"m": [
+152.1,
+141.5
+]
+},
+{
+"name": "Vending machines",
+"cat": "food",
+"lat": 43.96275,
+"lng": 28.64514,
+"m": [
+202.4,
+-144.4
+]
+},
+{
+"name": "Vitium Burgers",
+"cat": "food",
+"lat": 43.964005,
+"lng": 28.644886,
+"m": [
+136.4,
+-15.0
+]
+},
+{
+"name": "Young Rich White",
+"cat": "shopping",
+"lat": 43.964912,
+"lng": 28.643684,
+"m": [
+8.7,
+51.4
+]
+}
+]
+}

@@ -1,0 +1,88 @@
+/* CREW · what the app adds to the BANDA V9 design system (parts/design-system.css), nothing else.
+   1. The Map screen holds the app's own 3D festival map, edge to edge.
+   2. On a real phone and in the iOS app (html.banda-device) the phone is the screen: no presenter bar,
+      no bezel, no fake status bar; the real safe areas take their place. */
+
+/* 1 · the Map screen */
+.banda-app .view--crewmap { padding: 0; gap: 0; }
+.banda-app .view--crewmap > .hdr { flex: none; position: relative; z-index: 2; padding: 0 var(--margin) 10px; }
+.banda-app .map-host--crew {
+  border-radius: 0;
+  box-shadow: none;
+  background: #0b1030;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.banda-app .map-host--crew .crew-map { font-family: var(--font-body, system-ui, sans-serif); line-height: normal; }
+.banda-app .crew-map .bpm3d-viewport,
+.banda-app .crew-map .bpm3d-viewport canvas,
+.banda-app .crew-map .bpm3d-layer,
+.banda-app .crew-map .bpmap,
+.banda-app .crew-map .bpm,
+.banda-app .crew-map .bpm * {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* .btn is a class name in both design systems: inside the map, the map's own buttons (src/styles.css) win back
+   what the V9 .btn would change, so the place and offline sheets look as they always did */
+.banda-app .crew-map .btn {
+  position: static; min-height: 0; gap: 8px; padding: 0 22px;
+  border-radius: 999px;
+  font-size: var(--btn-size); line-height: 1; font-weight: var(--btn-weight);
+  transition: transform 0.15s var(--ease), background 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.banda-app .crew-map .btn-s { padding: 0 14px; font-size: calc(var(--btn-size) - 1px); }
+.banda-app .crew-map .btn-l { padding: 0 28px; }
+.banda-app .crew-map .btn-icon { padding: 0; }
+.banda-app .crew-map .btn-primary[disabled] { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
+
+/* 2 · device mode */
+html.banda-device,
+html.banda-device body { height: 100%; overflow: hidden; background: #050505; overscroll-behavior: none; }
+html.banda-device .banda-app {
+  --status-h: max(env(safe-area-inset-top, 0px), 10px);
+  --home-inset: max(env(safe-area-inset-bottom, 0px), 6px);
+  --dock-h: calc(60px + var(--home-inset));
+}
+html.banda-device .banda-app .stage {
+  min-height: 0; height: 100vh; height: 100dvh;
+  padding: 0; gap: 0;
+}
+html.banda-device .banda-app .stage::before,
+html.banda-device .banda-app .stagebar,
+html.banda-device .banda-app .stage__note,
+html.banda-device .banda-app .phone__island,
+html.banda-device .banda-app .phone__homebar { display: none; }
+html.banda-device .banda-app .phone-wrap { width: 100vw; height: 100vh; height: 100dvh; }
+html.banda-device .banda-app .phone {
+  width: 100%; height: 100%;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.banda-device .banda-app .phone__screen { border-radius: 0; }
+html.banda-device .banda-app .statusbar { padding: 0; }
+html.banda-device .banda-app .statusbar > * { visibility: hidden; }
+
+/* a chat's meeting point on the map, in the meetup's own light */
+.meetpin {
+  position: absolute; left: 0; top: 0; z-index: 3000 !important;
+  width: 0; height: 0; padding: 0; border: 0; background: none;
+  overflow: visible; pointer-events: auto; cursor: pointer;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.meetpin * { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.meetpin__in { position: absolute; left: -22px; top: -62px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; box-shadow: 0 0 0 3px #050505, 0 0 0 5px #fff, 0 8px 18px rgba(0, 0, 0, .5); }
+.meetpin__stem { position: absolute; left: -2px; top: -18px; width: 4px; height: 18px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px #050505; }
+.meetpin__lbl { position: absolute; left: 0; top: 4px; transform: translateX(-50%); max-width: 190px; padding: 4px 9px; border-radius: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #050505; color: #fff; font: 700 13px/17px var(--font-body, inherit); box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); }
+
+/* bars pinned to the bottom of a page, in Safari, when the framed phone is scaled (src/banda/stickyFix.ts sets --screen-h only there) */
+.banda-app .gbuild__foot, .banda-app .paybar, .banda-app .view--crew > .page__actions { bottom: calc(var(--screen-h, 0px) * (var(--phone-scale, 1) - 1)); }
+.banda-app .phone__screen[data-has-page] .view:has(> .paybar) { padding-bottom: 0; }
+/* on a tall phone a short group page still ends at the bottom of the screen */
+.banda-app .view > .gbuild--page, .banda-app .view > .gbuild--pane { flex: 1 0 auto; }
+.banda-app .gbuild--page .gbuild__foot, .banda-app .gbuild--pane .gbuild__foot { margin-top: auto; }
+.banda-app .gbuild--pane .gbuild__foot { padding-bottom: 28px; }      /* clear of the round Lineup button */

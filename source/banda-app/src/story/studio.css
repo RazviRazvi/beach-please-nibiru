@@ -1,0 +1,55 @@
+/* Story Studio — only the pieces the mockup has no class for. Everything else uses the mockup's own classes and tokens. */
+.banda-app .studio-host { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.banda-app .view--story > .studio-host { flex: 1 1 auto; }
+.banda-app .studio { display: flex; flex-direction: column; gap: var(--s-4); }
+.banda-app .studio > .section { margin: 0; }
+
+/* the looks: a real frame from the reel engine, the selected one plays */
+.banda-app .studio-looks { display: flex; gap: var(--s-2); overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.banda-app .studio-looks::-webkit-scrollbar { display: none; }
+.banda-app .studio-look { flex: none; width: 124px; display: flex; flex-direction: column; gap: 4px; text-align: left; scroll-snap-align: start; color: var(--text); }
+.banda-app .studio-look__art { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: var(--r-chip); overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline, rgba(255, 255, 255, 0.08)); }
+.banda-app .studio-look__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.banda-app .studio-look.is-on .studio-look__art { box-shadow: 0 0 0 2px var(--accent); }
+.banda-app .studio-look__music { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 5px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 10px; line-height: 14px; font-weight: 600; }
+.banda-app .studio-look__music .icon { width: 11px; height: 11px; }
+.banda-app .studio-look__name { font-size: 14px; line-height: 18px; font-weight: 600; margin-top: 4px; }
+.banda-app .studio-look__line { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+/* the shot grid: an Add tile, badges for videos and your own uploads, loading tiles */
+.banda-app .studio-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--accent-text, var(--accent)); font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--surface-2); }
+.banda-app .studio-add .icon { width: 22px; height: 22px; }
+.banda-app .studio-badge { position: absolute; left: 4px; bottom: 4px; display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px; border-radius: 999px; background: rgba(0, 0, 0, 0.62); color: #fff; font-size: 10px; line-height: 14px; font-weight: 600; }
+.banda-app .studio-badge .icon { width: 10px; height: 10px; }
+.banda-app .studio-badge--mine { left: auto; right: 4px; bottom: 4px; background: var(--accent); color: var(--accent-ink); }
+.banda-app .studio-skel { background: linear-gradient(110deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%); background-size: 200% 100%; animation: studio-skel 1.2s linear infinite; }
+@keyframes studio-skel { to { background-position: -200% 0; } }
+
+/* the player: the mockup's .player, holding the reel canvas */
+.banda-app .studio-player { aspect-ratio: 9 / 16; min-height: 0; flex: none; cursor: default; background: #000; }
+.banda-app .studio-player canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.banda-app .studio-player .player__bars { z-index: 2; }
+.banda-app .studio-player .player__bars > i { position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.36); }
+.banda-app .studio-player .player__bars > i.is-done { background: #fff; }
+.banda-app .studio-player .player__bars > i > b { position: absolute; inset: 0 auto 0 0; background: #fff; }
+.banda-app .studio-player__tap { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.banda-app .studio-player__tap .icon { width: 64px; height: 64px; padding: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); box-sizing: border-box; transition: opacity 0.2s, transform 0.2s; }
+.banda-app .studio-player__tap.is-playing .icon { opacity: 0; transform: scale(0.8); }
+
+/* the artist side: whose set a shot is from, challenges, formats, sending to the artist */
+.banda-app .studio-tag { position: absolute; left: 4px; top: 4px; max-width: calc(100% - 30px); padding: 1px 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.66); color: #fff; font-size: 9.5px; line-height: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .studio-challenge { display: flex; flex-direction: column; gap: var(--s-2); padding: 14px 16px; border-radius: var(--r-card, 16px); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--accent), var(--shadow-card); }
+.banda-app .studio-challenge.is-on { background: var(--accent-soft); }
+.banda-app .studio-challenge__kicker, .banda-app .studio-send__kicker { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.banda-app .studio-challenge__kicker .icon, .banda-app .studio-send__kicker .icon { width: 15px; height: 15px; }
+.banda-app .studio-challenge__title, .banda-app .studio-send__title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 700; color: var(--text); }
+.banda-app .studio-challenge__line, .banda-app .studio-send__line { margin: 0; font-size: 13.5px; line-height: 19px; color: var(--text-muted); }
+.banda-app .studio-formats { display: flex; flex-wrap: wrap; gap: 6px; }
+.banda-app .studio-chip { height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; border: 0; box-shadow: inset 0 0 0 1px var(--hairline); cursor: pointer; }
+.banda-app .studio-chip.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.banda-app .studio-send { display: flex; flex-direction: column; gap: var(--s-2); padding: 16px; margin-top: var(--s-2); }
+.banda-app .studio-field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-muted); }
+.banda-app .studio-field input { height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--field-border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; }
+.banda-app .studio-field input:focus { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.banda-app .studio-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }
+.banda-app .studio-check input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); -webkit-appearance: auto; appearance: auto; }

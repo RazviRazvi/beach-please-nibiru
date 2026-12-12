@@ -1,0 +1,4711 @@
+{
+ "readAt": "2026-12-12T13:21:04.722Z",
+ "version": "10.0",
+ "festivals": {
+  "bp": {
+   "id": "bp",
+   "name": "Beach, Please!",
+   "dates": "8–12 July 2026",
+   "place": "Costinești",
+   "word": "festival",
+   "days": [
+    {
+     "id": "d1",
+     "dow": "Wed",
+     "num": "8",
+     "long": "Wednesday 8 July",
+     "date": "2026-07-08",
+     "tag": "Wed 8",
+     "event": ""
+    },
+    {
+     "id": "d2",
+     "dow": "Thu",
+     "num": "9",
+     "long": "Thursday 9 July",
+     "date": "2026-07-09",
+     "tag": "Thu 9",
+     "event": ""
+    },
+    {
+     "id": "d3",
+     "dow": "Fri",
+     "num": "10",
+     "long": "Friday 10 July",
+     "date": "2026-07-10",
+     "tag": "Fri 10",
+     "event": ""
+    },
+    {
+     "id": "d4",
+     "dow": "Sat",
+     "num": "11",
+     "long": "Saturday 11 July",
+     "date": "2026-07-11",
+     "tag": "Sat 11",
+     "event": ""
+    },
+    {
+     "id": "d5",
+     "dow": "Sun",
+     "num": "12",
+     "long": "Sunday 12 July",
+     "date": "2026-07-12",
+     "tag": "Sun 12",
+     "event": ""
+    }
+   ],
+   "stages": [
+    {
+     "id": "main",
+     "name": "Main Stage"
+    },
+    {
+     "id": "essence",
+     "name": "Essence Stage"
+    },
+    {
+     "id": "arena",
+     "name": "Nibiru Arena"
+    }
+   ],
+   "sets": [
+    {
+     "id": "s_d1_essence_1840",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Iorga",
+     "genre": "DJ set",
+     "time": "18:40",
+     "end": "19:30",
+     "from": 1120,
+     "to": 1170,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_1930",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Vanilla",
+     "genre": "Pop-trap",
+     "time": "19:30",
+     "end": "20:10",
+     "from": 1170,
+     "to": 1210,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_2010",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "DJ Nano (6ix9ine DJ)",
+     "genre": "DJ set",
+     "time": "20:10",
+     "end": "20:55",
+     "from": 1210,
+     "to": 1255,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_2055",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Lazy Ed",
+     "genre": "Pop-rap",
+     "time": "20:55",
+     "end": "21:35",
+     "from": 1255,
+     "to": 1295,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_2220",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Killa Fonic",
+     "genre": "Trap",
+     "time": "22:20",
+     "end": "23:15",
+     "from": 1340,
+     "to": 1395,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_2315",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Șatra B.E.N.Z.",
+     "genre": "Trap",
+     "time": "23:15",
+     "end": "00:10",
+     "from": 1395,
+     "to": 1450,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_0010",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Albert NBN",
+     "genre": "Trap",
+     "time": "00:10",
+     "end": "01:05",
+     "from": 1450,
+     "to": 1505,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_0205",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Petre Ștefan",
+     "genre": "Trap",
+     "time": "02:05",
+     "end": "02:55",
+     "from": 1565,
+     "to": 1615,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d1_essence_0255",
+     "day": "d1",
+     "stage": "essence",
+     "artist": "Rava & Friends",
+     "genre": "Trap",
+     "time": "02:55",
+     "end": "03:40",
+     "from": 1615,
+     "to": 1660,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_1700",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Hriscu",
+     "genre": "Hip-hop",
+     "time": "17:00",
+     "end": "17:45",
+     "from": 1020,
+     "to": 1065,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_1745",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "DJ Oldskull",
+     "genre": "Hip-hop DJ",
+     "time": "17:45",
+     "end": "18:55",
+     "from": 1065,
+     "to": 1135,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_1800",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Vanilla",
+     "genre": "Pop-trap",
+     "time": "18:00",
+     "end": "18:40",
+     "from": 1080,
+     "to": 1120,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_1840",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Apollored1",
+     "genre": "Rap",
+     "time": "18:40",
+     "end": "19:30",
+     "from": 1120,
+     "to": 1170,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_1855",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Ihateroza",
+     "genre": "Rap",
+     "time": "18:55",
+     "end": "19:40",
+     "from": 1135,
+     "to": 1180,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_1930",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Prettifun",
+     "genre": "Underground rap",
+     "time": "19:30",
+     "end": "20:30",
+     "from": 1170,
+     "to": 1230,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_1940",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Ryaa",
+     "genre": "Hip-hop",
+     "time": "19:40",
+     "end": "20:25",
+     "from": 1180,
+     "to": 1225,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_2025",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Gheboasă",
+     "genre": "Trap",
+     "time": "20:25",
+     "end": "21:35",
+     "from": 1225,
+     "to": 1295,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_2030",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Xaviersobased",
+     "genre": "Underground rap",
+     "time": "20:30",
+     "end": "21:35",
+     "from": 1230,
+     "to": 1295,
+     "headliner": true,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_arena_2110",
+     "day": "d2",
+     "stage": "arena",
+     "artist": "U-Gin",
+     "genre": "House",
+     "time": "21:10",
+     "end": "22:20",
+     "from": 1270,
+     "to": 1340,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_2135",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Erika Isac",
+     "genre": "Hip-hop",
+     "time": "21:35",
+     "end": "22:25",
+     "from": 1295,
+     "to": 1345,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_2215",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Vanilla",
+     "genre": "Pop-trap",
+     "time": "22:15",
+     "end": "23:05",
+     "from": 1335,
+     "to": 1385,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_arena_2220",
+     "day": "d2",
+     "stage": "arena",
+     "artist": "Mentol",
+     "genre": "House",
+     "time": "22:20",
+     "end": "23:30",
+     "from": 1340,
+     "to": 1410,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_2225",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:25",
+     "end": "23:20",
+     "from": 1345,
+     "to": 1400,
+     "headliner": true,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_2305",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Petre Ștefan",
+     "genre": "Trap",
+     "time": "23:05",
+     "end": "00:15",
+     "from": 1385,
+     "to": 1455,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_2320",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Nemzzz",
+     "genre": "UK rap",
+     "time": "23:20",
+     "end": "00:50",
+     "from": 1400,
+     "to": 1490,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_0015",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "DJ Cash (Young Thug DJ)",
+     "genre": "DJ set",
+     "time": "00:15",
+     "end": "01:25",
+     "from": 1455,
+     "to": 1525,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_0130",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "Tussin",
+     "genre": "Trap",
+     "time": "01:30",
+     "end": "02:30",
+     "from": 1530,
+     "to": 1590,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_0230",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "La Familia",
+     "genre": "Hip-hop",
+     "time": "02:30",
+     "end": "03:40",
+     "from": 1590,
+     "to": 1660,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_0240",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Albert NBN",
+     "genre": "Trap",
+     "time": "02:40",
+     "end": "03:20",
+     "from": 1600,
+     "to": 1640,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_0320",
+     "day": "d2",
+     "stage": "main",
+     "artist": "Badd G",
+     "genre": "Trap",
+     "time": "03:20",
+     "end": "03:55",
+     "from": 1640,
+     "to": 1675,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_0340",
+     "day": "d2",
+     "stage": "main",
+     "artist": "YNY Sebi",
+     "genre": "Trap",
+     "time": "03:40",
+     "end": "04:20",
+     "from": 1660,
+     "to": 1700,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_essence_0345",
+     "day": "d2",
+     "stage": "essence",
+     "artist": "OG Eastbull",
+     "genre": "Trap",
+     "time": "03:45",
+     "end": "04:30",
+     "from": 1665,
+     "to": 1710,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d2_arena_0410",
+     "day": "d2",
+     "stage": "arena",
+     "artist": "DJ Andi",
+     "genre": "Dance",
+     "time": "04:10",
+     "end": "04:55",
+     "from": 1690,
+     "to": 1735,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d2_main_0420",
+     "day": "d2",
+     "stage": "main",
+     "artist": "IDK",
+     "genre": "Trap",
+     "time": "04:20",
+     "end": "05:05",
+     "from": 1700,
+     "to": 1745,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_1700",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Bad & Boujee",
+     "genre": "Hip-hop party",
+     "time": "17:00",
+     "end": "18:10",
+     "from": 1020,
+     "to": 1090,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_1800",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Calinacho",
+     "genre": "Trap",
+     "time": "18:00",
+     "end": "18:35",
+     "from": 1080,
+     "to": 1115,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_1830",
+     "day": "d3",
+     "stage": "main",
+     "artist": "DJ Nano (6ix9ine DJ)",
+     "genre": "DJ set",
+     "time": "18:30",
+     "end": "19:15",
+     "from": 1110,
+     "to": 1155,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_1830",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Dizo",
+     "genre": "Hip-hop",
+     "time": "18:30",
+     "end": "19:10",
+     "from": 1110,
+     "to": 1150,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_1910",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Serotone",
+     "genre": "Hip-hop",
+     "time": "19:10",
+     "end": "20:20",
+     "from": 1150,
+     "to": 1220,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_1915",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Marko Glass & Bvcovia",
+     "genre": "Trap",
+     "time": "19:15",
+     "end": "20:15",
+     "from": 1155,
+     "to": 1215,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_2015",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Rich Amiri",
+     "genre": "Melodic rap",
+     "time": "20:15",
+     "end": "21:15",
+     "from": 1215,
+     "to": 1275,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_2035",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Arkanian",
+     "genre": "Trap",
+     "time": "20:35",
+     "end": "21:20",
+     "from": 1235,
+     "to": 1280,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_2115",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Jeleel",
+     "genre": "Rap",
+     "time": "21:15",
+     "end": "22:25",
+     "from": 1275,
+     "to": 1345,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_2120",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Badd G",
+     "genre": "Trap",
+     "time": "21:20",
+     "end": "22:25",
+     "from": 1280,
+     "to": 1345,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_2225",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Puya",
+     "genre": "Hip-hop",
+     "time": "22:25",
+     "end": "23:35",
+     "from": 1345,
+     "to": 1415,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_2225",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Calinacho",
+     "genre": "Trap",
+     "time": "22:25",
+     "end": "23:20",
+     "from": 1345,
+     "to": 1400,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_2320",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "DJ Nano (6ix9ine DJ)",
+     "genre": "DJ set",
+     "time": "23:20",
+     "end": "00:20",
+     "from": 1400,
+     "to": 1460,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_2335",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Ski Mask the Slump God",
+     "genre": "Rap",
+     "time": "23:35",
+     "end": "00:45",
+     "from": 1415,
+     "to": 1485,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_0100",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Yeat",
+     "genre": "Rage rap",
+     "time": "01:00",
+     "end": "02:30",
+     "from": 1500,
+     "to": 1590,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_0100",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Robi",
+     "genre": "Trap",
+     "time": "01:00",
+     "end": "02:00",
+     "from": 1500,
+     "to": 1560,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_0200",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "IDK",
+     "genre": "Trap",
+     "time": "02:00",
+     "end": "03:10",
+     "from": 1560,
+     "to": 1630,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_0230",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Ian x Azteca",
+     "genre": "Trap",
+     "time": "02:30",
+     "end": "03:30",
+     "from": 1590,
+     "to": 1650,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_0310",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Killa Fonic",
+     "genre": "Trap",
+     "time": "03:10",
+     "end": "04:20",
+     "from": 1630,
+     "to": 1700,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_0330",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Oscar",
+     "genre": "Trap",
+     "time": "03:30",
+     "end": "04:05",
+     "from": 1650,
+     "to": 1685,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_0400",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Playboi Carti",
+     "genre": "Rage rap",
+     "time": "04:00",
+     "end": "04:35",
+     "from": 1680,
+     "to": 1715,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d3_main_0420",
+     "day": "d3",
+     "stage": "main",
+     "artist": "Rava",
+     "genre": "Trap",
+     "time": "04:20",
+     "end": "05:05",
+     "from": 1700,
+     "to": 1745,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d3_essence_0445",
+     "day": "d3",
+     "stage": "essence",
+     "artist": "Close Vibe",
+     "genre": "Hip-hop",
+     "time": "04:45",
+     "end": "05:30",
+     "from": 1725,
+     "to": 1770,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_1800",
+     "day": "d4",
+     "stage": "main",
+     "artist": "AdelinMM",
+     "genre": "Trap",
+     "time": "18:00",
+     "end": "18:50",
+     "from": 1080,
+     "to": 1130,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_1840",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "DJ Nasa",
+     "genre": "Hip-hop DJ",
+     "time": "18:40",
+     "end": "19:40",
+     "from": 1120,
+     "to": 1180,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_1850",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Amuly",
+     "genre": "Trap",
+     "time": "18:50",
+     "end": "19:40",
+     "from": 1130,
+     "to": 1180,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_1940",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Babasha",
+     "genre": "Pop",
+     "time": "19:40",
+     "end": "20:50",
+     "from": 1180,
+     "to": 1250,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_1940",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Cezar Guna",
+     "genre": "Pop",
+     "time": "19:40",
+     "end": "20:20",
+     "from": 1180,
+     "to": 1220,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_2020",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Tomi Marfă",
+     "genre": "Hip-hop",
+     "time": "20:20",
+     "end": "21:10",
+     "from": 1220,
+     "to": 1270,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_2100",
+     "day": "d4",
+     "stage": "main",
+     "artist": "INNA",
+     "genre": "Dance-pop",
+     "time": "21:00",
+     "end": "22:05",
+     "from": 1260,
+     "to": 1325,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_2110",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Deliric x Silent Strike",
+     "genre": "Hip-hop",
+     "time": "21:10",
+     "end": "22:15",
+     "from": 1270,
+     "to": 1335,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_2205",
+     "day": "d4",
+     "stage": "main",
+     "artist": "B.U.G. Mafia",
+     "genre": "Hip-hop",
+     "time": "22:05",
+     "end": "23:15",
+     "from": 1325,
+     "to": 1395,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_2215",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Vlad Flueraru",
+     "genre": "Hip-hop",
+     "time": "22:15",
+     "end": "23:15",
+     "from": 1335,
+     "to": 1395,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_arena_2220",
+     "day": "d4",
+     "stage": "arena",
+     "artist": "Manuel Riva",
+     "genre": "House",
+     "time": "22:20",
+     "end": "23:30",
+     "from": 1340,
+     "to": 1410,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_2315",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Vlad Dobrescu",
+     "genre": "Hip-hop",
+     "time": "23:15",
+     "end": "00:15",
+     "from": 1395,
+     "to": 1455,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_2325",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Quavo",
+     "genre": "Trap",
+     "time": "23:25",
+     "end": "00:55",
+     "from": 1405,
+     "to": 1495,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_0015",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "DOC",
+     "genre": "Hip-hop",
+     "time": "00:15",
+     "end": "01:25",
+     "from": 1455,
+     "to": 1525,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_0120",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Future",
+     "genre": "Trap",
+     "time": "01:20",
+     "end": "02:50",
+     "from": 1520,
+     "to": 1610,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_0125",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Maximilian",
+     "genre": "Hip-hop",
+     "time": "01:25",
+     "end": "02:35",
+     "from": 1525,
+     "to": 1595,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_arena_0150",
+     "day": "d4",
+     "stage": "arena",
+     "artist": "Lucian Bărbulescu",
+     "genre": "Dance",
+     "time": "01:50",
+     "end": "03:00",
+     "from": 1550,
+     "to": 1620,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_0240",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Ian",
+     "genre": "Trap",
+     "time": "02:40",
+     "end": "03:50",
+     "from": 1600,
+     "to": 1670,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_0250",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Che",
+     "genre": "Rage rap",
+     "time": "02:50",
+     "end": "03:50",
+     "from": 1610,
+     "to": 1670,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_arena_0300",
+     "day": "d4",
+     "stage": "arena",
+     "artist": "Andrew Maze",
+     "genre": "Dance",
+     "time": "03:00",
+     "end": "03:45",
+     "from": 1620,
+     "to": 1665,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_0350",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Nine Vicious",
+     "genre": "Rap",
+     "time": "03:50",
+     "end": "04:35",
+     "from": 1670,
+     "to": 1715,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_essence_0400",
+     "day": "d4",
+     "stage": "essence",
+     "artist": "Tony One",
+     "genre": "Manele-trap",
+     "time": "04:00",
+     "end": "04:45",
+     "from": 1680,
+     "to": 1725,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d4_main_0435",
+     "day": "d4",
+     "stage": "main",
+     "artist": "Azteca",
+     "genre": "Trap",
+     "time": "04:35",
+     "end": "05:20",
+     "from": 1715,
+     "to": 1760,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_1700",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "DJ Undoo",
+     "genre": "Hip-hop DJ",
+     "time": "17:00",
+     "end": "18:10",
+     "from": 1020,
+     "to": 1090,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_1800",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Ursaru & Madatorricelli",
+     "genre": "Trap",
+     "time": "18:00",
+     "end": "18:40",
+     "from": 1080,
+     "to": 1120,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_1840",
+     "day": "d5",
+     "stage": "main",
+     "artist": "M.G.L.",
+     "genre": "Trap",
+     "time": "18:40",
+     "end": "19:25",
+     "from": 1120,
+     "to": 1165,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_1840",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Supernova",
+     "genre": "Trap",
+     "time": "18:40",
+     "end": "19:50",
+     "from": 1120,
+     "to": 1190,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_1925",
+     "day": "d5",
+     "stage": "main",
+     "artist": "DJ Moon (Ken Carson DJ)",
+     "genre": "DJ set",
+     "time": "19:25",
+     "end": "20:35",
+     "from": 1165,
+     "to": 1235,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_arena_2000",
+     "day": "d5",
+     "stage": "arena",
+     "artist": "Bergh C",
+     "genre": "Dance",
+     "time": "20:00",
+     "end": "21:10",
+     "from": 1200,
+     "to": 1270,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_2020",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Tania",
+     "genre": "Pop",
+     "time": "20:20",
+     "end": "21:20",
+     "from": 1220,
+     "to": 1280,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_2040",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Noua Unșpe",
+     "genre": "Trap",
+     "time": "20:40",
+     "end": "21:30",
+     "from": 1240,
+     "to": 1290,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_2120",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "HVNDS",
+     "genre": "Metal-trap",
+     "time": "21:20",
+     "end": "22:20",
+     "from": 1280,
+     "to": 1340,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_2130",
+     "day": "d5",
+     "stage": "main",
+     "artist": "SoFaygo",
+     "genre": "Melodic rap",
+     "time": "21:30",
+     "end": "22:40",
+     "from": 1290,
+     "to": 1360,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_2220",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "M.G.L.",
+     "genre": "Trap",
+     "time": "22:20",
+     "end": "23:10",
+     "from": 1340,
+     "to": 1390,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_arena_2220",
+     "day": "d5",
+     "stage": "arena",
+     "artist": "Andrew Dûm",
+     "genre": "House",
+     "time": "22:20",
+     "end": "23:30",
+     "from": 1340,
+     "to": 1410,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_2305",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Tyla",
+     "genre": "Pop",
+     "time": "23:05",
+     "end": "00:35",
+     "from": 1385,
+     "to": 1475,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_2310",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "AdelinMM",
+     "genre": "Trap",
+     "time": "23:10",
+     "end": "23:55",
+     "from": 1390,
+     "to": 1435,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_arena_2330",
+     "day": "d5",
+     "stage": "arena",
+     "artist": "Albwho",
+     "genre": "Dance",
+     "time": "23:30",
+     "end": "00:40",
+     "from": 1410,
+     "to": 1480,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_2355",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Ursaru & Madatorricelli",
+     "genre": "Trap",
+     "time": "23:55",
+     "end": "00:35",
+     "from": 1435,
+     "to": 1475,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_0035",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Blanco",
+     "genre": "Trap",
+     "time": "00:35",
+     "end": "01:20",
+     "from": 1475,
+     "to": 1520,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_0105",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Don Toliver",
+     "genre": "Melodic rap",
+     "time": "01:05",
+     "end": "02:35",
+     "from": 1505,
+     "to": 1595,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_0120",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Candyboii",
+     "genre": "Trap",
+     "time": "01:20",
+     "end": "02:10",
+     "from": 1520,
+     "to": 1570,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_0210",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Azteca & Sarba & Ray",
+     "genre": "Trap",
+     "time": "02:10",
+     "end": "03:10",
+     "from": 1570,
+     "to": 1630,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_0235",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Homixide Gang",
+     "genre": "Rage rap",
+     "time": "02:35",
+     "end": "03:35",
+     "from": 1595,
+     "to": 1655,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_0310",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Rava & Friends",
+     "genre": "Trap",
+     "time": "03:10",
+     "end": "04:10",
+     "from": 1630,
+     "to": 1690,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_0335",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Petre Ștefan",
+     "genre": "Trap",
+     "time": "03:35",
+     "end": "04:35",
+     "from": 1655,
+     "to": 1715,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_essence_0410",
+     "day": "d5",
+     "stage": "essence",
+     "artist": "Albert NBN",
+     "genre": "Trap",
+     "time": "04:10",
+     "end": "04:55",
+     "from": 1690,
+     "to": 1735,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "s_d5_main_0435",
+     "day": "d5",
+     "stage": "main",
+     "artist": "Ian",
+     "genre": "Trap",
+     "time": "04:35",
+     "end": "05:20",
+     "from": 1715,
+     "to": 1760,
+     "headliner": false,
+     "approx": true,
+     "event": false
+    }
+   ],
+   "appDay": "d2",
+   "appTime": "18:40",
+   "news": [
+    {
+     "title": "The full programme is out",
+     "date": "7 July 2026"
+    },
+    {
+     "title": "Tyla joins the line-up",
+     "date": "13 March 2026"
+    }
+   ],
+   "source": "beach-please.ro/previous-editions"
+  },
+  "nb": {
+   "id": "nb",
+   "name": "NIBIRU",
+   "dates": "24 Jun – 5 Sep 2027",
+   "place": "Costinești",
+   "word": "season",
+   "days": [
+    {
+     "id": "n0624",
+     "dow": "Thu",
+     "num": "24",
+     "long": "Thursday 24 June",
+     "date": "2027-06-24",
+     "tag": "Thu 24 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0625",
+     "dow": "Fri",
+     "num": "25",
+     "long": "Friday 25 June",
+     "date": "2027-06-25",
+     "tag": "Fri 25 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0626",
+     "dow": "Sat",
+     "num": "26",
+     "long": "Saturday 26 June",
+     "date": "2027-06-26",
+     "tag": "Sat 26 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0627",
+     "dow": "Sun",
+     "num": "27",
+     "long": "Sunday 27 June",
+     "date": "2027-06-27",
+     "tag": "Sun 27 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0628",
+     "dow": "Mon",
+     "num": "28",
+     "long": "Monday 28 June",
+     "date": "2027-06-28",
+     "tag": "Mon 28 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0629",
+     "dow": "Tue",
+     "num": "29",
+     "long": "Tuesday 29 June",
+     "date": "2027-06-29",
+     "tag": "Tue 29 Jun",
+     "event": "Balkan Fire"
+    },
+    {
+     "id": "n0630",
+     "dow": "Wed",
+     "num": "30",
+     "long": "Wednesday 30 June",
+     "date": "2027-06-30",
+     "tag": "Wed 30 Jun",
+     "event": ""
+    },
+    {
+     "id": "n0701",
+     "dow": "Thu",
+     "num": "1",
+     "long": "Thursday 1 July",
+     "date": "2027-07-01",
+     "tag": "Thu 1 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0702",
+     "dow": "Fri",
+     "num": "2",
+     "long": "Friday 2 July",
+     "date": "2027-07-02",
+     "tag": "Fri 2 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0703",
+     "dow": "Sat",
+     "num": "3",
+     "long": "Saturday 3 July",
+     "date": "2027-07-03",
+     "tag": "Sat 3 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0704",
+     "dow": "Sun",
+     "num": "4",
+     "long": "Sunday 4 July",
+     "date": "2027-07-04",
+     "tag": "Sun 4 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0705",
+     "dow": "Mon",
+     "num": "5",
+     "long": "Monday 5 July",
+     "date": "2027-07-05",
+     "tag": "Mon 5 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0706",
+     "dow": "Tue",
+     "num": "6",
+     "long": "Tuesday 6 July",
+     "date": "2027-07-06",
+     "tag": "Tue 6 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0707",
+     "dow": "Wed",
+     "num": "7",
+     "long": "Wednesday 7 July",
+     "date": "2027-07-07",
+     "tag": "Wed 7 Jul",
+     "event": "Beach, Please!"
+    },
+    {
+     "id": "n0708",
+     "dow": "Thu",
+     "num": "8",
+     "long": "Thursday 8 July",
+     "date": "2027-07-08",
+     "tag": "Thu 8 Jul",
+     "event": "Beach, Please!"
+    },
+    {
+     "id": "n0709",
+     "dow": "Fri",
+     "num": "9",
+     "long": "Friday 9 July",
+     "date": "2027-07-09",
+     "tag": "Fri 9 Jul",
+     "event": "Beach, Please!"
+    },
+    {
+     "id": "n0710",
+     "dow": "Sat",
+     "num": "10",
+     "long": "Saturday 10 July",
+     "date": "2027-07-10",
+     "tag": "Sat 10 Jul",
+     "event": "Beach, Please!"
+    },
+    {
+     "id": "n0711",
+     "dow": "Sun",
+     "num": "11",
+     "long": "Sunday 11 July",
+     "date": "2027-07-11",
+     "tag": "Sun 11 Jul",
+     "event": "Beach, Please!"
+    },
+    {
+     "id": "n0712",
+     "dow": "Mon",
+     "num": "12",
+     "long": "Monday 12 July",
+     "date": "2027-07-12",
+     "tag": "Mon 12 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0713",
+     "dow": "Tue",
+     "num": "13",
+     "long": "Tuesday 13 July",
+     "date": "2027-07-13",
+     "tag": "Tue 13 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0714",
+     "dow": "Wed",
+     "num": "14",
+     "long": "Wednesday 14 July",
+     "date": "2027-07-14",
+     "tag": "Wed 14 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0715",
+     "dow": "Thu",
+     "num": "15",
+     "long": "Thursday 15 July",
+     "date": "2027-07-15",
+     "tag": "Thu 15 Jul",
+     "event": "Galaxia Festival"
+    },
+    {
+     "id": "n0716",
+     "dow": "Fri",
+     "num": "16",
+     "long": "Friday 16 July",
+     "date": "2027-07-16",
+     "tag": "Fri 16 Jul",
+     "event": "Galaxia Festival"
+    },
+    {
+     "id": "n0717",
+     "dow": "Sat",
+     "num": "17",
+     "long": "Saturday 17 July",
+     "date": "2027-07-17",
+     "tag": "Sat 17 Jul",
+     "event": "Galaxia Festival"
+    },
+    {
+     "id": "n0718",
+     "dow": "Sun",
+     "num": "18",
+     "long": "Sunday 18 July",
+     "date": "2027-07-18",
+     "tag": "Sun 18 Jul",
+     "event": "Galaxia Festival"
+    },
+    {
+     "id": "n0719",
+     "dow": "Mon",
+     "num": "19",
+     "long": "Monday 19 July",
+     "date": "2027-07-19",
+     "tag": "Mon 19 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0720",
+     "dow": "Tue",
+     "num": "20",
+     "long": "Tuesday 20 July",
+     "date": "2027-07-20",
+     "tag": "Tue 20 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0721",
+     "dow": "Wed",
+     "num": "21",
+     "long": "Wednesday 21 July",
+     "date": "2027-07-21",
+     "tag": "Wed 21 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0722",
+     "dow": "Thu",
+     "num": "22",
+     "long": "Thursday 22 July",
+     "date": "2027-07-22",
+     "tag": "Thu 22 Jul",
+     "event": "Nebula X"
+    },
+    {
+     "id": "n0723",
+     "dow": "Fri",
+     "num": "23",
+     "long": "Friday 23 July",
+     "date": "2027-07-23",
+     "tag": "Fri 23 Jul",
+     "event": "Nebula X"
+    },
+    {
+     "id": "n0724",
+     "dow": "Sat",
+     "num": "24",
+     "long": "Saturday 24 July",
+     "date": "2027-07-24",
+     "tag": "Sat 24 Jul",
+     "event": "Nebula X"
+    },
+    {
+     "id": "n0725",
+     "dow": "Sun",
+     "num": "25",
+     "long": "Sunday 25 July",
+     "date": "2027-07-25",
+     "tag": "Sun 25 Jul",
+     "event": "Nebula X"
+    },
+    {
+     "id": "n0726",
+     "dow": "Mon",
+     "num": "26",
+     "long": "Monday 26 July",
+     "date": "2027-07-26",
+     "tag": "Mon 26 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0727",
+     "dow": "Tue",
+     "num": "27",
+     "long": "Tuesday 27 July",
+     "date": "2027-07-27",
+     "tag": "Tue 27 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0728",
+     "dow": "Wed",
+     "num": "28",
+     "long": "Wednesday 28 July",
+     "date": "2027-07-28",
+     "tag": "Wed 28 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0729",
+     "dow": "Thu",
+     "num": "29",
+     "long": "Thursday 29 July",
+     "date": "2027-07-29",
+     "tag": "Thu 29 Jul",
+     "event": ""
+    },
+    {
+     "id": "n0730",
+     "dow": "Fri",
+     "num": "30",
+     "long": "Friday 30 July",
+     "date": "2027-07-30",
+     "tag": "Fri 30 Jul",
+     "event": "Balkan Fire"
+    },
+    {
+     "id": "n0731",
+     "dow": "Sat",
+     "num": "31",
+     "long": "Saturday 31 July",
+     "date": "2027-07-31",
+     "tag": "Sat 31 Jul",
+     "event": "Rock Days"
+    },
+    {
+     "id": "n0801",
+     "dow": "Sun",
+     "num": "1",
+     "long": "Sunday 1 August",
+     "date": "2027-08-01",
+     "tag": "Sun 1 Aug",
+     "event": "Rock Days"
+    },
+    {
+     "id": "n0802",
+     "dow": "Mon",
+     "num": "2",
+     "long": "Monday 2 August",
+     "date": "2027-08-02",
+     "tag": "Mon 2 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0803",
+     "dow": "Tue",
+     "num": "3",
+     "long": "Tuesday 3 August",
+     "date": "2027-08-03",
+     "tag": "Tue 3 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0804",
+     "dow": "Wed",
+     "num": "4",
+     "long": "Wednesday 4 August",
+     "date": "2027-08-04",
+     "tag": "Wed 4 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0805",
+     "dow": "Thu",
+     "num": "5",
+     "long": "Thursday 5 August",
+     "date": "2027-08-05",
+     "tag": "Thu 5 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0806",
+     "dow": "Fri",
+     "num": "6",
+     "long": "Friday 6 August",
+     "date": "2027-08-06",
+     "tag": "Fri 6 Aug",
+     "event": "K-Pop Days"
+    },
+    {
+     "id": "n0807",
+     "dow": "Sat",
+     "num": "7",
+     "long": "Saturday 7 August",
+     "date": "2027-08-07",
+     "tag": "Sat 7 Aug",
+     "event": "K-Pop Days"
+    },
+    {
+     "id": "n0808",
+     "dow": "Sun",
+     "num": "8",
+     "long": "Sunday 8 August",
+     "date": "2027-08-08",
+     "tag": "Sun 8 Aug",
+     "event": "K-Pop Days"
+    },
+    {
+     "id": "n0809",
+     "dow": "Mon",
+     "num": "9",
+     "long": "Monday 9 August",
+     "date": "2027-08-09",
+     "tag": "Mon 9 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0810",
+     "dow": "Tue",
+     "num": "10",
+     "long": "Tuesday 10 August",
+     "date": "2027-08-10",
+     "tag": "Tue 10 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0811",
+     "dow": "Wed",
+     "num": "11",
+     "long": "Wednesday 11 August",
+     "date": "2027-08-11",
+     "tag": "Wed 11 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0812",
+     "dow": "Thu",
+     "num": "12",
+     "long": "Thursday 12 August",
+     "date": "2027-08-12",
+     "tag": "Thu 12 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0813",
+     "dow": "Fri",
+     "num": "13",
+     "long": "Friday 13 August",
+     "date": "2027-08-13",
+     "tag": "Fri 13 Aug",
+     "event": "Stardust"
+    },
+    {
+     "id": "n0814",
+     "dow": "Sat",
+     "num": "14",
+     "long": "Saturday 14 August",
+     "date": "2027-08-14",
+     "tag": "Sat 14 Aug",
+     "event": "Stardust"
+    },
+    {
+     "id": "n0815",
+     "dow": "Sun",
+     "num": "15",
+     "long": "Sunday 15 August",
+     "date": "2027-08-15",
+     "tag": "Sun 15 Aug",
+     "event": "Stardust"
+    },
+    {
+     "id": "n0816",
+     "dow": "Mon",
+     "num": "16",
+     "long": "Monday 16 August",
+     "date": "2027-08-16",
+     "tag": "Mon 16 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0817",
+     "dow": "Tue",
+     "num": "17",
+     "long": "Tuesday 17 August",
+     "date": "2027-08-17",
+     "tag": "Tue 17 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0818",
+     "dow": "Wed",
+     "num": "18",
+     "long": "Wednesday 18 August",
+     "date": "2027-08-18",
+     "tag": "Wed 18 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0819",
+     "dow": "Thu",
+     "num": "19",
+     "long": "Thursday 19 August",
+     "date": "2027-08-19",
+     "tag": "Thu 19 Aug",
+     "event": "Balkan Fire"
+    },
+    {
+     "id": "n0820",
+     "dow": "Fri",
+     "num": "20",
+     "long": "Friday 20 August",
+     "date": "2027-08-20",
+     "tag": "Fri 20 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0821",
+     "dow": "Sat",
+     "num": "21",
+     "long": "Saturday 21 August",
+     "date": "2027-08-21",
+     "tag": "Sat 21 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0822",
+     "dow": "Sun",
+     "num": "22",
+     "long": "Sunday 22 August",
+     "date": "2027-08-22",
+     "tag": "Sun 22 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0823",
+     "dow": "Mon",
+     "num": "23",
+     "long": "Monday 23 August",
+     "date": "2027-08-23",
+     "tag": "Mon 23 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0824",
+     "dow": "Tue",
+     "num": "24",
+     "long": "Tuesday 24 August",
+     "date": "2027-08-24",
+     "tag": "Tue 24 Aug",
+     "event": "Popcorn Days"
+    },
+    {
+     "id": "n0825",
+     "dow": "Wed",
+     "num": "25",
+     "long": "Wednesday 25 August",
+     "date": "2027-08-25",
+     "tag": "Wed 25 Aug",
+     "event": "Popcorn Days"
+    },
+    {
+     "id": "n0826",
+     "dow": "Thu",
+     "num": "26",
+     "long": "Thursday 26 August",
+     "date": "2027-08-26",
+     "tag": "Thu 26 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0827",
+     "dow": "Fri",
+     "num": "27",
+     "long": "Friday 27 August",
+     "date": "2027-08-27",
+     "tag": "Fri 27 Aug",
+     "event": "RETROGRADE"
+    },
+    {
+     "id": "n0828",
+     "dow": "Sat",
+     "num": "28",
+     "long": "Saturday 28 August",
+     "date": "2027-08-28",
+     "tag": "Sat 28 Aug",
+     "event": "RETROGRADE"
+    },
+    {
+     "id": "n0829",
+     "dow": "Sun",
+     "num": "29",
+     "long": "Sunday 29 August",
+     "date": "2027-08-29",
+     "tag": "Sun 29 Aug",
+     "event": "RETROGRADE"
+    },
+    {
+     "id": "n0830",
+     "dow": "Mon",
+     "num": "30",
+     "long": "Monday 30 August",
+     "date": "2027-08-30",
+     "tag": "Mon 30 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0831",
+     "dow": "Tue",
+     "num": "31",
+     "long": "Tuesday 31 August",
+     "date": "2027-08-31",
+     "tag": "Tue 31 Aug",
+     "event": ""
+    },
+    {
+     "id": "n0901",
+     "dow": "Wed",
+     "num": "1",
+     "long": "Wednesday 1 September",
+     "date": "2027-09-01",
+     "tag": "Wed 1 Sep",
+     "event": ""
+    },
+    {
+     "id": "n0902",
+     "dow": "Thu",
+     "num": "2",
+     "long": "Thursday 2 September",
+     "date": "2027-09-02",
+     "tag": "Thu 2 Sep",
+     "event": ""
+    },
+    {
+     "id": "n0903",
+     "dow": "Fri",
+     "num": "3",
+     "long": "Friday 3 September",
+     "date": "2027-09-03",
+     "tag": "Fri 3 Sep",
+     "event": ""
+    },
+    {
+     "id": "n0904",
+     "dow": "Sat",
+     "num": "4",
+     "long": "Saturday 4 September",
+     "date": "2027-09-04",
+     "tag": "Sat 4 Sep",
+     "event": ""
+    },
+    {
+     "id": "n0905",
+     "dow": "Sun",
+     "num": "5",
+     "long": "Sunday 5 September",
+     "date": "2027-09-05",
+     "tag": "Sun 5 Sep",
+     "event": ""
+    }
+   ],
+   "stages": [
+    {
+     "id": "main",
+     "name": "Center Stage"
+    },
+    {
+     "id": "essence",
+     "name": "Beer Garden"
+    },
+    {
+     "id": "arena",
+     "name": "NIBIRU Arena"
+    }
+   ],
+   "sets": [
+    {
+     "id": "n_n0624_essence",
+     "day": "n0624",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0624_main",
+     "day": "n0624",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0625_essence",
+     "day": "n0625",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0626_essence",
+     "day": "n0626",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0627_essence",
+     "day": "n0627",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0627_main",
+     "day": "n0627",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0628_main",
+     "day": "n0628",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0629_arena",
+     "day": "n0629",
+     "stage": "arena",
+     "artist": "Leo de la Roșiori",
+     "genre": "Balkan Fire · manele",
+     "time": "20:00",
+     "end": "03:00",
+     "from": 1200,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0630_main",
+     "day": "n0630",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0701_essence",
+     "day": "n0701",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0701_main",
+     "day": "n0701",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0702_essence",
+     "day": "n0702",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0704_essence",
+     "day": "n0704",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0704_essence_2",
+     "day": "n0704",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0704_main",
+     "day": "n0704",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0705_main",
+     "day": "n0705",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0707_arena",
+     "day": "n0707",
+     "stage": "arena",
+     "artist": "Beach, Please!",
+     "genre": "Hip-hop and trap",
+     "time": "15:00",
+     "end": "03:00",
+     "from": 900,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0708_arena",
+     "day": "n0708",
+     "stage": "arena",
+     "artist": "Beach, Please!",
+     "genre": "Hip-hop and trap",
+     "time": "15:00",
+     "end": "03:00",
+     "from": 900,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0709_arena",
+     "day": "n0709",
+     "stage": "arena",
+     "artist": "Beach, Please!",
+     "genre": "Hip-hop and trap",
+     "time": "15:00",
+     "end": "03:00",
+     "from": 900,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0710_arena",
+     "day": "n0710",
+     "stage": "arena",
+     "artist": "Beach, Please!",
+     "genre": "Hip-hop and trap",
+     "time": "15:00",
+     "end": "03:00",
+     "from": 900,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0711_arena",
+     "day": "n0711",
+     "stage": "arena",
+     "artist": "Beach, Please!",
+     "genre": "Hip-hop and trap",
+     "time": "15:00",
+     "end": "03:00",
+     "from": 900,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0714_essence",
+     "day": "n0714",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0714_main",
+     "day": "n0714",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0715_arena",
+     "day": "n0715",
+     "stage": "arena",
+     "artist": "Galaxia",
+     "genre": "Becky G, Lucenzo and more",
+     "time": "16:00",
+     "end": "03:00",
+     "from": 960,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0715_essence",
+     "day": "n0715",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0715_main",
+     "day": "n0715",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0716_arena",
+     "day": "n0716",
+     "stage": "arena",
+     "artist": "Galaxia",
+     "genre": "Becky G, Lucenzo and more",
+     "time": "16:00",
+     "end": "03:00",
+     "from": 960,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0716_essence",
+     "day": "n0716",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0716_essence_2",
+     "day": "n0716",
+     "stage": "essence",
+     "artist": "Costel Biju",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0717_arena",
+     "day": "n0717",
+     "stage": "arena",
+     "artist": "Galaxia",
+     "genre": "Becky G, Lucenzo and more",
+     "time": "16:00",
+     "end": "03:00",
+     "from": 960,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0718_arena",
+     "day": "n0718",
+     "stage": "arena",
+     "artist": "Galaxia",
+     "genre": "Becky G, Lucenzo and more",
+     "time": "16:00",
+     "end": "03:00",
+     "from": 960,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0718_main",
+     "day": "n0718",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0719_essence",
+     "day": "n0719",
+     "stage": "essence",
+     "artist": "Alex Botea",
+     "genre": "",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0719_main",
+     "day": "n0719",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0720_essence",
+     "day": "n0720",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0721_main",
+     "day": "n0721",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0722_arena",
+     "day": "n0722",
+     "stage": "arena",
+     "artist": "Nebula X",
+     "genre": "EDM, techno and house",
+     "time": "16:00",
+     "end": "23:59",
+     "from": 960,
+     "to": 1439,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0722_essence",
+     "day": "n0722",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0722_main",
+     "day": "n0722",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0723_arena",
+     "day": "n0723",
+     "stage": "arena",
+     "artist": "Nebula X",
+     "genre": "EDM, techno and house",
+     "time": "16:00",
+     "end": "23:59",
+     "from": 960,
+     "to": 1439,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0723_essence",
+     "day": "n0723",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0724_arena",
+     "day": "n0724",
+     "stage": "arena",
+     "artist": "Nebula X",
+     "genre": "EDM, techno and house",
+     "time": "16:00",
+     "end": "23:59",
+     "from": 960,
+     "to": 1439,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0724_essence",
+     "day": "n0724",
+     "stage": "essence",
+     "artist": "Costel Biju",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0725_arena",
+     "day": "n0725",
+     "stage": "arena",
+     "artist": "Nebula X",
+     "genre": "EDM, techno and house",
+     "time": "16:00",
+     "end": "23:59",
+     "from": 960,
+     "to": 1439,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0725_main",
+     "day": "n0725",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0726_essence",
+     "day": "n0726",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0726_main",
+     "day": "n0726",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0727_essence",
+     "day": "n0727",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0728_essence",
+     "day": "n0728",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0728_main",
+     "day": "n0728",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0729_main",
+     "day": "n0729",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0730_arena",
+     "day": "n0730",
+     "stage": "arena",
+     "artist": "Leo de la Roșiori",
+     "genre": "Balkan Fire · manele",
+     "time": "20:00",
+     "end": "03:00",
+     "from": 1200,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0730_essence",
+     "day": "n0730",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0731_arena",
+     "day": "n0731",
+     "stage": "arena",
+     "artist": "Rock Days",
+     "genre": "Europe, Alternosfera, Vița de Vie and more",
+     "time": "18:00",
+     "end": "03:00",
+     "from": 1080,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0801_arena",
+     "day": "n0801",
+     "stage": "arena",
+     "artist": "Rock Days",
+     "genre": "Europe, Alternosfera, Vița de Vie and more",
+     "time": "18:00",
+     "end": "03:00",
+     "from": 1080,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0801_essence",
+     "day": "n0801",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0801_main",
+     "day": "n0801",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0802_essence",
+     "day": "n0802",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0802_essence_2",
+     "day": "n0802",
+     "stage": "essence",
+     "artist": "Alex Botea",
+     "genre": "",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0802_main",
+     "day": "n0802",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0803_essence",
+     "day": "n0803",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0804_essence",
+     "day": "n0804",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0804_main",
+     "day": "n0804",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0805_main",
+     "day": "n0805",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0806_arena",
+     "day": "n0806",
+     "stage": "arena",
+     "artist": "K-Pop Days",
+     "genre": "K-Pop",
+     "time": "18:30",
+     "end": "03:00",
+     "from": 1110,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0806_essence",
+     "day": "n0806",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0806_essence_2",
+     "day": "n0806",
+     "stage": "essence",
+     "artist": "Costel Biju",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0807_arena",
+     "day": "n0807",
+     "stage": "arena",
+     "artist": "K-Pop Days",
+     "genre": "K-Pop",
+     "time": "18:30",
+     "end": "03:00",
+     "from": 1110,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0808_arena",
+     "day": "n0808",
+     "stage": "arena",
+     "artist": "K-Pop Days",
+     "genre": "K-Pop",
+     "time": "18:30",
+     "end": "03:00",
+     "from": 1110,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0809_essence",
+     "day": "n0809",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0809_main",
+     "day": "n0809",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0810_essence",
+     "day": "n0810",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0811_essence",
+     "day": "n0811",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0811_main",
+     "day": "n0811",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0812_essence",
+     "day": "n0812",
+     "stage": "essence",
+     "artist": "Alex Botea",
+     "genre": "",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0812_main",
+     "day": "n0812",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0813_arena",
+     "day": "n0813",
+     "stage": "arena",
+     "artist": "Stardust",
+     "genre": "2 Unlimited, Haddaway, ATC and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0813_essence",
+     "day": "n0813",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0814_arena",
+     "day": "n0814",
+     "stage": "arena",
+     "artist": "Stardust",
+     "genre": "2 Unlimited, Haddaway, ATC and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0814_essence",
+     "day": "n0814",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0814_essence_2",
+     "day": "n0814",
+     "stage": "essence",
+     "artist": "Costel Biju",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0815_arena",
+     "day": "n0815",
+     "stage": "arena",
+     "artist": "Stardust",
+     "genre": "2 Unlimited, Haddaway, ATC and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0815_essence",
+     "day": "n0815",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0815_main",
+     "day": "n0815",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0816_essence",
+     "day": "n0816",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0816_main",
+     "day": "n0816",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0818_essence",
+     "day": "n0818",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0818_main",
+     "day": "n0818",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0819_arena",
+     "day": "n0819",
+     "stage": "arena",
+     "artist": "Leo de la Roșiori",
+     "genre": "Balkan Fire · manele",
+     "time": "20:00",
+     "end": "03:00",
+     "from": 1200,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0819_main",
+     "day": "n0819",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0820_essence",
+     "day": "n0820",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0821_essence",
+     "day": "n0821",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0822_essence",
+     "day": "n0822",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0822_main",
+     "day": "n0822",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0823_essence",
+     "day": "n0823",
+     "stage": "essence",
+     "artist": "Tzancă Uraganu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0823_main",
+     "day": "n0823",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0824_arena",
+     "day": "n0824",
+     "stage": "arena",
+     "artist": "Alexandra Stan",
+     "genre": "Popcorn Days",
+     "time": "18:30",
+     "end": "03:00",
+     "from": 1110,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0824_essence",
+     "day": "n0824",
+     "stage": "essence",
+     "artist": "Alex Botea",
+     "genre": "",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0825_arena",
+     "day": "n0825",
+     "stage": "arena",
+     "artist": "INNA",
+     "genre": "Popcorn Days",
+     "time": "18:30",
+     "end": "03:00",
+     "from": 1110,
+     "to": 1620,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0825_main",
+     "day": "n0825",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0826_main",
+     "day": "n0826",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0827_arena",
+     "day": "n0827",
+     "stage": "arena",
+     "artist": "RETROGRADE",
+     "genre": "Robin Thicke and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0827_essence",
+     "day": "n0827",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0828_arena",
+     "day": "n0828",
+     "stage": "arena",
+     "artist": "RETROGRADE",
+     "genre": "Robin Thicke and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0828_essence",
+     "day": "n0828",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0829_arena",
+     "day": "n0829",
+     "stage": "arena",
+     "artist": "RETROGRADE",
+     "genre": "Robin Thicke and more",
+     "time": "18:00",
+     "end": "02:00",
+     "from": 1080,
+     "to": 1560,
+     "headliner": true,
+     "approx": false,
+     "event": true
+    },
+    {
+     "id": "n_n0829_essence",
+     "day": "n0829",
+     "stage": "essence",
+     "artist": "Costel Biju",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0829_main",
+     "day": "n0829",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0830_essence",
+     "day": "n0830",
+     "stage": "essence",
+     "artist": "Luis Gabriel",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0830_main",
+     "day": "n0830",
+     "stage": "main",
+     "artist": "Smiley",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0901_essence",
+     "day": "n0901",
+     "stage": "essence",
+     "artist": "BDLP",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0901_main",
+     "day": "n0901",
+     "stage": "main",
+     "artist": "Theo Rose",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0902_essence",
+     "day": "n0902",
+     "stage": "essence",
+     "artist": "Alex Botea",
+     "genre": "",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0902_main",
+     "day": "n0902",
+     "stage": "main",
+     "artist": "Irina Rimes",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0903_essence",
+     "day": "n0903",
+     "stage": "essence",
+     "artist": "Iuly Neamtu",
+     "genre": "Manele",
+     "time": "22:00",
+     "end": "00:00",
+     "from": 1320,
+     "to": 1440,
+     "headliner": false,
+     "approx": false,
+     "event": false
+    },
+    {
+     "id": "n_n0905_main",
+     "day": "n0905",
+     "stage": "main",
+     "artist": "Alex Velea",
+     "genre": "Pop",
+     "time": "22:00",
+     "end": "23:00",
+     "from": 1320,
+     "to": 1380,
+     "headliner": true,
+     "approx": false,
+     "event": false
+    }
+   ],
+   "appDay": "n0715",
+   "appTime": "22:20",
+   "news": [
+    {
+     "title": "Galaxia Festival: four nights at the Arena",
+     "date": "15–18 July 2027"
+    },
+    {
+     "title": "Popcorn Days: Alexandra Stan and INNA",
+     "date": "24–25 August 2027"
+    }
+   ],
+   "source": "nibiru.net"
+  }
+ },
+ "shops": {
+  "bp": {
+   "currency": "EUR",
+   "types": [
+    {
+     "id": "pass",
+     "name": "Passes"
+    },
+    {
+     "id": "camping",
+     "name": "Camping"
+    },
+    {
+     "id": "addon",
+     "name": "Add-ons"
+    }
+   ],
+   "products": [
+    {
+     "id": "ga",
+     "name": "General Access",
+     "type": "pass",
+     "price": 143,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "gaplus",
+     "name": "General Access Plus",
+     "type": "pass",
+     "price": 189,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "gc",
+     "name": "Golden Circle",
+     "type": "pass",
+     "price": 284,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "vip",
+     "name": "VIP",
+     "type": "pass",
+     "price": 299,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "ultra",
+     "name": "Ultra VIP",
+     "type": "pass",
+     "price": 399,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "ultragc",
+     "name": "Ultra VIP + Golden Circle",
+     "type": "pass",
+     "price": 559,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "camp_pass",
+     "name": "Camping Pass",
+     "type": "camping",
+     "price": 75,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "camp_pre",
+     "name": "Pre-Pitched Tent",
+     "type": "camping",
+     "price": 75,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "glamp_2",
+     "name": "Glamping (2 people)",
+     "type": "camping",
+     "price": 425,
+     "soldOut": true,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "glamp_4",
+     "name": "Glamping (4 people)",
+     "type": "camping",
+     "price": 475,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "camp_van",
+     "name": "Campervan Pass",
+     "type": "camping",
+     "price": 359,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "bus",
+     "name": "Festival bus Constanța ↔ Costinești",
+     "type": "addon",
+     "price": 9,
+     "soldOut": false,
+     "example": true,
+     "from": false
+    },
+    {
+     "id": "airport",
+     "name": "Airport shuttle",
+     "type": "addon",
+     "price": 29,
+     "soldOut": false,
+     "example": true,
+     "from": false
+    },
+    {
+     "id": "locker",
+     "name": "Locker",
+     "type": "addon",
+     "price": 7,
+     "soldOut": false,
+     "example": true,
+     "from": false
+    },
+    {
+     "id": "fastlane",
+     "name": "Fast Lane day pass",
+     "type": "addon",
+     "price": 12,
+     "soldOut": false,
+     "example": true,
+     "from": false
+    },
+    {
+     "id": "power",
+     "name": "Power bank swap",
+     "type": "addon",
+     "price": 10,
+     "soldOut": false,
+     "example": true,
+     "from": false
+    },
+    {
+     "id": "up_vip",
+     "name": "Upgrade Pass → VIP",
+     "type": "addon",
+     "price": 119,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    }
+   ],
+   "note": "2027 shop prices, read 10 Dec 2026. Purchases here are simulated.",
+   "topups": [
+    50,
+    100,
+    200,
+    500
+   ]
+  },
+  "nb": {
+   "currency": "lei",
+   "types": [
+    {
+     "id": "promenade",
+     "name": "Promenade"
+    },
+    {
+     "id": "festival",
+     "name": "Festivals"
+    },
+    {
+     "id": "extra",
+     "name": "Extras"
+    }
+   ],
+   "products": [
+    {
+     "id": "prom_day",
+     "name": "Promenade day ticket",
+     "type": "promenade",
+     "price": 10,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "prom_any",
+     "name": "Promenade Any-Day",
+     "type": "promenade",
+     "price": 15,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_galaxia",
+     "name": "Galaxia Festival",
+     "type": "festival",
+     "price": 539,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_nebula",
+     "name": "Nebula X",
+     "type": "festival",
+     "price": 199,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_rock",
+     "name": "Rock Days",
+     "type": "festival",
+     "price": 239,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_kpop",
+     "name": "K-Pop Days",
+     "type": "festival",
+     "price": 439,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_stardust",
+     "name": "Stardust",
+     "type": "festival",
+     "price": 239,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_popcorn",
+     "name": "Popcorn Days",
+     "type": "festival",
+     "price": 119,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "f_retro",
+     "name": "RETROGRADE",
+     "type": "festival",
+     "price": 469,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "nb_garden",
+     "name": "Beer Garden concert",
+     "type": "extra",
+     "price": 79,
+     "soldOut": false,
+     "example": false,
+     "from": true
+    },
+    {
+     "id": "nb_balkan",
+     "name": "Balkan Fire at the Arena",
+     "type": "extra",
+     "price": 99,
+     "soldOut": false,
+     "example": false,
+     "from": true
+    },
+    {
+     "id": "nb_bus",
+     "name": "NIBIRU bus",
+     "type": "extra",
+     "price": 20,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    },
+    {
+     "id": "nb_drinks",
+     "name": "Drinks voucher",
+     "type": "extra",
+     "price": 25,
+     "soldOut": false,
+     "example": false,
+     "from": false
+    }
+   ],
+   "note": "Prices from nibiru.net, read 12 Dec 2026, for the 2027 season. Online prices rise in steps. Purchases here are simulated.",
+   "topups": [
+    50,
+    100,
+    200,
+    500
+   ]
+  }
+ },
+ "play": {
+  "bp": {
+   "passName": "Battle Pass",
+   "tasks": [
+    {
+     "id": "checkin",
+     "name": "Check in at the Main Stage",
+     "xp": 200
+    },
+    {
+     "id": "water",
+     "name": "Refill at a water point",
+     "xp": 100
+    },
+    {
+     "id": "crew",
+     "name": "Find your group on the map",
+     "xp": 100
+    },
+    {
+     "id": "story",
+     "name": "Watch last night’s story",
+     "xp": 150
+    },
+    {
+     "id": "bet",
+     "name": "Play Setlist Guess",
+     "xp": 200
+    },
+    {
+     "id": "lyric",
+     "name": "Finish the Lyric",
+     "xp": 150
+    },
+    {
+     "id": "bingo",
+     "name": "Get a row in Festival Bingo",
+     "xp": 200
+    },
+    {
+     "id": "radar",
+     "name": "Report a queue",
+     "xp": 50
+    }
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "xp": 100,
+     "name": "+10 lei on your wristband"
+    },
+    {
+     "level": 2,
+     "xp": 250,
+     "name": "Fast-lane drink"
+    },
+    {
+     "level": 3,
+     "xp": 450,
+     "name": "+20 lei on your wristband"
+    },
+    {
+     "level": 4,
+     "xp": 700,
+     "name": "20% off official merch"
+    },
+    {
+     "level": 5,
+     "xp": 1000,
+     "name": "Free locker for a night"
+    },
+    {
+     "level": 6,
+     "xp": 1300,
+     "name": "+30 lei on your wristband"
+    },
+    {
+     "level": 7,
+     "xp": 1650,
+     "name": "Fast-lane entry tomorrow"
+    },
+    {
+     "level": 8,
+     "xp": 2000,
+     "name": "2027 early-bird priority"
+    }
+   ]
+  },
+  "nb": {
+   "passName": "Season Pass",
+   "tasks": [
+    {
+     "id": "checkin",
+     "name": "Check in at NIBIRU Arena",
+     "xp": 200
+    },
+    {
+     "id": "water",
+     "name": "See the Planet Museum",
+     "xp": 100
+    },
+    {
+     "id": "crew",
+     "name": "Find your group",
+     "xp": 100
+    },
+    {
+     "id": "story",
+     "name": "Watch last night’s story",
+     "xp": 150
+    },
+    {
+     "id": "bet",
+     "name": "Play Setlist Guess",
+     "xp": 200
+    },
+    {
+     "id": "lyric",
+     "name": "Finish the Lyric",
+     "xp": 150
+    },
+    {
+     "id": "bingo",
+     "name": "Get a row in Bingo",
+     "xp": 200
+    },
+    {
+     "id": "radar",
+     "name": "Report a queue",
+     "xp": 50
+    }
+   ],
+   "levels": [
+    {
+     "level": 1,
+     "xp": 100,
+     "name": "+10 lei on your NIBIRU card"
+    },
+    {
+     "level": 2,
+     "xp": 250,
+     "name": "Fast-lane drink"
+    },
+    {
+     "level": 3,
+     "xp": 450,
+     "name": "+20 lei on your NIBIRU card"
+    },
+    {
+     "level": 4,
+     "xp": 700,
+     "name": "20% off NIBIRU merch"
+    },
+    {
+     "level": 5,
+     "xp": 1000,
+     "name": "A ride on the Ferris Wheel"
+    },
+    {
+     "level": 6,
+     "xp": 1300,
+     "name": "+30 lei on your NIBIRU card"
+    },
+    {
+     "level": 7,
+     "xp": 1650,
+     "name": "A Promenade Any-Day ticket"
+    },
+    {
+     "level": 8,
+     "xp": 2000,
+     "name": "First pick for 2027"
+    }
+   ]
+  }
+ },
+ "games": [
+  {
+   "id": "drop",
+   "name": "Bass Drop",
+   "group": "arcade",
+   "xpMin": 100,
+   "xpMax": 200
+  },
+  {
+   "id": "catch",
+   "name": "Shaorma Catch",
+   "group": "arcade",
+   "xpMin": 60,
+   "xpMax": 180
+  },
+  {
+   "id": "loud",
+   "name": "Crowd Loud",
+   "group": "arcade",
+   "xpMin": 60,
+   "xpMax": 150
+  },
+  {
+   "id": "spin",
+   "name": "Spin Chaos",
+   "group": "arcade",
+   "xpMin": 50,
+   "xpMax": 150
+  },
+  {
+   "id": "wordle",
+   "name": "Festival Wordle",
+   "group": "arcade",
+   "xpMin": 20,
+   "xpMax": 150
+  },
+  {
+   "id": "bet",
+   "name": "Setlist Guess",
+   "group": "picks",
+   "xpMin": 200,
+   "xpMax": 200
+  },
+  {
+   "id": "lyric",
+   "name": "Finish the Lyric",
+   "group": "picks",
+   "xpMin": 150,
+   "xpMax": 150
+  },
+  {
+   "id": "bingo",
+   "name": "Festival Bingo",
+   "group": "picks",
+   "xpMin": 200,
+   "xpMax": 200
+  },
+  {
+   "id": "radar",
+   "name": "Queue Radar",
+   "group": "picks",
+   "xpMin": 50,
+   "xpMax": 50
+  }
+ ],
+ "looks": [
+  {
+   "id": "raw",
+   "name": "No Filter (Raw)"
+  },
+  {
+   "id": "vhs",
+   "name": "3AM VHS Tape"
+  },
+  {
+   "id": "receipt",
+   "name": "Night Receipt"
+  },
+  {
+   "id": "editorial",
+   "name": "Editorial Cut"
+  },
+  {
+   "id": "glitch",
+   "name": "Cyber Glitch 2026"
+  },
+  {
+   "id": "film35",
+   "name": "Disposable 35mm"
+  },
+  {
+   "id": "y2k",
+   "name": "Y2K Camcorder"
+  },
+  {
+   "id": "thermal",
+   "name": "Thermal Bass"
+  }
+ ],
+ "artistFilters": {
+  "named": [
+   {
+    "artist": "INNA",
+    "title": "Mirrorball"
+   },
+   {
+    "artist": "Yeat",
+    "title": "Rage Bell"
+   },
+   {
+    "artist": "Steve Aoki",
+    "title": "Cake Drop"
+   },
+   {
+    "artist": "Timbaland",
+    "title": "Beat Machine"
+   },
+   {
+    "artist": "Busta Rhymes",
+    "title": "Fast Forward"
+   },
+   {
+    "artist": "Travis Scott",
+    "title": "Throwback Flames"
+   }
+  ],
+  "generic": "Main Stage Spotlight",
+  "lastSummer": [
+   {
+    "artist": "PADO & BELU",
+    "headliner": false
+   },
+   {
+    "artist": "Dirty Nano",
+    "headliner": false
+   },
+   {
+    "artist": "Irina Rimes",
+    "headliner": false
+   },
+   {
+    "artist": "Steve Aoki",
+    "headliner": true
+   },
+   {
+    "artist": "EVE",
+    "headliner": false
+   },
+   {
+    "artist": "Timbaland",
+    "headliner": true
+   },
+   {
+    "artist": "Keri Hilson",
+    "headliner": false
+   },
+   {
+    "artist": "Fat Joe",
+    "headliner": true
+   },
+   {
+    "artist": "La Familia",
+    "headliner": false
+   },
+   {
+    "artist": "Busta Rhymes",
+    "headliner": true
+   }
+  ]
+ },
+ "shareTargets": [
+  {
+   "id": "instagram",
+   "name": "Post to Instagram"
+  },
+  {
+   "id": "tiktok",
+   "name": "Post to TikTok"
+  },
+  {
+   "id": "save",
+   "name": "Save video to phone"
+  }
+ ],
+ "groups": [
+  {
+   "id": "crew_1",
+   "name": "Gașca din Drumul Taberei",
+   "home": "București"
+  },
+  {
+   "id": "crew_2",
+   "name": "Cluj → Costinești",
+   "home": "Cluj-Napoca"
+  },
+  {
+   "id": "crew_3",
+   "name": "Ultimul Tren spre Mare",
+   "home": "Timișoara / Arad"
+  },
+  {
+   "id": "crew_4",
+   "name": "Brigada de la Corturi",
+   "home": "Brașov / Iași"
+  },
+  {
+   "id": "crew_5",
+   "name": "Plaja de la 4AM",
+   "home": "Constanța"
+  },
+  {
+   "id": "crew_6",
+   "name": "Nisip în Adidași",
+   "home": "Ploiești"
+  }
+ ],
+ "board": {
+  "players": {
+   "adult": [
+    "bass.baron",
+    "mihai_drops",
+    "ana.encore",
+    "nofilter.ro",
+    "strobe_kid",
+    "raluca.wav",
+    "mockingbird.mc",
+    "costi.rave",
+    "lasthotel",
+    "vlad.on.decks",
+    "sunburnt_sef",
+    "ioana.loud",
+    "shaorma.king",
+    "midnight.matei",
+    "glitter.geo",
+    "kickdrum.kati",
+    "radu.reverb",
+    "frontrow.fane",
+    "sandals.only",
+    "echo.elena",
+    "wifi.lost",
+    "paul.n.bass",
+    "neon.nico",
+    "sleep.later"
+   ],
+   "minor": [
+    "lemonade.lu",
+    "pixel.petra",
+    "skate.sorin",
+    "confetti.cata",
+    "bingo.bogdan",
+    "mango.mara",
+    "snack.squad",
+    "tic.tac.teo",
+    "wave.wendy",
+    "rocket.rux",
+    "disco.dani",
+    "cloud.clara",
+    "jump.jojo",
+    "kite.kris",
+    "popcorn.pati",
+    "level.leo",
+    "sunny.sia",
+    "turbo.tibi",
+    "echo.emi",
+    "beat.bibi",
+    "nacho.nelu",
+    "star.stef",
+    "zoom.zara",
+    "loop.luca"
+   ]
+  },
+  "picks": {
+   "bet": 200,
+   "lyric": 150,
+   "bingo": 200,
+   "radar": 50
+  },
+  "prizes": {
+   "bp": {
+    "adult": {
+     "day": {
+      "title": "Golden Circle for tomorrow",
+      "line": "Watch tomorrow’s Main Stage from the front zone"
+     },
+     "all": {
+      "title": "Two Ultra VIP + Golden Circle passes for 2027",
+      "line": "All five days, the top pass the festival sells"
+     }
+    },
+    "minor": {
+     "day": {
+      "title": "Golden Circle for tomorrow",
+      "line": "Watch tomorrow’s Main Stage from the front zone"
+     },
+     "all": {
+      "title": "Two Golden Circle passes for 2027",
+      "line": "All five days, right at the front"
+     }
+    }
+   },
+   "nb": {
+    "adult": {
+     "day": {
+      "title": "Two Any-Day tickets",
+      "line": "For the Promenade, any evening this season"
+     },
+     "all": {
+      "title": "Every NIBIRU festival next summer, for two",
+      "line": "One pass each to every Arena festival"
+     }
+    },
+    "minor": {
+     "day": {
+      "title": "Two Any-Day tickets",
+      "line": "For the Promenade, any evening this season"
+     },
+     "all": {
+      "title": "Every NIBIRU festival next summer, for two",
+      "line": "One pass each to every Arena festival"
+     }
+    }
+   }
+  }
+ }
+}

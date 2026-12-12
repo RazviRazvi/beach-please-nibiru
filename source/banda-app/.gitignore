@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+
+# fans' clips, the artist catalogue and posts (local demo store)
+data/

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding preview (local)</title>
+<style>
+  body { margin: 0; background: #111; color: #ccc; font: 13px system-ui; }
+  #bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+  #bar button { background: #222; color: #ddd; border: 1px solid #333; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+  #stage { display: flex; justify-content: center; padding: 8px; }
+  #frame { width: 390px; height: 844px; position: relative; overflow: hidden; outline: 1px solid #333; }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="frame"></div></div>
+<script>
+/* A rough local stand-in for the Design canvas runtime, only to look at the screens: it expands {{holes}}, <sc-for>, <sc-if>,
+   runs renderVals(), wires onClick/onChange/ref and maps /_blob/ ids to the local media files. */
+const BLOBS = {
+  '7a414d251401eaf2efd4ee9079abd9a2': 'stage', 'e2d214852c2d694f2033ddf80156b451': 'crowd', 'e69359e24384b0084bfa47eb9872f650': 'lasers',
+  '4fda47b850972ce1bf8cc80649c211cd': 'dj', '11b0c601758d2a7ddee9bdb875d1985a': 'fireworks', 'fb433322d2bf2d32b372483d3d8117e5': 'friends-dance',
+  'cb8811ba525b6dcc45c0c60a334b4c32': 'club', '6f203b819156252fee9c3f9f8326b731': 'campfire', '6d44051604cb1fd22380ae9b9a112a16': 'sunrise',
+}
+const FILES = ['Main', 'A2-Pocket', 'A3-Wristband', 'A4-Vibe', 'A5-Story', 'A6-Welcome', 'B1-Meet', 'B2-Hidden', 'B3-Swipe', 'B4-Sets', 'B4b-Quiz', 'B4c-Profile', 'B5-IRL', 'B6-Consent']
+class DCLogic { constructor(props) { this.props = props || {}; this.state = {} } setState(p) { Object.assign(this.state, p); paint() } }
+let comp = null, tpl = null, helmet = null
+const get = (scope, path) => path.trim().split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope)
+function lit(v) { v = v.trim(); if (v === 'true') return true; if (v === 'false') return false; return null }
+function val(scope, expr) { const l = lit(expr); return l !== null ? l : get(scope, expr) }
+function expand(node, scope, out) {
+  for (const n of [...node.childNodes]) {
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.textContent.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = val(scope, p); return v == null ? '' : v }))); continue }
+    if (n.nodeType !== 1) continue
+    const tag = n.tagName.toLowerCase()
+    if (tag === 'sc-for') {
+      const list = val(scope, n.getAttribute('list').replace(/[{}]/g, '')) || [], as = n.getAttribute('as')
+      list.forEach((it, i) => expand(n, Object.assign(Object.create(scope), { [as]: it, $index: i }), out)); continue
+    }
+    if (tag === 'sc-if') { if (val(scope, n.getAttribute('value').replace(/[{}]/g, ''))) expand(n, scope, out); continue }
+    const el = n.namespaceURI === 'http://www.w3.org/1999/xhtml' ? document.createElement(tag) : document.createElementNS(n.namespaceURI, n.localName)
+    for (const a of n.attributes) {
+      const whole = a.value.match(/^\{\{([^}]+)\}\}$/)
+      const v = whole ? val(scope, whole[1]) : a.value.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const x = val(scope, p); return x == null ? '' : x })
+      const name = a.name.toLowerCase()
+      if (name === 'onclick') el.addEventListener('click', v)
+      else if (name === 'onchange') el.addEventListener('change', v)
+      else if (name === 'ref') { if (typeof v === 'function') setTimeout(() => v(el)) }
+      else if (name === 'checked') el.checked = !!v
+      else if (name === 'href' && /\.dc\.html$/.test(v)) el.addEventListener('click', (e) => { e.preventDefault(); load(v.replace('.dc.html', '')) })
+      else if (name === 'src' && v.startsWith('/_blob/')) el.setAttribute('src', 'media/' + BLOBS[v.slice(7)] + '.mp4')
+      else el.setAttribute(a.name, v === true ? '' : v)
+    }
+    expand(n.content || n, scope, el); out.appendChild(el)
+  }
+}
+function paint() {
+  const f = document.getElementById('frame'); f.innerHTML = ''
+  const vals = comp.renderVals(), frag = document.createDocumentFragment()
+  expand(tpl, vals, frag); f.appendChild(frag)
+}
+async function load(name) {
+  history.replaceState(null, '', '?f=' + name)
+  const src = await fetch('canvas/project/' + name + '.dc.html?t=' + Date.now()).then((r) => r.text())
+  const doc = new DOMParser().parseFromString(src, 'text/html')
+  const x = doc.querySelector('x-dc'), h = x.querySelector('helmet')
+  document.querySelectorAll('[data-helmet]').forEach((e) => e.remove())
+  h.querySelectorAll('style, link').forEach((e) => { const c = e.cloneNode(true); c.setAttribute('data-helmet', ''); document.head.appendChild(c) })
+  h.remove(); tpl = x
+  const code = doc.querySelector('script[data-dc-script]').textContent
+  const Component = new Function('DCLogic', code + '; return Component')(DCLogic)
+  comp = new Component({}); paint()
+}
+const bar = document.getElementById('bar')
+FILES.forEach((f) => { const b = document.createElement('button'); b.textContent = f; b.onclick = () => load(f); bar.appendChild(b) })
+load(new URLSearchParams(location.search).get('f') || 'Main')
+</script>
+</body>
+</html>

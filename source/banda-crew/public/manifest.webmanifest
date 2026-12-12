@@ -1,0 +1,9 @@
+{
+  "name": "Crew, Please!",
+  "short_name": "Crew, Please!",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [{ "src": "/brand/bp-app-icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}

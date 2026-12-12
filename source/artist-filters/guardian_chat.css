@@ -1,0 +1,984 @@
+/* assets/v11 · Chat Top-Left Profile + Red `!` Report Button + Guardian AI Chat Safety Agent
+   Works across all 4 themes: Beach, Please! (dark & light) and NIBIRU (dark & light), plus data-motion="reduced". */
+
+/* =====================================================================================================
+   1. CHAT HEADER TOP-LEFT: CLICKABLE PROFILE + GLOWING RED `!` REPORT BUTTON
+   ===================================================================================================== */
+.banda-app .gchat-hdr {
+  gap: 6px;
+  min-height: 54px;
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+.banda-app .gchat-hdr__left {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.banda-app .gchat-hdr__profile {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 44px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 4px;
+  margin-left: -2px;
+  border-radius: 999px;
+  text-align: left;
+  color: var(--text);
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.banda-app .gchat-hdr__profile:hover { background: var(--surface-2); }
+.banda-app .gchat-hdr__profile:active { background: var(--surface-3); transform: scale(0.985); }
+.banda-app .gchat-hdr__av { flex: none; display: inline-flex; align-items: center; }
+.banda-app .gchat-hdr__av .avatar { width: 34px; height: 34px; }
+.banda-app .gchat-hdr__av .avatars .avatar { width: 30px; height: 30px; }
+.banda-app .gchat-hdr__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.banda-app .gchat-hdr__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-hdr__ver {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent-text);
+}
+.banda-app .gchat-hdr__sub {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-view[data-guardian="stopped"] .gchat-hdr__sub {
+  color: #ff5d70;
+  font-weight: 600;
+}
+.banda-app[data-theme="light"] .gchat-view[data-guardian="stopped"] .gchat-hdr__sub {
+  color: #c61830;
+}
+
+/* Glowing crimson `!` circular report button right alongside top-left profile */
+.banda-app .gchat-report-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3d56 0%, #e11432 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 160, 174, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.2), 0 0 14px rgba(255, 45, 70, 0.52);
+  transition: transform 130ms ease, box-shadow 180ms ease, filter 140ms ease;
+  animation: gchat-bang-glow 2.8s ease-in-out infinite;
+}
+.banda-app .gchat-report-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+.banda-app .gchat-report-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 4px rgba(255, 45, 70, 0.28), 0 0 18px rgba(255, 45, 70, 0.68);
+}
+.banda-app .gchat-report-btn:active { transform: scale(0.91); }
+.banda-app .gchat-report-btn:focus-visible { outline: 2px solid #ff2d46; outline-offset: 3px; }
+.banda-app[data-theme="light"] .gchat-report-btn {
+  background: linear-gradient(145deg, #ff2d46 0%, #d4112e 100%);
+  border-color: #ff2d46;
+  box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.16), 0 3px 10px rgba(212, 17, 46, 0.34);
+}
+@keyframes gchat-bang-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.18), 0 0 12px rgba(255, 45, 70, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 45, 70, 0.30), 0 0 18px rgba(255, 45, 70, 0.68); }
+}
+
+/* =====================================================================================================
+   2. GUARDIAN AI LIVE SHIELD STRIP & COMPACT DEMO INFO POPOVER
+   ===================================================================================================== */
+.banda-app .gchat-shieldwrap {
+  position: relative;
+  z-index: 12;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.banda-app .gchat-strip {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px 5px 11px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.banda-app .gchat-strip--active {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--text);
+}
+.banda-app[data-theme="light"] .gchat-strip--active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent-text) 24%, transparent);
+}
+.banda-app .gchat-strip--warn {
+  background: rgba(255, 176, 32, 0.14);
+  border-color: rgba(255, 176, 32, 0.48);
+  color: #ffd166;
+}
+.banda-app[data-theme="light"] .gchat-strip--warn {
+  background: #fff4df;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.banda-app .gchat-strip--stopped {
+  background: rgba(255, 45, 70, 0.16);
+  border-color: rgba(255, 45, 70, 0.56);
+  color: #ff6e80;
+}
+.banda-app[data-theme="light"] .gchat-strip--stopped {
+  background: #fff0f2;
+  border-color: #ff2d46;
+  color: #b91c2c;
+}
+.banda-app .gchat-strip--blocked {
+  background: var(--surface-2);
+  border-color: var(--hairline);
+  color: var(--text-muted);
+}
+
+.banda-app .gchat-strip__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: gchat-pulse 1.9s ease-in-out infinite;
+}
+.banda-app[data-theme="light"] .gchat-strip--active .gchat-strip__dot {
+  background: var(--accent-text);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+.banda-app .gchat-strip--warn .gchat-strip__dot {
+  background: #ffb020;
+  box-shadow: 0 0 8px rgba(255, 176, 32, 0.85);
+}
+.banda-app .gchat-strip--stopped .gchat-strip__dot {
+  background: #ff2d46;
+  box-shadow: 0 0 9px rgba(255, 45, 70, 0.9);
+}
+.banda-app .gchat-strip--blocked .gchat-strip__dot {
+  background: var(--text-faint);
+  box-shadow: none;
+  animation: none;
+}
+.banda-app .gchat-strip__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+}
+.banda-app .gchat-strip--warn .gchat-strip__icon { color: #ffb020; }
+.banda-app[data-theme="light"] .gchat-strip--warn .gchat-strip__icon { color: #b45309; }
+.banda-app .gchat-strip--stopped .gchat-strip__icon { color: #ff2d46; }
+.banda-app .gchat-strip--blocked .gchat-strip__icon { color: var(--text-muted); }
+.banda-app .gchat-strip__icon .icon { width: 14px; height: 14px; }
+.banda-app .gchat-strip__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-strip__info {
+  flex: none;
+  display: grid;
+  place-items: center;
+  opacity: 0.72;
+}
+.banda-app .gchat-strip__info .icon { width: 14px; height: 14px; }
+.banda-app .gchat-strip.is-open .gchat-strip__info { opacity: 1; }
+
+@keyframes gchat-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.32); opacity: 0.55; }
+}
+
+/* Compact Guardian AI Demo Popover */
+.banda-app .gchat-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 14px 15px 12px;
+  border-radius: 18px;
+  background: var(--surface-sheet);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--hairline));
+  box-shadow: var(--shadow-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: gchat-fade-down 160ms ease-out both;
+}
+.banda-app .gchat-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.banda-app .gchat-pop__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.banda-app .gchat-pop__badge .icon { width: 16px; height: 16px; color: var(--accent-text); }
+.banda-app .gchat-pop__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .gchat-pop__live > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.banda-app[data-theme="light"] .gchat-pop__live > i { background: var(--accent-text); }
+.banda-app .gchat-pop__lead {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+.banda-app .gchat-pop__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 0;
+  list-style: none;
+}
+.banda-app .gchat-pop__list > li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-muted);
+}
+.banda-app .gchat-pop__list > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+.banda-app .gchat-pop__list b { color: var(--text); font-weight: 600; }
+.banda-app .gchat-pop__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.banda-app .gchat-pop__stat {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+.banda-app .gchat-pop__close {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes gchat-fade-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================================================================
+   3. INLINE FLAGGED MESSAGE BUBBLES & WARNING / CRITICAL CHIPS
+   ===================================================================================================== */
+.banda-app .gmsg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 86%;
+}
+.banda-app .gmsg-wrap--out { align-self: flex-end; align-items: flex-end; }
+.banda-app .gmsg-wrap--in { align-self: flex-start; align-items: flex-start; }
+.banda-app .gmsg-wrap > .msg { max-width: 100%; }
+
+.banda-app .msg--gwarn {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 176, 32, 0.78), 0 0 14px rgba(255, 176, 32, 0.14);
+}
+.banda-app .msg--gcrit {
+  background: rgba(255, 45, 70, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 45, 70, 0.88), 0 0 16px rgba(255, 45, 70, 0.22);
+}
+.banda-app[data-theme="light"] .msg--gcrit {
+  background: #ffe8ec;
+  box-shadow: inset 0 0 0 1.5px #ff2d46;
+}
+
+.banda-app .gflag {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 16px;
+  animation: gchat-fade-down 180ms ease-out both;
+}
+.banda-app .gflag--warn {
+  background: rgba(255, 159, 28, 0.13);
+  border: 1px solid rgba(255, 159, 28, 0.44);
+  border-left: 3px solid #ff9f1c;
+  color: #fde4b0;
+}
+.banda-app[data-theme="light"] .gflag--warn {
+  background: #fff5e1;
+  border-color: rgba(245, 158, 11, 0.55);
+  border-left: 3px solid #d97706;
+  color: #78350f;
+}
+.banda-app .gflag--crit {
+  background: rgba(255, 45, 70, 0.16);
+  border: 1px solid rgba(255, 45, 70, 0.55);
+  border-left: 3px solid #ff2d46;
+  color: #ffc5cc;
+}
+.banda-app[data-theme="light"] .gflag--crit {
+  background: #fff0f2;
+  border-color: rgba(255, 45, 70, 0.48);
+  border-left: 3px solid #e11d48;
+  color: #881337;
+}
+.banda-app .gflag__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+.banda-app .gflag--warn .gflag__top { color: #ffb830; }
+.banda-app[data-theme="light"] .gflag--warn .gflag__top { color: #b45309; }
+.banda-app .gflag--crit .gflag__top { color: #ff4d63; }
+.banda-app[data-theme="light"] .gflag--crit .gflag__top { color: #be123c; }
+.banda-app .gflag__top .icon { width: 14px; height: 14px; flex: none; }
+.banda-app .gflag__sub { opacity: 0.94; }
+
+/* =====================================================================================================
+   4. FUTURISTIC GUARDIAN AI INTERVENTION CARD (LEVEL 2 / ESCALATION)
+   ===================================================================================================== */
+.banda-app .gaicard {
+  width: 100%;
+  align-self: stretch;
+  margin: 6px 0 4px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 45, 70, 0.22) 0%, rgba(26, 10, 16, 0.96) 52%, rgba(14, 7, 11, 0.98) 100%);
+  border: 1.5px solid rgba(255, 45, 70, 0.68);
+  box-shadow: 0 12px 28px rgba(255, 45, 70, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  animation: gchat-card-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.banda-app[data-theme="light"] .gaicard {
+  background: linear-gradient(160deg, #fff1f3 0%, #ffffff 58%);
+  border-color: #ff2d46;
+  box-shadow: 0 10px 26px rgba(224, 24, 53, 0.14);
+  color: #180b0e;
+}
+@keyframes gchat-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.banda-app .gaicard__bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff2d46 0%, #ff8a98 50%, #ff2d46 100%);
+}
+.banda-app .gaicard__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px 10px;
+}
+.banda-app .gaicard__shield {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3a54 0%, #c8102e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 45, 70, 0.55);
+}
+.banda-app .gaicard__shield .icon { width: 20px; height: 20px; }
+.banda-app .gaicard__titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banda-app .gaicard__kicker {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gaicard__kicker { color: #b91c2c; }
+.banda-app .gaicard__priority {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #ff7f8e;
+}
+.banda-app[data-theme="light"] .gaicard__priority { color: #e11d48; }
+.banda-app .gaicard__code {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.1em;
+  background: rgba(255, 45, 70, 0.22);
+  border: 1px solid rgba(255, 130, 146, 0.48);
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gaicard__code {
+  background: #ffe2e6;
+  border-color: rgba(255, 45, 70, 0.45);
+  color: #9f1239;
+}
+.banda-app .gaicard__cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 14px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  line-height: 16px;
+}
+.banda-app[data-theme="light"] .gaicard__cat {
+  background: #fff5f6;
+  border-color: rgba(255, 45, 70, 0.18);
+}
+.banda-app .gaicard__catlbl { opacity: 0.72; font-weight: 500; }
+.banda-app .gaicard__catval { font-weight: 700; color: #ff8090; text-align: right; }
+.banda-app[data-theme="light"] .gaicard__catval { color: #be123c; }
+.banda-app .gaicard__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 2px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.banda-app .gaicard__pulse {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2d46;
+  box-shadow: 0 0 10px #ff2d46;
+  animation: gchat-pulse 1.5s ease-in-out infinite;
+}
+.banda-app .gaicard__note {
+  margin: 6px 14px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 45, 70, 0.16);
+  font-size: 12px;
+  line-height: 17px;
+}
+.banda-app[data-theme="light"] .gaicard__note { background: #ffe4e8; color: #881337; }
+.banda-app .gaicard__actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.banda-app .gaicard__btn112 {
+  min-height: 42px;
+  padding: 0 14px;
+  background: #d91c2b;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(217, 28, 43, 0.42);
+  font-weight: 700;
+}
+.banda-app .gaicard__btn112:active { background: #b81522; }
+.banda-app .gaicard__btnstat {
+  min-height: 42px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
+.banda-app[data-theme="light"] .gaicard__btnstat {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Discover Groups cards: crisp neon green accent (Beach, Please! / festival --accent) */
+.banda-app .crew.card.gcard {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--surface)) 0%, var(--surface) 62%);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.banda-app[data-theme="light"] .crew.card.gcard {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, #ffffff) 0%, #ffffff 68%);
+  border-color: color-mix(in srgb, var(--accent-text) 32%, transparent);
+  box-shadow: 0 6px 18px rgba(6, 114, 15, 0.08);
+}
+.banda-app .crew.card.gcard .crew__pct {
+  color: var(--accent-text);
+}
+
+/* =====================================================================================================
+   5. LOCKED CHAT COMPOSER BAR (GUARDIAN AI PAUSE / USER BLOCK)
+   ===================================================================================================== */
+.banda-app .threadfoot--locked {
+  width: 100%;
+  padding-top: 10px;
+}
+.banda-app .gchat-lockbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+.banda-app .gchat-lockbar--stopped {
+  background: rgba(255, 45, 70, 0.16);
+  border: 1.5px solid rgba(255, 45, 70, 0.62);
+  color: #ffdfe4;
+}
+.banda-app[data-theme="light"] .gchat-lockbar--stopped {
+  background: #fff0f2;
+  border-color: #ff2d46;
+  color: #881337;
+}
+.banda-app .gchat-lockbar--blocked {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+.banda-app .gchat-lockbar__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff2d46;
+  color: #ffffff;
+}
+.banda-app .gchat-lockbar--blocked .gchat-lockbar__icon {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+.banda-app .gchat-lockbar__icon .icon { width: 17px; height: 17px; }
+.banda-app .gchat-lockbar__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.banda-app .gchat-lockbar__text b {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+}
+.banda-app .gchat-lockbar--stopped .gchat-lockbar__text b { color: #ffffff; }
+.banda-app[data-theme="light"] .gchat-lockbar--stopped .gchat-lockbar__text b { color: #9f1239; }
+.banda-app .gchat-lockbar__text span { opacity: 0.85; }
+.banda-app .gchat-lockbar__btn {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 45, 70, 0.25);
+  border: 1px solid rgba(255, 130, 146, 0.5);
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gchat-lockbar--stopped .gchat-lockbar__btn {
+  background: #ff2d46;
+  border-color: #ff2d46;
+  color: #ffffff;
+}
+.banda-app .gchat-lockbar--blocked .gchat-lockbar__btn {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+/* Chat list row status badges */
+.banda-app .gchat-rowtag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.banda-app .gchat-rowtag--stop { background: rgba(255, 45, 70, 0.2); color: #ff5b6e; }
+.banda-app[data-theme="light"] .gchat-rowtag--stop { background: #ffe4e8; color: #be123c; }
+.banda-app .gchat-rowtag--block { background: var(--surface-3); color: var(--text-muted); }
+.banda-app .gchat-rowtag--mute { background: var(--surface-3); color: var(--text-muted); }
+
+/* =====================================================================================================
+   6. CHAT PROFILE SHEET (.gprof)
+   ===================================================================================================== */
+.banda-app .gprof { display: flex; flex-direction: column; gap: 12px; }
+.banda-app .gprof__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.banda-app .gprof__avatars { flex: none; display: inline-flex; }
+.banda-app .gprof__who { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; }
+.banda-app .gprof__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.banda-app .gprof__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .gprof__ver .icon { width: 14px; height: 14px; }
+.banda-app .gprof__kind {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.banda-app .gprof__bio { margin-top: 0; }
+.banda-app .gprof__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.banda-app .gprof__sec { display: flex; flex-direction: column; gap: 8px; }
+.banda-app .gprof__h {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.banda-app .gprof__artists { display: flex; flex-wrap: wrap; gap: 7px; }
+.banda-app .gprof__artist {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.banda-app .gprof__artist .icon { width: 14px; height: 14px; color: var(--accent-text); }
+.banda-app .gprof__members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.banda-app .gprof__member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.banda-app .gprof__member .avatar { width: 30px; height: 30px; flex: none; }
+.banda-app .gprof__mname {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gprof__mname em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-left: 3px;
+}
+.banda-app .gprof__hint { font-size: 12px; color: var(--text-faint); }
+.banda-app .gprof__safety {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.banda-app .gprof__sdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.banda-app[data-theme="light"] .gprof__sdot--active { background: var(--accent-text); }
+.banda-app .gprof__sdot--warn { background: #ffb020; }
+.banda-app .gprof__sdot--stopped { background: #ff2d46; }
+.banda-app .gprof__report {
+  background: rgba(255, 45, 70, 0.14);
+  color: #ff4d63;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 45, 70, 0.5);
+  font-weight: 700;
+}
+.banda-app[data-theme="light"] .gprof__report {
+  background: #fff0f2;
+  color: #c8102e;
+  box-shadow: inset 0 0 0 1.5px #ff2d46;
+}
+
+/* =====================================================================================================
+   7. REPORT CHAT / USER SHEET (.grep) & SAFETY STATUS SHEET (.gsafe)
+   ===================================================================================================== */
+.banda-app .grep__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.banda-app .grep__bang {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3b54 0%, #d4112e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 45, 70, 0.45);
+}
+.banda-app .grep__list { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.banda-app .grep__item {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.banda-app .grep__item:active { background: var(--surface-3); transform: scale(0.99); }
+.banda-app .grep__ic {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 45, 70, 0.14);
+  color: #ff455b;
+}
+.banda-app[data-theme="light"] .grep__ic { background: #ffe4e8; color: #c8102e; }
+.banda-app .grep__ic .icon { width: 18px; height: 18px; }
+.banda-app .grep__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banda-app .grep__body b { font-size: 15px; line-height: 19px; font-weight: 600; color: var(--text); }
+.banda-app .grep__body span { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+/* Confirmation & optional Block / Mute controls */
+.banda-app .grep-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.banda-app .grep-done__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .grep-done__icon--failed { background: rgba(255, 45, 70, 0.18); color: #ff4d63; }
+.banda-app .grep-done__icon--sending { background: var(--surface-2); color: var(--text); }
+.banda-app .grep-code { width: 100%; box-sizing: border-box; }
+.banda-app .grep-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.banda-app .grep-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  border: 1px solid transparent;
+}
+.banda-app .grep-opt.is-on {
+  border-color: rgba(255, 45, 70, 0.55);
+  background: rgba(255, 45, 70, 0.12);
+}
+.banda-app[data-theme="light"] .grep-opt.is-on { background: #fff0f2; }
+.banda-app .grep-opt__ic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  color: var(--text);
+}
+.banda-app .grep-opt.is-on .grep-opt__ic { background: #ff2d46; color: #ffffff; }
+.banda-app .grep-opt__ic .icon { width: 16px; height: 16px; }
+.banda-app .grep-opt__txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.banda-app .grep-opt__txt b { font-size: 14px; font-weight: 600; }
+.banda-app .grep-opt__txt span { font-size: 12px; color: var(--text-muted); }
+.banda-app .grep-opt__state {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-1);
+  color: var(--text);
+}
+.banda-app .grep-opt.is-on .grep-opt__state { background: #ff2d46; color: #ffffff; }
+
+/* Safety Status Sheet */
+.banda-app .gsafe__top { display: flex; align-items: center; gap: 12px; }
+.banda-app .gsafe__shield {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3a54 0%, #c8102e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 45, 70, 0.44);
+}
+.banda-app .gsafe__code { width: 100%; box-sizing: border-box; }
+.banda-app .gsafe__facts {
+  margin-top: 12px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+}
+.banda-app .gsafe__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.banda-app .gsafe__facts > div + div { border-top: 1px solid var(--hairline); }
+.banda-app .gsafe__facts dt { color: var(--text-muted); }
+.banda-app .gsafe__facts dd { font-weight: 600; color: var(--text); text-align: right; }
+
+/* =====================================================================================================
+   8. REDUCED MOTION SUPPORT
+   ===================================================================================================== */
+.banda-app[data-motion="reduced"] .gchat-report-btn,
+.banda-app[data-motion="reduced"] .gchat-strip__dot,
+.banda-app[data-motion="reduced"] .gaicard__pulse,
+.banda-app[data-motion="reduced"] .gchat-pop,
+.banda-app[data-motion="reduced"] .gflag,
+.banda-app[data-motion="reduced"] .gaicard {
+  animation: none !important;
+}

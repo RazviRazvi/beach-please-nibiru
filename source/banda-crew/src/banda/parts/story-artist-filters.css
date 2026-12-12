@@ -1,0 +1,2093 @@
+/* assets/story_artist_filters.css — BANDA V11 · the Main-stage artist filter: the suggestion card above the Story player and the three
+   artist overlays (INNA · Mirrorball, Yeat · Rage Bell, Travis Scott · Throwback Flames). Scoped to .banda-app; adds, never overrides V10. */
+
+/* ───────────── the card ───────────── */
+.banda-app .afc-host { margin: 0 0 12px; }
+.banda-app .afc { border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.banda-app .afc__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.banda-app .afc__title { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+.banda-app .afc__title .icon { width: 16px; height: 16px; color: var(--accent); }
+.banda-app .afc__sub { font-size: 11px; color: var(--text-muted); text-align: right; }
+.banda-app .afc__demos { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px; }
+.banda-app .afc__demos::-webkit-scrollbar { display: none; }
+.banda-app .afc__demo { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 10px; border-radius: 12px; border: 0; background: var(--surface-3); color: var(--text); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hairline); }
+.banda-app .afc__demo b { font-size: 12.5px; font-weight: 700; }
+.banda-app .afc__demo i { font-style: normal; font-size: 10.5px; color: var(--text-muted); }
+.banda-app .afc__demo.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.banda-app .afc__demo.is-on i { color: inherit; opacity: 0.75; }
+.banda-app .afc__demo--import { flex-direction: row; align-items: center; gap: 4px; }
+.banda-app .afc__demo--import .icon { width: 14px; height: 14px; }
+.banda-app .afc__hit { display: flex; gap: 10px; align-items: center; }
+.banda-app .afc__pic, .banda-app .afc__onpic { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #111; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--accent); }
+.banda-app .afc__pic img, .banda-app .afc__onpic img { width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__pic b, .banda-app .afc__onpic b { font-family: var(--font-display); font-size: 20px; color: #fff; }
+.banda-app .afc__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.banda-app .afc__kicker { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
+.banda-app .afc__kicker .icon { width: 12px; height: 12px; }
+.banda-app .afc__artist { font-family: var(--font-display); font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--text); }
+.banda-app .afc__when { font-size: 11.5px; color: var(--text-muted); }
+.banda-app .afc__why { margin: 0; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__why b { color: var(--text); }
+.banda-app .afc__actions { display: flex; gap: 8px; }
+.banda-app .afc__btn { border: 0; cursor: pointer; border-radius: var(--r-pill); font: 700 13px/1 var(--font-ui); padding: 11px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.banda-app .afc__btn--go { flex: 1 1 auto; background: var(--accent); color: var(--accent-ink); }
+.banda-app .afc__btn--go .icon { width: 15px; height: 15px; }
+.banda-app .afc__btn--quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--control-edge, var(--hairline)); }
+.banda-app .afc__miss { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__miss b { color: var(--text); font-size: 14px; }
+.banda-app .afc__miss .afc__btn { align-self: flex-start; }
+.banda-app .afc__busy { margin: 0; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.banda-app .afc__how li { display: flex; align-items: center; gap: 8px; }
+.banda-app .afc__thumb { position: relative; flex: none; width: 34px; height: 44px; border-radius: 6px; overflow: hidden; background: #111; }
+.banda-app .afc__thumb img, .banda-app .afc__thumb video { width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__thumb em { position: absolute; left: 2px; bottom: 2px; font: 700 7px/1 var(--font-ui); font-style: normal; color: #fff; background: rgba(0,0,0,.6); padding: 2px 3px; border-radius: 3px; }
+.banda-app .afc__how li.is-no .afc__thumb { opacity: 0.55; }
+.banda-app .afc__row { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .afc__row b { font-size: 11.5px; color: var(--text); font-variant-numeric: tabular-nums; }
+.banda-app .afc__row i { font-style: normal; font-size: 11px; color: var(--text-muted); }
+.banda-app .afc__mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--text-muted); }
+.banda-app .afc__mark .icon { width: 13px; height: 13px; }
+.banda-app .afc__how li.is-ok .afc__mark { background: var(--accent); color: var(--accent-ink); }
+.banda-app .afc__fine { margin: 0; font-size: 10.5px; line-height: 1.35; color: var(--text-faint, var(--text-muted)); }
+.banda-app .afc--on { flex-direction: row; align-items: center; gap: 10px; }
+.banda-app .afc__onpic { width: 40px; height: 40px; }
+.banda-app .afc__ontext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .afc__ontext b { font-size: 13.5px; color: var(--text); }
+.banda-app .afc__ontext i { font-style: normal; font-size: 11px; color: var(--text-muted); }
+
+/* the preview: the filter over a frame of the matched set, in a wide strip */
+.banda-app .afc__preview { position: relative; height: 150px; border-radius: 12px; overflow: hidden; background: #000 center / cover no-repeat; isolation: isolate; }
+.banda-app .afc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__preview[data-af-preview="inna"] .afc__bg { filter: saturate(1.35) contrast(1.06) brightness(1.06) hue-rotate(-8deg); }
+.banda-app .afc__preview[data-af-preview="yeat"] .afc__bg { filter: grayscale(1) contrast(1.5) brightness(0.88); }
+.banda-app .afc__preview[data-af-preview="travis"] .afc__bg { filter: sepia(0.6) saturate(1.6) contrast(1.22) hue-rotate(-14deg) brightness(0.92); }
+
+/* ───────────── the overlays (shared) ───────────── */
+.banda-app .af-live { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.banda-app .af { position: absolute; inset: 0; container-type: size; overflow: hidden; pointer-events: none; color: #fff; font-family: var(--font-ui); }
+.banda-app .af i, .banda-app .af span, .banda-app .af b { font-style: normal; }
+.banda-app .af__wash { position: absolute; inset: 0; }
+.banda-app .af__low { position: absolute; left: 7cqw; right: 7cqw; bottom: 9cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
+.banda-app .af__name { font-family: var(--font-display); line-height: 0.9; text-transform: uppercase; }
+.banda-app .af__meta { font: 700 3.6cqw/1.2 var(--font-ui); letter-spacing: 0.08em; }
+/* the preview strip is wide and short: size its lettering by its height */
+.banda-app .afc__preview .af .af__low { bottom: 9cqh; left: 5cqw; right: 5cqw; gap: 3cqh; }
+.banda-app .afc__preview .af .af__name { font-size: 40cqh; }
+.banda-app .afc__preview .af--travis .af__name { font-size: 24cqh; }
+.banda-app .afc__preview .af .af__meta { font-size: 6.6cqh; }
+.banda-app .afc__preview .af--yeat .af__meter { top: 10cqh; height: 12cqh; }
+.banda-app .afc__preview .af--yeat .af__corner { width: 8cqh; height: 8cqh; }
+.banda-app .afc__preview .af--travis .af__side { display: none; }
+
+/* the colour grade on the picture or clip (the studio is on Raw underneath, so nothing else is graded) */
+.banda-app .story[data-artist-filter="inna"] .sf__pic { filter: saturate(1.35) contrast(1.06) brightness(1.06) hue-rotate(-8deg) !important; }
+.banda-app .story[data-artist-filter="yeat"] .sf__pic { filter: grayscale(1) contrast(1.5) brightness(0.88) !important; }
+.banda-app .story[data-artist-filter="travis"] .sf__pic { filter: sepia(0.6) saturate(1.6) contrast(1.22) hue-rotate(-14deg) brightness(0.92) !important; }
+.banda-app .story[data-artist-filter="generic"] .sf__pic { filter: contrast(1.15) saturate(1.1) !important; }
+
+/* the Beach, Please! mark: top right, just under the story's pause button (28 px at top 16 px, right 8 px) */
+.banda-app .af__logo { position: absolute; top: 50px; right: 10px; z-index: 2; width: 30cqw; line-height: 0; }
+.banda-app .af__logo svg { display: block; width: 100%; height: auto; }
+.banda-app .af--inna .af__logo { color: #FFE7A3; filter: drop-shadow(0 0 0.5cqw #D6127F) drop-shadow(0 0 2.4cqw rgba(255, 46, 160, 0.7)); }
+.banda-app .af--yeat .af__logo { color: #EDEDED; filter: drop-shadow(0 0 1.6cqw rgba(0, 0, 0, 0.85)) drop-shadow(0.5cqw 0 0 rgba(255, 30, 30, 0.8)); }
+.banda-app .af--travis .af__logo { color: #FFE2BF; filter: drop-shadow(0 0 2.4cqw rgba(255, 110, 0, 0.8)); }
+.banda-app .af--generic .af__logo { color: #fff; }
+.banda-app .afc__preview .af .af__logo { top: 8cqh; right: 3cqw; width: auto; }
+.banda-app .afc__preview .af .af__logo svg { height: 30cqh; width: auto; }
+
+/* ───────────── INNA · Mirrorball ───────────── */
+.banda-app .afc__preview .af--inna .af__low { gap: 8cqh; }
+.banda-app .af--inna .af__wash { background: linear-gradient(160deg, rgba(255, 46, 160, 0.55) 0%, rgba(255, 46, 160, 0.10) 45%, rgba(255, 196, 61, 0.50) 100%); mix-blend-mode: soft-light; }
+.banda-app .af--inna::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 110%, rgba(255, 46, 160, 0.55), transparent 60%); mix-blend-mode: screen; }
+.banda-app .af--inna .af__leak { position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 35%, rgba(255, 214, 120, 0.38) 48%, transparent 60%); mix-blend-mode: screen; animation: af-leak 4.8s ease-in-out infinite; }
+.banda-app .af--inna .af__spark { position: absolute; width: 6cqw; height: 6cqw; color: #FFE7A3; filter: drop-shadow(0 0 1.6cqw rgba(255, 200, 90, 0.9)); animation: af-twinkle 1.8s ease-in-out infinite; }
+.banda-app .af--inna .af__spark svg { width: 100%; height: 100%; display: block; }
+.banda-app .af--inna .af__spark--0 { left: 12%; top: 18%; animation-delay: 0s; }
+.banda-app .af--inna .af__spark--1 { left: 74%; top: 27%; width: 8cqw; height: 8cqw; animation-delay: .4s; }
+.banda-app .af--inna .af__spark--2 { left: 64%; top: 34%; width: 4cqw; height: 4cqw; animation-delay: .9s; }
+.banda-app .af--inna .af__spark--3 { left: 22%; top: 46%; width: 4.5cqw; height: 4.5cqw; animation-delay: 1.3s; }
+.banda-app .af--inna .af__spark--4 { left: 86%; top: 52%; animation-delay: .7s; }
+.banda-app .af--inna .af__spark--5 { left: 40%; top: 8%; width: 3.6cqw; height: 3.6cqw; animation-delay: 1.1s; }
+.banda-app .af--inna .af__spark--6 { left: 6%; top: 64%; width: 5cqw; height: 5cqw; animation-delay: .2s; }
+.banda-app .af--inna .af__name { font-size: 26cqw; font-style: italic; letter-spacing: 0.01em; background: linear-gradient(180deg, #FFF6D8 0%, #FFD36B 38%, #E9A227 55%, #FFE9A8 72%, #C98613 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.6cqw 0 #D6127F) drop-shadow(0 0 3cqw rgba(255, 46, 160, 0.7)); transform: skewX(-8deg); }
+.banda-app .af--inna .af__low { isolation: isolate; }
+.banda-app .af--inna .af__low::before { content: ""; position: absolute; z-index: -1; inset: 30% -30cqw -30cqw; background: linear-gradient(180deg, transparent, rgba(58, 0, 48, 0.86) 45%); }
+.banda-app .af--inna .af__meta { color: #FFF4FA; text-shadow: 0 0 2px rgba(58, 0, 48, 0.9), 0 0 2cqw rgba(214, 18, 127, 0.9); }
+
+/* ───────────── Yeat · Rage Bell ───────────── */
+.banda-app .af--yeat .af__wash { background: linear-gradient(180deg, rgba(255, 20, 20, 0.0) 40%, rgba(255, 20, 20, 0.35) 100%); mix-blend-mode: multiply; }
+.banda-app .af--yeat::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); }
+.banda-app .af--yeat .af__bars { position: absolute; left: 0; right: 0; top: 30%; height: 3cqh; background: rgba(255, 30, 30, 0.75); mix-blend-mode: screen; animation: af-tear 2.2s steps(1) infinite; }
+.banda-app .af--yeat .af__corner { position: absolute; width: 12cqw; height: 12cqw; border: 0.9cqw solid #FF1E1E; }
+.banda-app .af--yeat .af__corner--tl { left: 5cqw; top: 7cqh; border-right: 0; border-bottom: 0; }
+.banda-app .af--yeat .af__corner--br { right: 5cqw; bottom: 4cqh; border-left: 0; border-top: 0; }
+.banda-app .af--yeat .af__meter { position: absolute; left: 7cqw; top: 13cqh; display: flex; align-items: flex-end; gap: 0.9cqw; height: 7cqh; }
+.banda-app .af--yeat .af__meter b { font: 800 3.4cqw/1 var(--font-ui); letter-spacing: 0.18em; color: #FF1E1E; margin-right: 1.4cqw; align-self: center; }
+.banda-app .af--yeat .af__meter i { width: 1.8cqw; height: 100%; background: #FF1E1E; transform-origin: 50% 100%; animation: af-meter 0.6s ease-in-out infinite alternate; }
+.banda-app .af--yeat .af__meter i:nth-of-type(2) { animation-delay: -.1s; } .banda-app .af--yeat .af__meter i:nth-of-type(3) { animation-delay: -.35s; }
+.banda-app .af--yeat .af__meter i:nth-of-type(4) { animation-delay: -.2s; } .banda-app .af--yeat .af__meter i:nth-of-type(5) { animation-delay: -.5s; }
+.banda-app .af--yeat .af__meter i:nth-of-type(6) { animation-delay: -.05s; } .banda-app .af--yeat .af__meter i:nth-of-type(7) { animation-delay: -.42s; }
+.banda-app .af--yeat .af__bell { position: absolute; width: 9cqw; height: 9cqw; color: #E8E8E8; filter: drop-shadow(0 0 2cqw rgba(255, 30, 30, 0.8)); transform-origin: 50% 10%; animation: af-ring 0.9s ease-in-out infinite; }
+.banda-app .af--yeat .af__bell svg { width: 100%; height: 100%; display: block; }
+.banda-app .af--yeat .af__bell--a { right: 9cqw; top: 29cqh; }
+.banda-app .af--yeat .af__bell--b { right: 21cqw; top: 35cqh; width: 6cqw; height: 6cqw; animation-delay: -.45s; }
+.banda-app .af--yeat .af__name { position: relative; font-size: 30cqw; letter-spacing: 0.06em; color: #EDEDED; background: linear-gradient(180deg, #FFFFFF 0%, #9A9A9A 48%, #FFFFFF 52%, #6B6B6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: scaleY(1.15); transform-origin: 0 100%; }
+.banda-app .af--yeat .af__name::after { content: attr(data-t); position: absolute; left: 1.2cqw; top: 0; color: rgba(255, 30, 30, 0.75); -webkit-text-fill-color: rgba(255, 30, 30, 0.75); mix-blend-mode: screen; z-index: -1; animation: af-split 1.6s steps(2) infinite; }
+.banda-app .af--yeat .af__meta { color: #FF4A4A; font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.12em; }
+
+/* ───────────── Travis Scott · Throwback Flames ───────────── */
+.banda-app .af--travis .af__wash { background: linear-gradient(180deg, rgba(120, 56, 10, 0.35), rgba(255, 120, 20, 0.25) 70%, rgba(255, 70, 0, 0.45)); mix-blend-mode: overlay; }
+.banda-app .af--travis .af__grain { position: absolute; inset: -50%; opacity: 0.35; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,.55) 0.6px, transparent 0.8px), radial-gradient(rgba(0,0,0,.6) 0.6px, transparent 0.8px); background-size: 3px 3px, 4px 4px; background-position: 0 0, 1px 2px; animation: af-grain 0.5s steps(4) infinite; }
+.banda-app .af--travis .af__fire { position: absolute; left: -10%; right: -10%; bottom: -8%; height: 38%; background: radial-gradient(60% 80% at 25% 100%, rgba(255, 120, 0, 0.85), transparent 70%), radial-gradient(55% 90% at 75% 100%, rgba(255, 70, 0, 0.8), transparent 70%), radial-gradient(40% 70% at 50% 100%, rgba(255, 210, 90, 0.75), transparent 70%); mix-blend-mode: screen; filter: blur(2px); animation: af-flicker 0.9s ease-in-out infinite alternate; }
+.banda-app .af--travis .af__strobe { position: absolute; inset: 0; background: #FFF3E0; opacity: 0; mix-blend-mode: overlay; animation: af-strobe 3.4s linear infinite; }
+.banda-app .af--travis .af__side { position: absolute; left: 4cqw; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 700 3.4cqw/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.24em; color: #FF8A1E; text-shadow: 0 0 2cqw rgba(255, 110, 0, 0.8); }
+.banda-app .af--travis .af__ago { position: absolute; left: 6cqw; top: 9cqh; padding: 1.4cqw 2.8cqw; border-radius: 1.4cqw; background: rgba(20, 10, 4, 0.72); color: #FFD9A8; font: 700 3.4cqw/1 var(--font-ui); letter-spacing: 0.04em; box-shadow: inset 0 0 0 0.4cqw #FF8A1E; }
+.banda-app .af--travis .af__name { font-size: 20cqw; letter-spacing: 0.02em; color: #FFE2BF; text-shadow: 0 0 4cqw rgba(255, 110, 0, 0.75), 0.7cqw 0.7cqw 0 #5A2406; }
+.banda-app .af--travis .af__meta { color: #FFB36B; }
+
+/* ───────────── NIBIRU Arena: Steve Aoki · Cake Drop, Timbaland · Beat Machine, Busta Rhymes · Fast Forward ───────────── */
+.banda-app .af__logo--nb { width: 34cqw; top: 54px; right: 12px; }
+.banda-app .afc__preview .af .af__logo--nb svg { height: 15cqh; }
+.banda-app .story[data-artist-filter="aoki"] .sf__pic, .banda-app .afc__preview[data-af-preview="aoki"] .afc__bg { filter: saturate(1.4) contrast(1.08) brightness(1.04) !important; }
+.banda-app .story[data-artist-filter="timbaland"] .sf__pic, .banda-app .afc__preview[data-af-preview="timbaland"] .afc__bg { filter: grayscale(0.75) contrast(1.2) brightness(0.9) !important; }
+.banda-app .story[data-artist-filter="busta"] .sf__pic, .banda-app .afc__preview[data-af-preview="busta"] .afc__bg { filter: saturate(1.5) contrast(1.32) brightness(0.96) !important; }
+.banda-app .af--aoki .af__logo, .banda-app .af--timbaland .af__logo, .banda-app .af--busta .af__logo { color: #fff; filter: drop-shadow(0 0 1.6cqw rgba(30, 6, 28, 0.75)); }
+.banda-app .af--aoki .af__wash { background: linear-gradient(180deg, rgba(255, 110, 190, 0.55), rgba(255, 160, 209, 0.1) 50%, rgba(140, 70, 255, 0.6)); mix-blend-mode: soft-light; }
+.banda-app .af--aoki .af__drip { position: absolute; left: 0; top: 0; width: 100%; height: 11cqh; color: #FFA0D1; filter: drop-shadow(0 0.6cqw 0 #E0559F); }
+.banda-app .af--aoki .af__spr { position: absolute; top: -4%; width: 1.5cqw; height: 4.6cqw; border-radius: 2cqw; background: var(--c); animation: af-fall 4.6s linear infinite; }
+.banda-app .af--aoki .af__name { font-size: 19cqw; color: #fff; -webkit-text-stroke: 0.5cqw #E0559F; paint-order: stroke fill; text-shadow: 0 1cqw 0 #E0559F, 0 0 5cqw rgba(255, 120, 200, 0.8); }
+.banda-app .af--aoki .af__meta, .banda-app .af--timbaland .af__meta, .banda-app .af--busta .af__meta { text-shadow: 0 0 1.6cqw rgba(20, 4, 24, 0.9); }
+.banda-app .af--timbaland .af__wash { background: linear-gradient(180deg, rgba(120, 70, 220, 0.35), rgba(60, 20, 110, 0.75)); mix-blend-mode: hard-light; }
+.banda-app .af--timbaland .af__name { font-size: 13.4cqw; color: #F1E6FF; }
+.banda-app .af__grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1.2cqw; }
+.banda-app .af__grid i { height: 5.4cqw; border-radius: 1cqw; background: rgba(241, 230, 255, 0.2); animation: af-step 1.2s steps(1) infinite; }
+.banda-app .af__grid i.is-hit { background: #C9A7FF; }
+.banda-app .afc__preview .af__grid { width: 46cqw; gap: 0.7cqw; } .banda-app .afc__preview .af__grid i { height: 9cqh; }
+.banda-app .afc__preview .af--timbaland .af__name { font-size: 25cqh; }
+.banda-app .afc__preview .af--aoki .af__name, .banda-app .afc__preview .af--busta .af__name { font-size: 24cqh; }
+.banda-app .af--busta .af__wash { background: linear-gradient(200deg, rgba(255, 210, 63, 0.4), rgba(255, 60, 110, 0.45)); mix-blend-mode: overlay; }
+.banda-app .af--busta .af__rays { position: absolute; inset: -30%; background: repeating-conic-gradient(from 0deg at 50% 48%, rgba(255, 226, 122, 0.5) 0 2deg, transparent 2deg 11deg); -webkit-mask: radial-gradient(circle at 50% 48%, transparent 30%, #000 62%); mask: radial-gradient(circle at 50% 48%, transparent 30%, #000 62%); animation: af-rays 0.5s steps(3) infinite; }
+.banda-app .af--busta .af__x2 { position: absolute; left: 6cqw; top: 9cqh; font: 400 15cqw/1 var(--font-display); color: #FFE27A; transform: rotate(-8deg); text-shadow: 0.8cqw 0.8cqw 0 #D1225B; }
+.banda-app .afc__preview .af--busta .af__x2 { font-size: 24cqh; }
+.banda-app .af--busta .af__name { font-size: 18cqw; color: #FFE27A; text-shadow: 1cqw 1cqw 0 #D1225B; transform: skewX(-7deg); transform-origin: 0 100%; }
+@keyframes af-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(112cqh) rotate(540deg); } }
+@keyframes af-step { 0% { filter: brightness(2); } 12.5%, 100% { filter: none; } }
+@keyframes af-rays { from { transform: rotate(0); } to { transform: rotate(11deg); } }
+
+/* ───────────── any other Main Stage act · Spotlight ───────────── */
+.banda-app .af--generic .af__wash { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.6)); }
+.banda-app .af--generic .af__spot { position: absolute; inset: 0; background: radial-gradient(45% 35% at 50% 30%, rgba(255, 255, 255, 0.25), transparent 70%); mix-blend-mode: screen; }
+.banda-app .af--generic .af__name { font-size: 16cqw; color: var(--story-accent, #00FF00); }
+
+@keyframes af-twinkle { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes af-leak { 0% { transform: translateX(-30%); } 50% { transform: translateX(30%); } 100% { transform: translateX(-30%); } }
+@keyframes af-tear { 0% { top: 30%; opacity: 1; } 20% { top: 62%; } 40% { opacity: 0; } 60% { top: 18%; opacity: 1; } 80% { top: 74%; opacity: 0; } }
+@keyframes af-meter { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes af-ring { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes af-split { 0% { transform: translateX(0); } 50% { transform: translateX(-2.2cqw); } }
+@keyframes af-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, 3%); } }
+@keyframes af-flicker { from { opacity: 0.75; transform: scaleY(0.92); } to { opacity: 1; transform: scaleY(1.06); } }
+@keyframes af-strobe { 0%, 70%, 74%, 78%, 100% { opacity: 0; } 72%, 76% { opacity: 0.85; } }
+
+/* the app's Motion switch: still overlays, no strobe */
+.banda-app .story[data-motion="reduced"] .af *, .banda-app[data-motion="reduced"] .afc__preview .af * { animation: none !important; }
+.banda-app .story[data-motion="reduced"] .af__strobe, .banda-app[data-motion="reduced"] .afc__preview .af__strobe { display: none; }
+
+/* Games: the XP is plain text on every tile, as on the Festival Picks */
+.banda-app .gametile:not(.gametile--sm) .gametile__xp, .banda-app .gametile:not(.gametile--sm).is-played .gametile__xp { padding: 0; border-radius: 0; background: none; }
+
+/* the presenter bar: the logo already says the name, so the words show only where the logo can't */
+@media (min-width: 1301px) { .banda-app .stagebar__brand:has(+ .stagebar__logo) { display: none; } }
+@media (min-width: 1075px) { .banda-app .stagebar__brand:has(+ .stagebar__logo[data-festival="bp"]) { display: none; } }
+/* assets/v11 · the NIBIRU day slider and the Games leaderboard */
+.banda-app .season { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.banda-app .season__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.banda-app .season__arrow { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text); }
+.banda-app .season__arrow:disabled { opacity: 0.35; }
+.banda-app .season__now { min-width: 0; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .season__now b { font-size: 17px; line-height: 22px; font-weight: 700; color: var(--text); }
+.banda-app .season__now span { font-size: 13px; line-height: 17px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .season__strip { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin); border-bottom: 1px solid var(--hairline); -webkit-overflow-scrolling: touch; cursor: grab; }
+.banda-app .season__strip::-webkit-scrollbar { display: none; }
+.banda-app .season__day { position: relative; flex: none; width: 50px; height: 76px; padding: 0 0 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; color: var(--text-muted); background: none; user-select: none; }
+.banda-app .season__mon { height: 14px; font-size: 11px; line-height: 14px; font-weight: 700; color: var(--accent-text); }
+.banda-app .season__dow { font-size: 11px; line-height: 14px; font-weight: 600; }
+.banda-app .season__num { font-family: var(--font-display); font-size: 21px; line-height: 27px; }
+.banda-app .season__day > i { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.banda-app .season__day.has-event > i { background: var(--accent-text); }
+.banda-app .season__day.is-on { color: var(--text); }
+.banda-app .season__day.is-on::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 3px; background: var(--accent-text); }
+.banda-app .season__day:focus-visible { outline-offset: -3px; }
+.banda-app .season__slide { position: relative; padding-bottom: 18px; }
+.banda-app .season__slide input { display: block; width: 100%; height: 28px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.banda-app .season__slide input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--surface-3); }
+.banda-app .season__slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border-radius: 50%; border: 4px solid var(--canvas); background: var(--accent); box-shadow: 0 0 0 1px var(--accent-text); }
+.banda-app .season__slide input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--surface-3); }
+.banda-app .season__slide input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 4px solid var(--canvas); background: var(--accent); }
+.banda-app .season__months { position: absolute; left: 14px; right: 14px; bottom: 0; height: 16px; }
+.banda-app .season__months span { position: absolute; transform: translateX(-50%); font-size: 11px; line-height: 16px; color: var(--text-muted); }
+.banda-app .season__today { align-self: center; height: 36px; padding: 0 16px; border-radius: 18px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600; }
+
+.banda-app .lbcard { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--card-edge); color: var(--text); text-align: left; }
+.banda-app .lbcard__icon, .banda-app .lbprize__icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); }
+.banda-app .lbcard__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .lbcard__text b { font-size: 16px; line-height: 20px; color: var(--text); }
+.banda-app .lbcard__prize { color: var(--accent-text); font-weight: 600; }
+.banda-app .view--board { display: flex; flex-direction: column; gap: 14px; }
+.banda-app .lbprize { display: flex; gap: 14px; padding: 16px; border-radius: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--card-edge); }
+.banda-app .lbprize--all { box-shadow: inset 0 0 0 2px var(--accent-text); }
+.banda-app .lbprize p, .banda-app .lbprize h2 { margin: 0; }
+.banda-app .lbprize__kick { font-size: 13px; line-height: 17px; color: var(--text-muted); }
+.banda-app .lbprize__title { margin: 3px 0 4px !important; font-size: 19px; line-height: 24px; font-weight: 800; color: var(--text); text-wrap: balance; }
+.banda-app .lbprize__line { font-size: 14px; line-height: 19px; color: var(--text-muted); }
+.banda-app .lbprize__time { display: flex; align-items: center; gap: 6px; margin-top: 8px !important; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+.banda-app .lbprize__time .icon { width: 15px; height: 15px; }
+.banda-app .lbgames { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--margin)); padding: 2px var(--margin); }
+.banda-app .lbgames::-webkit-scrollbar { display: none; }
+.banda-app .lbgames .chip { flex: none; white-space: nowrap; }
+.banda-app .lbnote { margin: 0; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .lbnote b { color: var(--text); }
+.banda-app .lblist { list-style: none; margin: 0; padding: 0; }
+.banda-app .lbrow { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 10px; border-bottom: 1px solid var(--hairline); color: var(--text); }
+.banda-app .lbrow__rank { flex: none; width: 24px; font-size: 14px; font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .lbrow--1 .lbrow__rank, .banda-app .lbrow--2 .lbrow__rank, .banda-app .lbrow--3 .lbrow__rank { font-family: var(--font-display); font-size: 20px; color: var(--accent-text); }
+.banda-app .lbrow__name { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .lbrow__name i { margin-left: 8px; padding: 2px 7px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font: 700 11px/14px var(--font-ui); }
+.banda-app .lbrow__bar { flex: none; width: 64px; height: 4px; border-radius: 2px; background: var(--surface-3); overflow: hidden; }
+.banda-app .lbrow__bar i { display: block; height: 100%; background: var(--text-faint); }
+.banda-app .lbrow.is-me .lbrow__bar i, .banda-app .lbrow--1 .lbrow__bar i { background: var(--accent-text); }
+.banda-app .lbrow__pts { flex: none; min-width: 48px; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.banda-app .lbrow.is-me { background: var(--accent-soft); border-radius: 10px; border-bottom-color: transparent; }
+.banda-app .lblist--me { margin-top: -6px; }
+.banda-app .lbrules { margin: 0 0 12px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; list-style: disc; font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.banda-app .lbhide { width: 100%; text-align: left; }
+.banda-app .lbsw { flex: none; width: 44px; height: 26px; border-radius: 13px; background: var(--surface-3); padding: 3px; }
+.banda-app .lbsw i { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--text); transition: transform 0.15s; }
+.banda-app .lbsw.is-on { background: var(--accent); } .banda-app .lbsw.is-on i { background: var(--accent-ink); transform: translateX(18px); }
+.banda-app .lbwon { display: flex; gap: 8px; margin: 0; padding: 12px; border-radius: 12px; background: var(--accent-soft); color: var(--text); font-size: 14px; line-height: 19px; }
+.banda-app .lbwon .icon { flex: none; color: var(--accent-text); }
+.banda-app .lbend { text-align: center; } .banda-app .lbend .lblist { text-align: left; margin: 14px 0 4px; }
+.banda-app .lbend__icon { display: inline-grid; place-items: center; width: 60px; height: 60px; margin-bottom: 10px; border-radius: 50%; background: var(--surface-3); color: var(--text); }
+.banda-app .lbend.is-win .lbend__icon { background: var(--accent); color: var(--accent-ink); }
+/* assets/v11 · the opening screen */
+.banda-app .splash { position: absolute; inset: 0; z-index: 90; display: grid; grid-template: 100% / 100%; place-items: center; overflow: hidden; background: #000; cursor: pointer; opacity: 1; transition: opacity 0.45s ease-out; }
+.banda-app .splash.is-leaving { opacity: 0; pointer-events: none; }
+.banda-app .splash > * { grid-area: 1 / 1; }
+.banda-app .splash--bp { --halo: 0, 255, 0; } .banda-app .splash--nb { --halo: 255, 105, 185; }
+.banda-app .splash__halo { width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--halo), 0.42) 0%, rgba(var(--halo), 0.2) 38%, rgba(var(--halo), 0.06) 68%, rgba(var(--halo), 0) 100%); animation: splash-halo 1.35s ease-in-out infinite; }
+.banda-app .splash__core { width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--halo), 0.4), rgba(var(--halo), 0)); animation: splash-halo 1.35s ease-in-out -0.2s infinite; }
+.banda-app .splash__logo { position: relative; line-height: 0; color: #fff; animation: splash-logo 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+.banda-app .splash__logo svg { display: block; height: auto; }
+.banda-app .splash--bp .splash__logo { color: #00FF00; } .banda-app .splash--bp .splash__logo svg { width: 190px; }
+.banda-app .splash--nb .splash__logo svg { width: 250px; }
+.banda-app .splash.is-still .splash__halo, .banda-app .splash.is-still .splash__core, .banda-app .splash.is-still .splash__logo { animation: none; }
+@keyframes splash-halo { 0%, 100% { transform: scale(0.72); opacity: 0.45; } 50% { transform: scale(1.08); opacity: 1; } }
+@keyframes splash-logo { from { transform: scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+/* assets/v11 · Report a problem */
+.banda-app .sosrow { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; margin-bottom: 4px; padding: 10px 14px; border-radius: 16px; background: var(--danger-soft); color: var(--text); text-align: left; }
+.banda-app .sosrow__icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--danger); color: #fff; }
+.banda-app .sosrow__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .sosrow__text b { font-size: 16px; line-height: 20px; color: var(--text); }
+.banda-app .sosrow.is-active { box-shadow: inset 0 0 0 2px var(--danger); }
+.banda-app .sos112 { background: #C9281C; color: #fff; box-shadow: none; font-weight: 700; }
+.banda-app .soskinds { margin: 14px 0 4px; }
+.banda-app .soskind { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 14px; background: var(--surface-2); color: var(--text); text-align: left; }
+.banda-app .soskind b { flex: 1 1 auto; font-size: 16px; line-height: 21px; font-weight: 600; }
+.banda-app .soskind > span { display: grid; place-items: center; color: var(--danger); }
+.banda-app .sosh { display: block; margin: 16px 0 8px; font-size: 14px; line-height: 19px; font-weight: 600; color: var(--text); }
+.banda-app .sosplaces { display: flex; flex-wrap: wrap; gap: 8px; }
+.banda-app .sosnote { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--field-border); background: var(--surface-1); color: var(--text); font: 400 16px/22px var(--font-ui); resize: none; }
+.banda-app .sosnote::placeholder { color: var(--text-faint); }
+.banda-app .sosbox { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; line-height: 21px; }
+.banda-app .soscode { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 0; padding: 12px 16px; border-radius: 14px; box-shadow: inset 0 0 0 2px var(--text); color: var(--text); }
+.banda-app .soscode span { font-size: 14px; } .banda-app .soscode b { font-family: var(--font-display); font-size: 30px; line-height: 36px; letter-spacing: 0.12em; }
+.banda-app .sosmeta { margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+
+/* assets/v11 · the meetup beacon */
+.banda-app .mlight { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--l1); box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--l1); margin: 4px; }
+.banda-app .mlight--two { background: linear-gradient(90deg, var(--l1) 50%, var(--l2) 50%); box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--hairline); }
+.banda-app .meetlight { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.banda-app .meetlight span { min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .meetlight b { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--text); }
+.banda-app .meetacts { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.banda-app .meetup .meetacts .btn { min-height: 46px; padding: 0 14px; white-space: nowrap; }
+.banda-app .meetup:has(.meetacts) { width: 100%; max-width: 318px; }
+.banda-app .beacon { --beat: 1400ms; position: absolute; inset: 0; z-index: 88; overflow: hidden; background: #000; color: var(--ink); user-select: none; -webkit-user-select: none; animation: beacon-in .25s ease-out both; }
+.banda-app .beacon__light { position: absolute; inset: 0; background: var(--l1); animation: beacon-breathe var(--beat) ease-in-out var(--at, 0ms) infinite; }
+.banda-app .beacon--two .beacon__light { background: var(--l1); animation: beacon-swap calc(var(--beat) * 2) linear var(--at, 0ms) infinite; }
+.banda-app .beacon.is-still .beacon__light { animation: none; }
+.banda-app .beacon--two.is-still .beacon__light { background: linear-gradient(180deg, var(--l1) 50%, var(--l2) 50%); }
+.banda-app .beacon__ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--status-h, 0px) + 18px) 22px max(26px, env(safe-area-inset-bottom)); transition: opacity .45s ease; }
+.banda-app .beacon--two .beacon__mid, .banda-app .beacon--two .beacon__foot { margin: 0 -8px; padding: 18px; border-radius: 22px; background: #050505; color: #fff; }      /* two colors, light or dark: the words get their own ground */
+.banda-app .beacon--two .beacon__who { padding: 10px 16px; border-radius: 16px; background: #050505; color: #fff; }
+.banda-app .beacon--two .beacon__met { background: #fff; color: #050505; }
+.banda-app .beacon.is-bare .beacon__ui { opacity: 0; }
+.banda-app .beacon__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.banda-app .beacon__who { margin: 0; min-width: 0; font-size: 17px; line-height: 22px; font-weight: 700; }
+.banda-app .beacon__x { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .86); color: #fff; }
+.banda-app .beacon__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 84px; line-height: .94; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+.banda-app[data-festival="nb"] .beacon__name { font-size: 54px; line-height: 1; }
+.banda-app .beacon--two .beacon__name { font-size: 60px; } .banda-app[data-festival="nb"] .beacon--two .beacon__name { font-size: 40px; }
+.banda-app .beacon__how { margin: 14px 0 0; max-width: 300px; font-size: 20px; line-height: 27px; font-weight: 700; }
+.banda-app .beacon__where { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 700; }
+.banda-app .beacon__where .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.banda-app .beacon__tip { margin: 8px 0 16px; font-size: 14px; line-height: 19px; font-weight: 600; }
+.banda-app .beacon__met { width: 100%; min-height: 56px; border-radius: 999px; background: #050505; color: #fff; font-size: 17px; font-weight: 700; text-align: center; text-shadow: none; }
+.banda-app .beacon button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes beacon-in { from { opacity: 0; } }
+@keyframes beacon-breathe { 0%, 70%, 100% { opacity: 1; } 85% { opacity: .35; } }      /* bright most of the time, so the color reads true; one short dip */
+@keyframes beacon-swap { 0%, 44% { background: var(--l1); } 50%, 94% { background: var(--l2); } 100% { background: var(--l1); } }
+/* assets/deals.css — BANDA V12 · Partner Deals Tab, Brand Storefront Sheet, Me Info Section & Story IG Post Mode Chooser.
+   100% theme-aware via .banda-app design tokens (--accent, --accent-ink, --accent-text, --accent-soft, --surface-1/2/3, --card-edge, --hairline, --text, --text-muted).
+   Works cleanly across Dark & Light themes for both Beach, Please! (neon green) and NIBIRU (neon pink). */
+
+/* ───────────── 4-tab Activities segment sizing for "Battle Pass · Story · Games · Deals" ───────────── */
+.banda-app .seg--4 .seg__opt {
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+/* ───────────── Partner Deals Tab (Activities › Deals) ───────────── */
+.banda-app .deals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banda-app .deals-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-card, 18px);
+  background: var(--bg-card, var(--surface-1));
+  box-shadow: var(--card-highlight), inset 0 0 0 1px var(--border, var(--card-edge)), var(--shadow-card);
+}
+
+.banda-app .deals-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.banda-app .deals-hero__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banda-app .deals-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.banda-app .deals-hero__kicker .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.banda-app .deals-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: var(--display-track, 0.012em);
+  color: var(--text);
+}
+
+.banda-app .deals-hero__xp {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deals-hero__xp b {
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.banda-app .deals-hero__xp:active {
+  transform: scale(0.97);
+}
+
+.banda-app .deals-hero__bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.banda-app .deals-hero__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--progress-fill, var(--accent));
+  box-shadow: var(--glow-progress);
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.banda-app .deals-hero__meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deals-hero__meta b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* category filter pills */
+.banda-app .deals-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--margin, 16px));
+  padding: 2px var(--margin, 16px);
+}
+
+.banda-app .deals-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.banda-app .deals-cats .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 2-column partner brand grid */
+.banda-app .deals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.banda-app .deal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card, 18px);
+  overflow: hidden;
+  background: var(--bg-card, var(--surface-1));
+  box-shadow: var(--card-highlight), inset 0 0 0 1px var(--border, var(--card-edge)), var(--shadow-card);
+  color: var(--text);
+  text-align: left;
+  transition: transform var(--t-press, 120ms ease-out), box-shadow var(--t-state, 200ms ease);
+}
+
+.banda-app .deal-card:active {
+  transform: scale(0.975);
+}
+
+.banda-app .deal-card.has-claimed {
+  box-shadow: var(--card-highlight), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent), var(--shadow-card);
+}
+
+/* logo area with XP badge pinned top-right */
+.banda-app .deal-card__logo-wrap {
+  position: relative;
+  width: 100%;
+  height: 98px;
+  padding: 26px 10px 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.banda-app .deal-card__xp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 46%, transparent), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.banda-app[data-theme="light"] .deal-card__xp {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 0 0 1px var(--accent-edge);
+}
+
+.banda-app .deal-card__got {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: var(--r-pill, 999px);
+  background: rgba(0, 0, 0, 0.62);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
+.banda-app .deal-card__got .icon {
+  width: 11px;
+  height: 11px;
+  color: var(--accent);
+}
+
+.banda-app .deal-card__logo {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banda-app .deal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 152px;
+  max-height: 52px;
+}
+
+/* exclusive deal directly under the logo */
+.banda-app .deal-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px 12px;
+}
+
+.banda-app .deal-card__deal {
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-card__sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted, var(--text-muted));
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.banda-app .deal-card__foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--hairline);
+}
+
+.banda-app .deal-card__name {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.banda-app .deal-card__more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.banda-app .deal-card__more .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* ───────────── Brand Products Storefront Sheet (V.sheets.dealBrand) ───────────── */
+.banda-app .sheet--dealBrand {
+  max-height: 90%;
+  padding-top: 24px;
+}
+
+.banda-app .deal-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banda-app .deal-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.banda-app .deal-sheet__logo {
+  flex: none;
+  width: 84px;
+  height: 62px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.banda-app .deal-sheet__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banda-app .deal-sheet__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.banda-app .deal-sheet__offer {
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 800;
+}
+
+.banda-app .deal-sheet__xp {
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-sheet__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__spot {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-sheet__spot .icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.banda-app .deal-sheet__close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__bp {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+}
+
+.banda-app .deal-sheet__bprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+
+.banda-app .deal-sheet__bprow > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__bprow .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-sheet__bpxp {
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-sheet__bpbar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.banda-app .deal-sheet__bpbar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--progress-fill, var(--accent));
+  transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* product cards inside brand sheet */
+.banda-app .deal-prods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banda-app .deal-prod {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+}
+
+.banda-app .deal-prod.is-claimed {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.banda-app .deal-prod__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.banda-app .deal-prod__name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .deal-prod__badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 800;
+}
+
+.banda-app .deal-prod__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-prod__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.banda-app .deal-prod__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.banda-app .deal-prod__orig {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-prod__price {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-prod__cta {
+  flex: none;
+  min-height: 38px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.banda-app .deal-prod__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.banda-app .deal-prod__done .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* unlocked voucher code box */
+.banda-app .deal-voucher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-card, var(--surface-1));
+  border: 1px dashed color-mix(in srgb, var(--accent-text) 65%, transparent);
+}
+
+.banda-app .deal-voucher__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.banda-app .deal-voucher__label {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-voucher__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-voucher__btn {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.banda-app .deal-voucher__btn:active {
+  opacity: 0.8;
+}
+
+/* ───────────── Profile (Me) › Festival Info & Guide section ───────────── */
+.banda-app .me-info-group {
+  padding: 10px 16px 4px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.banda-app .me-info-group + .row::before {
+  display: none;
+}
+
+.banda-app .me-info-group:not(:first-child) {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ───────────── Story Share Sheet › Instagram Direct-App vs API Post Mode Chooser ───────────── */
+.banda-app .ig-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.banda-app .ig-chooser__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .ig-chooser__head .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-text);
+}
+
+.banda-app .ig-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banda-app .ig-mode {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+  color: var(--text);
+  text-align: left;
+  transition: box-shadow var(--t-state, 200ms ease), background-color var(--t-state, 200ms ease);
+}
+
+.banda-app .ig-mode.is-on {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+}
+
+.banda-app .ig-mode__radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--text-faint);
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+}
+
+.banda-app .ig-mode.is-on .ig-mode__radio {
+  border-color: var(--accent-text);
+  background: var(--accent);
+}
+
+.banda-app .ig-mode__radio .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.banda-app .ig-mode__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banda-app .ig-mode__title {
+  font-size: 14.5px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .ig-mode__badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+.banda-app .ig-mode__badge--rec {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.banda-app .ig-mode__badge--api {
+  background: var(--surface-3);
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .ig-mode__desc {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .ig-chooser__divider {
+  margin: 6px 0 -2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+/* assets/v11 · Chat Top-Left Profile + Red `!` Report Button + Guardian AI Chat Safety Agent
+   Works across all 4 themes: Beach, Please! (dark & light) and NIBIRU (dark & light), plus data-motion="reduced". */
+
+/* =====================================================================================================
+   1. CHAT HEADER TOP-LEFT: CLICKABLE PROFILE + GLOWING RED `!` REPORT BUTTON
+   ===================================================================================================== */
+.banda-app .gchat-hdr {
+  gap: 6px;
+  min-height: 54px;
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+.banda-app .gchat-hdr__left {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.banda-app .gchat-hdr__profile {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(100% - 44px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 4px;
+  margin-left: -2px;
+  border-radius: 999px;
+  text-align: left;
+  color: var(--text);
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.banda-app .gchat-hdr__profile:hover { background: var(--surface-2); }
+.banda-app .gchat-hdr__profile:active { background: var(--surface-3); transform: scale(0.985); }
+.banda-app .gchat-hdr__av { flex: none; display: inline-flex; align-items: center; }
+.banda-app .gchat-hdr__av .avatar { width: 34px; height: 34px; }
+.banda-app .gchat-hdr__av .avatars .avatar { width: 30px; height: 30px; }
+.banda-app .gchat-hdr__meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.banda-app .gchat-hdr__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-hdr__ver {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent-text);
+}
+.banda-app .gchat-hdr__sub {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-view[data-guardian="stopped"] .gchat-hdr__sub {
+  color: #ff5d70;
+  font-weight: 600;
+}
+.banda-app[data-theme="light"] .gchat-view[data-guardian="stopped"] .gchat-hdr__sub {
+  color: #c61830;
+}
+
+/* Glowing crimson `!` circular report button right alongside top-left profile */
+.banda-app .gchat-report-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3d56 0%, #e11432 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 160, 174, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.2), 0 0 14px rgba(255, 45, 70, 0.52);
+  transition: transform 130ms ease, box-shadow 180ms ease, filter 140ms ease;
+  animation: gchat-bang-glow 2.8s ease-in-out infinite;
+}
+.banda-app .gchat-report-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+.banda-app .gchat-report-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 4px rgba(255, 45, 70, 0.28), 0 0 18px rgba(255, 45, 70, 0.68);
+}
+.banda-app .gchat-report-btn:active { transform: scale(0.91); }
+.banda-app .gchat-report-btn:focus-visible { outline: 2px solid #ff2d46; outline-offset: 3px; }
+.banda-app[data-theme="light"] .gchat-report-btn {
+  background: linear-gradient(145deg, #ff2d46 0%, #d4112e 100%);
+  border-color: #ff2d46;
+  box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.16), 0 3px 10px rgba(212, 17, 46, 0.34);
+}
+@keyframes gchat-bang-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 45, 70, 0.18), 0 0 12px rgba(255, 45, 70, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(255, 45, 70, 0.30), 0 0 18px rgba(255, 45, 70, 0.68); }
+}
+
+/* =====================================================================================================
+   2. GUARDIAN AI LIVE SHIELD STRIP & COMPACT DEMO INFO POPOVER
+   ===================================================================================================== */
+.banda-app .gchat-shieldwrap {
+  position: relative;
+  z-index: 12;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.banda-app .gchat-strip {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px 5px 11px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.banda-app .gchat-strip--active {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--text);
+}
+.banda-app[data-theme="light"] .gchat-strip--active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent-text) 24%, transparent);
+}
+.banda-app .gchat-strip--warn {
+  background: rgba(255, 176, 32, 0.14);
+  border-color: rgba(255, 176, 32, 0.48);
+  color: #ffd166;
+}
+.banda-app[data-theme="light"] .gchat-strip--warn {
+  background: #fff4df;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.banda-app .gchat-strip--stopped {
+  background: rgba(255, 45, 70, 0.16);
+  border-color: rgba(255, 45, 70, 0.56);
+  color: #ff6e80;
+}
+.banda-app[data-theme="light"] .gchat-strip--stopped {
+  background: #fff0f2;
+  border-color: #ff2d46;
+  color: #b91c2c;
+}
+.banda-app .gchat-strip--blocked {
+  background: var(--surface-2);
+  border-color: var(--hairline);
+  color: var(--text-muted);
+}
+
+.banda-app .gchat-strip__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: gchat-pulse 1.9s ease-in-out infinite;
+}
+.banda-app[data-theme="light"] .gchat-strip--active .gchat-strip__dot {
+  background: var(--accent-text);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+.banda-app .gchat-strip--warn .gchat-strip__dot {
+  background: #ffb020;
+  box-shadow: 0 0 8px rgba(255, 176, 32, 0.85);
+}
+.banda-app .gchat-strip--stopped .gchat-strip__dot {
+  background: #ff2d46;
+  box-shadow: 0 0 9px rgba(255, 45, 70, 0.9);
+}
+.banda-app .gchat-strip--blocked .gchat-strip__dot {
+  background: var(--text-faint);
+  box-shadow: none;
+  animation: none;
+}
+.banda-app .gchat-strip__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--accent-text);
+}
+.banda-app .gchat-strip--warn .gchat-strip__icon { color: #ffb020; }
+.banda-app[data-theme="light"] .gchat-strip--warn .gchat-strip__icon { color: #b45309; }
+.banda-app .gchat-strip--stopped .gchat-strip__icon { color: #ff2d46; }
+.banda-app .gchat-strip--blocked .gchat-strip__icon { color: var(--text-muted); }
+.banda-app .gchat-strip__icon .icon { width: 14px; height: 14px; }
+.banda-app .gchat-strip__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gchat-strip__info {
+  flex: none;
+  display: grid;
+  place-items: center;
+  opacity: 0.72;
+}
+.banda-app .gchat-strip__info .icon { width: 14px; height: 14px; }
+.banda-app .gchat-strip.is-open .gchat-strip__info { opacity: 1; }
+
+@keyframes gchat-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.32); opacity: 0.55; }
+}
+
+/* Compact Guardian AI Demo Popover */
+.banda-app .gchat-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 14px 15px 12px;
+  border-radius: 18px;
+  background: var(--surface-sheet);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--hairline));
+  box-shadow: var(--shadow-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: gchat-fade-down 160ms ease-out both;
+}
+.banda-app .gchat-pop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.banda-app .gchat-pop__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+.banda-app .gchat-pop__badge .icon { width: 16px; height: 16px; color: var(--accent-text); }
+.banda-app .gchat-pop__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .gchat-pop__live > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.banda-app[data-theme="light"] .gchat-pop__live > i { background: var(--accent-text); }
+.banda-app .gchat-pop__lead {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+.banda-app .gchat-pop__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 0;
+  list-style: none;
+}
+.banda-app .gchat-pop__list > li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-muted);
+}
+.banda-app .gchat-pop__list > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-text);
+}
+.banda-app .gchat-pop__list b { color: var(--text); font-weight: 600; }
+.banda-app .gchat-pop__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.banda-app .gchat-pop__stat {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+.banda-app .gchat-pop__close {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes gchat-fade-down {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================================================================
+   3. INLINE FLAGGED MESSAGE BUBBLES & WARNING / CRITICAL CHIPS
+   ===================================================================================================== */
+.banda-app .gmsg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 86%;
+}
+.banda-app .gmsg-wrap--out { align-self: flex-end; align-items: flex-end; }
+.banda-app .gmsg-wrap--in { align-self: flex-start; align-items: flex-start; }
+.banda-app .gmsg-wrap > .msg { max-width: 100%; }
+
+.banda-app .msg--gwarn {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 176, 32, 0.78), 0 0 14px rgba(255, 176, 32, 0.14);
+}
+.banda-app .msg--gcrit {
+  background: rgba(255, 45, 70, 0.18);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 45, 70, 0.88), 0 0 16px rgba(255, 45, 70, 0.22);
+}
+.banda-app[data-theme="light"] .msg--gcrit {
+  background: #ffe8ec;
+  box-shadow: inset 0 0 0 1.5px #ff2d46;
+}
+
+.banda-app .gflag {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 16px;
+  animation: gchat-fade-down 180ms ease-out both;
+}
+.banda-app .gflag--warn {
+  background: rgba(255, 159, 28, 0.13);
+  border: 1px solid rgba(255, 159, 28, 0.44);
+  border-left: 3px solid #ff9f1c;
+  color: #fde4b0;
+}
+.banda-app[data-theme="light"] .gflag--warn {
+  background: #fff5e1;
+  border-color: rgba(245, 158, 11, 0.55);
+  border-left: 3px solid #d97706;
+  color: #78350f;
+}
+.banda-app .gflag--crit {
+  background: rgba(255, 45, 70, 0.16);
+  border: 1px solid rgba(255, 45, 70, 0.55);
+  border-left: 3px solid #ff2d46;
+  color: #ffc5cc;
+}
+.banda-app[data-theme="light"] .gflag--crit {
+  background: #fff0f2;
+  border-color: rgba(255, 45, 70, 0.48);
+  border-left: 3px solid #e11d48;
+  color: #881337;
+}
+.banda-app .gflag__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+.banda-app .gflag--warn .gflag__top { color: #ffb830; }
+.banda-app[data-theme="light"] .gflag--warn .gflag__top { color: #b45309; }
+.banda-app .gflag--crit .gflag__top { color: #ff4d63; }
+.banda-app[data-theme="light"] .gflag--crit .gflag__top { color: #be123c; }
+.banda-app .gflag__top .icon { width: 14px; height: 14px; flex: none; }
+.banda-app .gflag__sub { opacity: 0.94; }
+
+/* =====================================================================================================
+   4. FUTURISTIC GUARDIAN AI INTERVENTION CARD (LEVEL 2 / ESCALATION)
+   ===================================================================================================== */
+.banda-app .gaicard {
+  width: 100%;
+  align-self: stretch;
+  margin: 6px 0 4px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 45, 70, 0.22) 0%, rgba(26, 10, 16, 0.96) 52%, rgba(14, 7, 11, 0.98) 100%);
+  border: 1.5px solid rgba(255, 45, 70, 0.68);
+  box-shadow: 0 12px 28px rgba(255, 45, 70, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  animation: gchat-card-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.banda-app[data-theme="light"] .gaicard {
+  background: linear-gradient(160deg, #fff1f3 0%, #ffffff 58%);
+  border-color: #ff2d46;
+  box-shadow: 0 10px 26px rgba(224, 24, 53, 0.14);
+  color: #180b0e;
+}
+@keyframes gchat-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.banda-app .gaicard__bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff2d46 0%, #ff8a98 50%, #ff2d46 100%);
+}
+.banda-app .gaicard__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px 10px;
+}
+.banda-app .gaicard__shield {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3a54 0%, #c8102e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 45, 70, 0.55);
+}
+.banda-app .gaicard__shield .icon { width: 20px; height: 20px; }
+.banda-app .gaicard__titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banda-app .gaicard__kicker {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gaicard__kicker { color: #b91c2c; }
+.banda-app .gaicard__priority {
+  font-size: 10px;
+  line-height: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #ff7f8e;
+}
+.banda-app[data-theme="light"] .gaicard__priority { color: #e11d48; }
+.banda-app .gaicard__code {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 0.1em;
+  background: rgba(255, 45, 70, 0.22);
+  border: 1px solid rgba(255, 130, 146, 0.48);
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gaicard__code {
+  background: #ffe2e6;
+  border-color: rgba(255, 45, 70, 0.45);
+  color: #9f1239;
+}
+.banda-app .gaicard__cat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 14px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  line-height: 16px;
+}
+.banda-app[data-theme="light"] .gaicard__cat {
+  background: #fff5f6;
+  border-color: rgba(255, 45, 70, 0.18);
+}
+.banda-app .gaicard__catlbl { opacity: 0.72; font-weight: 500; }
+.banda-app .gaicard__catval { font-weight: 700; color: #ff8090; text-align: right; }
+.banda-app[data-theme="light"] .gaicard__catval { color: #be123c; }
+.banda-app .gaicard__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 2px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.banda-app .gaicard__pulse {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2d46;
+  box-shadow: 0 0 10px #ff2d46;
+  animation: gchat-pulse 1.5s ease-in-out infinite;
+}
+.banda-app .gaicard__note {
+  margin: 6px 14px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 45, 70, 0.16);
+  font-size: 12px;
+  line-height: 17px;
+}
+.banda-app[data-theme="light"] .gaicard__note { background: #ffe4e8; color: #881337; }
+.banda-app .gaicard__actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+.banda-app .gaicard__btn112 {
+  min-height: 42px;
+  padding: 0 14px;
+  background: #d91c2b;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(217, 28, 43, 0.42);
+  font-weight: 700;
+}
+.banda-app .gaicard__btn112:active { background: #b81522; }
+.banda-app .gaicard__btnstat {
+  min-height: 42px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
+.banda-app[data-theme="light"] .gaicard__btnstat {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Discover Groups cards: crisp neon green accent (Beach, Please! / festival --accent) */
+.banda-app .crew.card.gcard {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, var(--surface)) 0%, var(--surface) 62%);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.banda-app[data-theme="light"] .crew.card.gcard {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 10%, #ffffff) 0%, #ffffff 68%);
+  border-color: color-mix(in srgb, var(--accent-text) 32%, transparent);
+  box-shadow: 0 6px 18px rgba(6, 114, 15, 0.08);
+}
+.banda-app .crew.card.gcard .crew__pct {
+  color: var(--accent-text);
+}
+
+/* =====================================================================================================
+   5. LOCKED CHAT COMPOSER BAR (GUARDIAN AI PAUSE / USER BLOCK)
+   ===================================================================================================== */
+.banda-app .threadfoot--locked {
+  width: 100%;
+  padding-top: 10px;
+}
+.banda-app .gchat-lockbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+.banda-app .gchat-lockbar--stopped {
+  background: rgba(255, 45, 70, 0.16);
+  border: 1.5px solid rgba(255, 45, 70, 0.62);
+  color: #ffdfe4;
+}
+.banda-app[data-theme="light"] .gchat-lockbar--stopped {
+  background: #fff0f2;
+  border-color: #ff2d46;
+  color: #881337;
+}
+.banda-app .gchat-lockbar--blocked {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+.banda-app .gchat-lockbar__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff2d46;
+  color: #ffffff;
+}
+.banda-app .gchat-lockbar--blocked .gchat-lockbar__icon {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+.banda-app .gchat-lockbar__icon .icon { width: 17px; height: 17px; }
+.banda-app .gchat-lockbar__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.banda-app .gchat-lockbar__text b {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+}
+.banda-app .gchat-lockbar--stopped .gchat-lockbar__text b { color: #ffffff; }
+.banda-app[data-theme="light"] .gchat-lockbar--stopped .gchat-lockbar__text b { color: #9f1239; }
+.banda-app .gchat-lockbar__text span { opacity: 0.85; }
+.banda-app .gchat-lockbar__btn {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 45, 70, 0.25);
+  border: 1px solid rgba(255, 130, 146, 0.5);
+  color: #ffffff;
+}
+.banda-app[data-theme="light"] .gchat-lockbar--stopped .gchat-lockbar__btn {
+  background: #ff2d46;
+  border-color: #ff2d46;
+  color: #ffffff;
+}
+.banda-app .gchat-lockbar--blocked .gchat-lockbar__btn {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+/* Chat list row status badges */
+.banda-app .gchat-rowtag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.banda-app .gchat-rowtag--stop { background: rgba(255, 45, 70, 0.2); color: #ff5b6e; }
+.banda-app[data-theme="light"] .gchat-rowtag--stop { background: #ffe4e8; color: #be123c; }
+.banda-app .gchat-rowtag--block { background: var(--surface-3); color: var(--text-muted); }
+.banda-app .gchat-rowtag--mute { background: var(--surface-3); color: var(--text-muted); }
+
+/* =====================================================================================================
+   6. CHAT PROFILE SHEET (.gprof)
+   ===================================================================================================== */
+.banda-app .gprof { display: flex; flex-direction: column; gap: 12px; }
+.banda-app .gprof__hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.banda-app .gprof__avatars { flex: none; display: inline-flex; }
+.banda-app .gprof__who { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; }
+.banda-app .gprof__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.banda-app .gprof__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .gprof__ver .icon { width: 14px; height: 14px; }
+.banda-app .gprof__kind {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.banda-app .gprof__bio { margin-top: 0; }
+.banda-app .gprof__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.banda-app .gprof__sec { display: flex; flex-direction: column; gap: 8px; }
+.banda-app .gprof__h {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.banda-app .gprof__artists { display: flex; flex-wrap: wrap; gap: 7px; }
+.banda-app .gprof__artist {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.banda-app .gprof__artist .icon { width: 14px; height: 14px; color: var(--accent-text); }
+.banda-app .gprof__members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.banda-app .gprof__member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  min-width: 0;
+}
+.banda-app .gprof__member .avatar { width: 30px; height: 30px; flex: none; }
+.banda-app .gprof__mname {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.banda-app .gprof__mname em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-left: 3px;
+}
+.banda-app .gprof__hint { font-size: 12px; color: var(--text-faint); }
+.banda-app .gprof__safety {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.banda-app .gprof__sdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.banda-app[data-theme="light"] .gprof__sdot--active { background: var(--accent-text); }
+.banda-app .gprof__sdot--warn { background: #ffb020; }
+.banda-app .gprof__sdot--stopped { background: #ff2d46; }
+.banda-app .gprof__report {
+  background: rgba(255, 45, 70, 0.14);
+  color: #ff4d63;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 45, 70, 0.5);
+  font-weight: 700;
+}
+.banda-app[data-theme="light"] .gprof__report {
+  background: #fff0f2;
+  color: #c8102e;
+  box-shadow: inset 0 0 0 1.5px #ff2d46;
+}
+
+/* =====================================================================================================
+   7. REPORT CHAT / USER SHEET (.grep) & SAFETY STATUS SHEET (.gsafe)
+   ===================================================================================================== */
+.banda-app .grep__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.banda-app .grep__bang {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3b54 0%, #d4112e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 45, 70, 0.45);
+}
+.banda-app .grep__list { margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.banda-app .grep__item {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.banda-app .grep__item:active { background: var(--surface-3); transform: scale(0.99); }
+.banda-app .grep__ic {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 45, 70, 0.14);
+  color: #ff455b;
+}
+.banda-app[data-theme="light"] .grep__ic { background: #ffe4e8; color: #c8102e; }
+.banda-app .grep__ic .icon { width: 18px; height: 18px; }
+.banda-app .grep__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.banda-app .grep__body b { font-size: 15px; line-height: 19px; font-weight: 600; color: var(--text); }
+.banda-app .grep__body span { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+
+/* Confirmation & optional Block / Mute controls */
+.banda-app .grep-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.banda-app .grep-done__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banda-app .grep-done__icon--failed { background: rgba(255, 45, 70, 0.18); color: #ff4d63; }
+.banda-app .grep-done__icon--sending { background: var(--surface-2); color: var(--text); }
+.banda-app .grep-code { width: 100%; box-sizing: border-box; }
+.banda-app .grep-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.banda-app .grep-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  border: 1px solid transparent;
+}
+.banda-app .grep-opt.is-on {
+  border-color: rgba(255, 45, 70, 0.55);
+  background: rgba(255, 45, 70, 0.12);
+}
+.banda-app[data-theme="light"] .grep-opt.is-on { background: #fff0f2; }
+.banda-app .grep-opt__ic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  color: var(--text);
+}
+.banda-app .grep-opt.is-on .grep-opt__ic { background: #ff2d46; color: #ffffff; }
+.banda-app .grep-opt__ic .icon { width: 16px; height: 16px; }
+.banda-app .grep-opt__txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.banda-app .grep-opt__txt b { font-size: 14px; font-weight: 600; }
+.banda-app .grep-opt__txt span { font-size: 12px; color: var(--text-muted); }
+.banda-app .grep-opt__state {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface-1);
+  color: var(--text);
+}
+.banda-app .grep-opt.is-on .grep-opt__state { background: #ff2d46; color: #ffffff; }
+
+/* Safety Status Sheet */
+.banda-app .gsafe__top { display: flex; align-items: center; gap: 12px; }
+.banda-app .gsafe__shield {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #ff3a54 0%, #c8102e 100%);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 45, 70, 0.44);
+}
+.banda-app .gsafe__code { width: 100%; box-sizing: border-box; }
+.banda-app .gsafe__facts {
+  margin-top: 12px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+}
+.banda-app .gsafe__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.banda-app .gsafe__facts > div + div { border-top: 1px solid var(--hairline); }
+.banda-app .gsafe__facts dt { color: var(--text-muted); }
+.banda-app .gsafe__facts dd { font-weight: 600; color: var(--text); text-align: right; }
+
+/* =====================================================================================================
+   8. REDUCED MOTION SUPPORT
+   ===================================================================================================== */
+.banda-app[data-motion="reduced"] .gchat-report-btn,
+.banda-app[data-motion="reduced"] .gchat-strip__dot,
+.banda-app[data-motion="reduced"] .gaicard__pulse,
+.banda-app[data-motion="reduced"] .gchat-pop,
+.banda-app[data-motion="reduced"] .gflag,
+.banda-app[data-motion="reduced"] .gaicard {
+  animation: none !important;
+}
+
+/* numbered steps on an info page */
+.banda-app .doc__steps { counter-reset: step; list-style: none; }
+.banda-app .doc__steps > li { counter-increment: step; position: relative; padding-left: 30px; }
+.banda-app .doc__steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: auto; height: auto; background: none; color: var(--accent-text); font-weight: 800; transform: none; }
+/* the Season Pass card: NIBIRU's teal stage photograph, turned pink */
+.banda-app[data-festival="nb"] .pass__skin { filter: hue-rotate(150deg) saturate(2.2) brightness(1.15); }

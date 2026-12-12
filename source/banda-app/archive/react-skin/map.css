@@ -1,0 +1,173 @@
+/* Map pins and layers, ported from the V8 mockup (map_pins.css), tokens aliased to this app's palette. */
+.mapwrap {
+  --map-ground: #080B0A; --card-edge: var(--edge); --surface-sheet: var(--surface-2); --text-muted: var(--muted);
+  --hairline: var(--edge-2); --surface-toast: rgba(12, 14, 13, 0.92); --text-toast: #fff; --surface-inverse: #fff; --ink-inverse: #000;
+  --text-faint: var(--muted); --field-border: var(--edge-2);
+  --live: var(--accent); --stage-main: #00FF00; --stage-essence: #FFAA2B; --stage-arena: #3CC8FF; --you: #EE1178; --you-collar: #FFFFFF;
+}
+[data-fest="nb"] .mapwrap { --map-ground: #070A10; --surface-toast: rgba(28, 16, 42, 0.92); }
+.mapwrap .map-host {
+  position: relative; flex: 1 1 0; min-height: 0;
+  border-radius: 22px; overflow: hidden; overflow: clip;
+  background: var(--map-ground);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+  touch-action: none; user-select: none;
+}
+.mapwrap .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mapwrap .map-pins { position: absolute; inset: 0; pointer-events: none; }
+.mapwrap .map-pin {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  overflow: visible; pointer-events: auto;
+  color: var(--text);
+}
+.mapwrap .map-pin.is-hidden { display: none; }
+.mapwrap .map-pin__dot {
+  position: absolute; left: -11px; bottom: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-sheet); color: var(--text-muted);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+.mapwrap .map-pin__dot::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
+.mapwrap .map-pin__dot .icon { width: 13px; height: 13px; stroke-width: 2.1; }
+.mapwrap .map-pin__label {
+  position: absolute; left: 0; top: 3px;
+  transform: translateX(-50%);
+  display: none;
+  padding: 2px 8px; border-radius: 8px;
+  background: var(--surface-toast); color: var(--text-toast);
+  font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+}
+.mapwrap .map-pin.is-labelled .map-pin__label,
+.mapwrap .map-pin.is-selected .map-pin__label,
+.mapwrap .map-pin[data-cat="stage"] .map-pin__label,
+.mapwrap .map-pin[data-cat="exit"] .map-pin__label { display: block; }
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot {
+  left: -18px; width: 36px; height: 36px;
+  background: var(--surface-inverse); color: var(--ink-inverse);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot .icon { width: 18px; height: 18px; stroke-width: 2; }
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot::after { inset: -4px; }
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot {
+  left: -14px; width: 28px; height: 28px; border-radius: 9px;
+  background: var(--surface-sheet); color: var(--text);
+}
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot .icon { width: 15px; height: 15px; }
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot::after { inset: -8px; }
+.mapwrap .map-pin[data-cat="exit"] .map-pin__label { font-weight: 500; background: var(--surface-sheet); color: var(--text); box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.2); }
+.mapwrap .map-pin[data-locked] .map-pin__dot { color: var(--text-faint); box-shadow: none; border: 1px dashed var(--field-border); }
+.mapwrap .map-pin.is-selected { z-index: 5; }
+.mapwrap .map-pin.is-selected .map-pin__dot,
+.mapwrap .map-pin.is-selected[data-cat="stage"] .map-pin__dot,
+.mapwrap .map-pin.is-selected[data-cat="exit"] .map-pin__dot {
+  left: -18px; width: 36px; height: 36px; border-radius: 50%; border: 0;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+.mapwrap .map-pin.is-selected .map-pin__dot .icon { width: 18px; height: 18px; }
+.mapwrap .map-pin.is-selected .map-pin__label { background: var(--surface-toast); color: var(--text-toast); font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24); }
+.mapwrap .map-you { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.mapwrap .map-you__halo { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); opacity: 0.2; }
+.mapwrap .map-you__dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2.5px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+/* the dynamic layer sits between the static scene and the pins and never takes a pointer */
+.mapwrap .map-host .map-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.mapwrap .map-host .map-pins { position: absolute; inset: 0; pointer-events: none; }
+.mapwrap .map-pin .map-pin__label,
+.mapwrap .map-pin[data-cat="stage"] .map-pin__label,
+.mapwrap .map-pin[data-cat="exit"] .map-pin__label {
+  display: none;
+  top: 3px; padding: 2px 7px; border-radius: 7px;
+  font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0;
+  background: var(--surface-toast); color: var(--text-toast);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+}
+.mapwrap .map-pin.is-labelled .map-pin__label,
+.mapwrap .map-pin.is-selected .map-pin__label,
+.mapwrap .map-pin.is-labelled[data-cat="stage"] .map-pin__label,
+.mapwrap .map-pin.is-labelled[data-cat="exit"] .map-pin__label,
+.mapwrap .map-pin.is-selected[data-cat="stage"] .map-pin__label,
+.mapwrap .map-pin.is-selected[data-cat="exit"] .map-pin__label { display: block; }
+.mapwrap .map-pin .map-pin__dot {
+  left: -9px; bottom: 2px; width: 18px; height: 18px;
+  background: var(--surface-sheet); color: var(--text-muted);
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.mapwrap .map-pin .map-pin__dot .icon { width: 11px; height: 11px; stroke-width: 2.2; }
+.mapwrap .map-pin .map-pin__dot::after { inset: -13px; }
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot {
+  left: -15px; bottom: 4px; width: 30px; height: 30px;
+  background: var(--surface-inverse); color: var(--ink-inverse);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+.mapwrap .map-pin[data-kind="stage-main"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-main, #00FF00), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.mapwrap .map-pin[data-kind="stage-arena"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-arena, #3CC8FF), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.mapwrap .map-pin[data-kind="stage"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-essence, #FFAA2B), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.mapwrap .map-pins[data-theme="light"] .map-pin[data-kind="stage-main"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-main, #06720F), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.mapwrap .map-pins[data-theme="light"] .map-pin[data-kind="stage-arena"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-arena, #0B55D9), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.mapwrap .map-pins[data-theme="light"] .map-pin[data-kind="stage"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-essence, #8F5200), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot .icon { width: 16px; height: 16px; stroke-width: 2.1; }
+.mapwrap .map-pin[data-cat="stage"] .map-pin__dot::after { inset: -7px; }
+.mapwrap .map-pin.is-live .map-pin__dot::before {
+  content: ""; position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--live, #00FF00);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 7px 1px var(--live, #00FF00);
+}
+.mapwrap .map-pins[data-festival="nb"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #52EFFF); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 7px 1px var(--live, #52EFFF); }
+.mapwrap .map-pins[data-theme="light"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #0A8A14); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 6px 0 var(--live, #0A8A14); }
+.mapwrap .map-pins[data-theme="light"][data-festival="nb"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #0B55D9); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 6px 0 var(--live, #0B55D9); }
+.mapwrap .map-pin.is-live .map-pin__dot::before { animation: banda-map-live 1600ms cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot {
+  left: -12px; bottom: 3px; width: 24px; height: 24px; border-radius: 8px;
+  background: var(--surface-sheet); color: var(--text);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot .icon { width: 14px; height: 14px; stroke-width: 2.1; }
+.mapwrap .map-pin[data-cat="exit"] .map-pin__dot::after { inset: -10px; }
+.mapwrap .map-pin.is-labelled[data-cat="exit"] .map-pin__label {
+  font-weight: 500; background: var(--surface-sheet); color: var(--text);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.mapwrap .map-pin[data-locked] .map-pin__dot { color: var(--text-faint); box-shadow: none; border: 1px dashed var(--field-border); }
+.mapwrap .map-pin.is-selected .map-pin__dot,
+.mapwrap .map-pin.is-selected[data-cat="stage"] .map-pin__dot,
+.mapwrap .map-pin.is-selected[data-cat="exit"] .map-pin__dot,
+.mapwrap .map-pins .map-pin.is-selected[data-cat="stage"] .map-pin__dot {
+  left: -16px; bottom: 4px; width: 32px; height: 32px; border-radius: 50%; border: 0;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+.mapwrap .map-pin.is-selected .map-pin__dot .icon { width: 17px; height: 17px; stroke-width: 2.1; }
+.mapwrap .map-pin.is-selected .map-pin__label,
+.mapwrap .map-pin.is-selected[data-cat="stage"] .map-pin__label,
+.mapwrap .map-pin.is-selected[data-cat="exit"] .map-pin__label {
+  background: var(--surface-toast); color: var(--text-toast); font-weight: 600;
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+.mapwrap .map-you { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.mapwrap .map-you.is-hidden { display: none; }
+.mapwrap .map-you__halo {
+  position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--you, #EE1178) 32%, transparent 100%);
+  opacity: 0.2;
+}
+.mapwrap .map-you__dot {
+  position: absolute; left: -9.5px; top: -9.5px; width: 14px; height: 14px; box-sizing: content-box; border-radius: 50%;
+  background: var(--you, #EE1178);
+  border: 2.5px solid var(--you-collar, #FFFFFF);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+.mapwrap .map-you__label {
+  position: absolute; left: 0; top: 23.5px; transform: translateX(-50%);
+  display: none; padding: 3px 7px; border-radius: 8px;
+  background: #CF0F66; color: #FFFFFF;
+  font-size: 12.5px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.mapwrap .map-you.is-labelled .map-you__label { display: block; }
+.mapwrap .map-pins[data-theme="light"] .map-you__halo { background: radial-gradient(circle closest-side, var(--you, #CF0F66) 32%, transparent 100%); opacity: 0.16; }
+.mapwrap .map-pins[data-theme="light"] .map-you__dot { background: var(--you, #CF0F66); box-shadow: 0 2px 6px rgba(60, 20, 40, 0.38); }
+.mapwrap .map-pins[data-theme="light"] .map-you__label { box-shadow: 0 2px 6px rgba(60, 20, 40, 0.3); }
+.mapwrap .map-host { position: absolute; inset: 0; border-radius: 0; box-shadow: none; }

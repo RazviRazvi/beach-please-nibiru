@@ -1,0 +1,2467 @@
+
+/* assets/design_system.css — BANDA V8 · the base stylesheet (V7_energy_css, upgraded in place by V8_apply_css: review items CSS-01 to CSS-07, marked "V8").
+   Written against the frozen DOM in app_views.js / app_views2.js. Every colour and timing value comes from contract/V7_TOKENS.json.
+   Rules this file keeps: every token lives on .banda-app (never on the document root) · class and attribute selectors only ·
+   selection is the neutral inverse · the accent is spent on the one primary button and on "mine / live" marks ·
+   light is spent in six places only: the hero haze, the headliner haze, the primary button's bloom, the active centre dock button,
+   the LIVE mark, the Battle Pass fill (plus one soft haze on the page behind the phone and the ambient haze behind the header) ·
+   pink (the --you family) is declared for the map and never used here · no texture ·
+   every animation sits under .banda-app[data-motion="full"] (section 16); a reduced root shows the still forms.
+
+   CONTENTS
+   01 tokens            05 dock, sheet, toast        09 lineup, calendar       13 discover, crews
+   02 base and reset    06 buttons, chips, live mark 10 map frame and pins     14 me and its sheets
+   03 stage and phone   07 lists, cards, options     11 activities, story      15 states and focus
+   04 status bar, screen, header   08 home, tickets  12 games, info, chats     16 motion */
+
+/* 00 · THE DOCUMENT (director, final pass). Only the browser's default page margin is removed, so the stage fills the window and the page never scrolls.
+   No custom property is declared on the document root: the host owns it. */
+html, body { margin: 0; }
+
+/* =====================================================================================================
+   01 · TOKENS  (generated from contract/V7_TOKENS.json: css.dark_bp, css.light_bp, css.dark_nb, css.light_nb, cssShared)
+   ===================================================================================================== */
+.banda-app {
+  /* shared: faces, radii, glow sizes, timings */
+  --font-ui: "Figtree", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r-chip: 12px;
+  --r-card: 18px;
+  --r-hero: 24px;
+  --r-pill: 999px;
+  --glow-hero-h: 260px;
+  --glow-cta-blur: 44px;
+  --glow-dock-blur: 24px;
+  --glow-live-blur: 14px;
+  --live-dot: 8px;
+  --live-period: 1600ms;
+  --live-ease: cubic-bezier(0.4, 0, 0.6, 1);
+  --cta-breathe-period: 3200ms;
+  --haze-drift-period: 14000ms;
+  --progress-sheen-period: 2800ms;
+  --you-core: 14px;
+  --you-collar-w: 2.5px;
+  --you-period: 2000ms;
+  --you-stagger: 1000ms;
+  --you-ease: cubic-bezier(0.16, 0.8, 0.3, 1);
+  --t-press: 120ms ease-out;
+  --t-state: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-glow: 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stage-dot: 8px;
+  --stage-stripe: 3px;
+
+  /* spacing and layout (unchanged from V6) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --margin: 16px;
+  --phone-w: 393px;
+  --phone-h: 852px;
+  --status-h: 52px;
+  --dock-h: 82px;
+  --home-inset: 22px;
+  --stage-pad: 14px;
+  --stage-gap: 26px;
+  --cal-col: calc(100% - 54px);   /* the Calendar's block column (read by .cal__block; unchanged geometry) */
+
+  /* dark Beach, Please! is the default, so a bare .banda-app is always themed */
+  --page: #030504;
+  --canvas: #070908;
+  --surface-1: #0E1210;
+  --surface-2: #161B18;
+  --surface-3: #1E2521;
+  --surface-sheet: #111613;
+  --surface-inverse: #F4F7F2;
+  --ink-inverse: #0A0D0B;
+  --surface-toast: #1E2521;
+  --text-toast: #F4F7F2;
+  --hairline: rgba(214, 255, 224, 0.08);
+  --field-border: #6C7770;
+  --text: #F4F7F2;
+  --text-muted: #A6B0A9;
+  --text-faint: #8C968F;
+  --text-disabled: #56605A;
+  --card-edge: rgba(214, 255, 224, 0.10);
+  --control-edge: transparent;
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.60), 0 10px 24px rgba(0, 0, 0, 0.38);
+  --shadow-raised: 0 16px 40px rgba(0, 0, 0, 0.62);
+  --shadow-phone: 0 40px 90px rgba(0, 0, 0, 0.70);
+  --backdrop: rgba(0, 0, 0, 0.66);
+  --bezel: #111512;
+  --bezel-edge: #2A322D;
+  --map-ground: #0A0E0C;
+  --accent: #00FF00;
+  --accent-ink: #041004;
+  --accent-text: #00FF00;
+  --accent-soft: #0B2A0E;
+  --accent-pressed: #00D600;
+  --accent-edge: transparent;
+  --success: #00FF00;
+  --focus-ring: #00FF00;
+  --warning: #FFD166;
+  --warning-soft: #2E2710;
+  --danger: #FF6A55;
+  --danger-soft: #33170F;
+  --info: #8FB4FF;
+  --live: #00FF00;
+  --stage-main: #00FF00;
+  --stage-essence: #FFAA2B;
+  --stage-arena: #3CC8FF;
+  --you: #EE1178;
+  --you-ring: #FF4DA6;
+  --you-collar: #FFFFFF;
+  --text-on-photo: #FFFFFF;
+  --text-on-photo-2: #E6EAE4;
+  --photo-chip: rgba(5, 7, 6, 0.74);
+  --photo-scrim: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0.10) 34%, rgba(5, 7, 6, 0.58) 64%, rgba(5, 7, 6, 0.88) 100%);
+  --photo-grade: saturate(1.22) contrast(1.08) brightness(0.96);
+  --photo-tint: linear-gradient(135deg, rgba(0, 255, 0, 0.16) 0%, rgba(0, 255, 0, 0) 46%, rgba(162, 60, 255, 0.14) 100%);
+  --glow-hero: radial-gradient(120% 90% at 50% 0%, rgba(0, 255, 0, 0.26) 0%, rgba(0, 255, 0, 0.1) 36%, rgba(0, 255, 0, 0) 70%), radial-gradient(90% 70% at 100% 100%, rgba(162, 60, 255, 0.2) 0%, rgba(162, 60, 255, 0) 65%);
+  --glow-cta: 0 0 44px rgba(0, 255, 0, 0.38), 0 6px 18px rgba(0, 255, 0, 0.24);
+  --glow-dock: 0 0 24px rgba(0, 255, 0, 0.5), 0 0 6px rgba(0, 255, 0, 0.6);
+  --glow-live: 0 0 0 4px rgba(0, 255, 0, 0.18), 0 0 14px rgba(0, 255, 0, 0.7);
+  --glow-progress: 0 0 14px rgba(0, 255, 0, 0.55);
+  --progress-fill: linear-gradient(90deg, #00D600 0%, #00FF00 70%, #8CFF8C 100%);
+  --haze-top: radial-gradient(140% 240px at 50% -60px, rgba(0, 255, 0, 0.13) 0%, rgba(0, 255, 0, 0.04) 45%, rgba(0, 255, 0, 0) 72%);
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --display-hero: 56px;
+  --display-hero-lh: 54px;
+  --display-title: 36px;
+  --display-title-lh: 38px;
+  --display-card: 44px;
+  --display-card-lh: 44px;
+  --display-card-sm: 34px;
+  --display-card-sm-lh: 36px;
+  --display-section: 22px;
+  --display-section-lh: 26px;
+  --display-num: 72px;
+  --display-num-lh: 68px;
+  --display-track: 0.012em;
+  --display-section-track: 0.03em;
+
+  /* recipes built from the tokens above (no new colour) */
+  --fill-edge: inset 0 0 0 1px var(--accent-edge);                    /* an accent-filled control's own edge (transparent in dark) */
+  --glow-cta-pressed: 0 0 calc(var(--glow-cta-blur) * 0.6) color-mix(in srgb, var(--accent) 34%, transparent);
+  --glow-cta-breathe: 0 0 calc(var(--glow-cta-blur) + 8px) color-mix(in srgb, var(--accent) 22%, transparent);
+  --glow-blend: screen;                                               /* how the spotlight haze meets the photo */
+  --sheen: rgba(255, 255, 255, 0.35);                                 /* the Battle Pass sheen */
+  --glow-dock-tight: 0 0 10px color-mix(in srgb, var(--accent) 46%, transparent), 0 0 3px color-mix(in srgb, var(--accent) 56%, transparent);   /* V8: the centre tab's glow, 10 px, so it never covers the last row */
+  --glow-day: 0 3px 10px color-mix(in srgb, var(--accent) 25%, transparent);                                 /* V8: the light theme's whole glow budget (10 px blur, 25 %) */
+  --overlap-stripe: var(--stage-stripe);                              /* the Calendar's amber overlap stripe (width only) */
+  --live-night: var(--live);                                          /* the LIVE mark on a photo: always the festival's night values */
+  --glow-live-night: var(--glow-live);
+  --block-edge: var(--card-highlight), inset 0 0 0 1px var(--card-edge); /* a Calendar block's edge: a card's edge and top highlight */
+  --stage-main-night: var(--stage-main);                              /* a stage mark on a photo: always the night values too */
+  --stage-essence-night: var(--stage-essence);
+  --stage-arena-night: var(--stage-arena);
+
+  color-scheme: dark;
+}
+
+.banda-app[data-theme="dark"] {
+  --page: #030504;
+  --canvas: #070908;
+  --surface-1: #0E1210;
+  --surface-2: #161B18;
+  --surface-3: #1E2521;
+  --surface-sheet: #111613;
+  --surface-inverse: #F4F7F2;
+  --ink-inverse: #0A0D0B;
+  --surface-toast: #1E2521;
+  --text-toast: #F4F7F2;
+  --hairline: rgba(214, 255, 224, 0.08);
+  --field-border: #6C7770;
+  --text: #F4F7F2;
+  --text-muted: #A6B0A9;
+  --text-faint: #8C968F;
+  --text-disabled: #56605A;
+  --card-edge: rgba(214, 255, 224, 0.10);
+  --control-edge: transparent;
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.60), 0 10px 24px rgba(0, 0, 0, 0.38);
+  --shadow-raised: 0 16px 40px rgba(0, 0, 0, 0.62);
+  --shadow-phone: 0 40px 90px rgba(0, 0, 0, 0.70);
+  --backdrop: rgba(0, 0, 0, 0.66);
+  --bezel: #111512;
+  --bezel-edge: #2A322D;
+  --map-ground: #0A0E0C;
+  --accent: #00FF00;
+  --accent-ink: #041004;
+  --accent-text: #00FF00;
+  --accent-soft: #0B2A0E;
+  --accent-pressed: #00D600;
+  --accent-edge: transparent;
+  --success: #00FF00;
+  --focus-ring: #00FF00;
+  --warning: #FFD166;
+  --warning-soft: #2E2710;
+  --danger: #FF6A55;
+  --danger-soft: #33170F;
+  --info: #8FB4FF;
+  --live: #00FF00;
+  --stage-main: #00FF00;
+  --stage-essence: #FFAA2B;
+  --stage-arena: #3CC8FF;
+  --you: #EE1178;
+  --you-ring: #FF4DA6;
+  --you-collar: #FFFFFF;
+  --text-on-photo: #FFFFFF;
+  --text-on-photo-2: #E6EAE4;
+  --photo-chip: rgba(5, 7, 6, 0.74);
+  --photo-scrim: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0.10) 34%, rgba(5, 7, 6, 0.58) 64%, rgba(5, 7, 6, 0.88) 100%);
+  --photo-grade: saturate(1.22) contrast(1.08) brightness(0.96);
+  --photo-tint: linear-gradient(135deg, rgba(0, 255, 0, 0.16) 0%, rgba(0, 255, 0, 0) 46%, rgba(162, 60, 255, 0.14) 100%);
+  --glow-hero: radial-gradient(120% 90% at 50% 0%, rgba(0, 255, 0, 0.26) 0%, rgba(0, 255, 0, 0.1) 36%, rgba(0, 255, 0, 0) 70%), radial-gradient(90% 70% at 100% 100%, rgba(162, 60, 255, 0.2) 0%, rgba(162, 60, 255, 0) 65%);
+  --glow-cta: 0 0 44px rgba(0, 255, 0, 0.38), 0 6px 18px rgba(0, 255, 0, 0.24);
+  --glow-dock: 0 0 24px rgba(0, 255, 0, 0.5), 0 0 6px rgba(0, 255, 0, 0.6);
+  --glow-live: 0 0 0 4px rgba(0, 255, 0, 0.18), 0 0 14px rgba(0, 255, 0, 0.7);
+  --glow-progress: 0 0 14px rgba(0, 255, 0, 0.55);
+  --progress-fill: linear-gradient(90deg, #00D600 0%, #00FF00 70%, #8CFF8C 100%);
+  --haze-top: radial-gradient(140% 240px at 50% -60px, rgba(0, 255, 0, 0.13) 0%, rgba(0, 255, 0, 0.04) 45%, rgba(0, 255, 0, 0) 72%);
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --display-hero: 56px;
+  --display-hero-lh: 54px;
+  --display-title: 36px;
+  --display-title-lh: 38px;
+  --display-card: 44px;
+  --display-card-lh: 44px;
+  --display-card-sm: 34px;
+  --display-card-sm-lh: 36px;
+  --display-section: 22px;
+  --display-section-lh: 26px;
+  --display-num: 72px;
+  --display-num-lh: 68px;
+  --display-track: 0.012em;
+  --display-section-track: 0.03em;
+  color-scheme: dark;
+}
+
+.banda-app[data-theme="light"] {
+  --page: #E8DDC6;
+  --canvas: #F6EFDF;
+  --surface-1: #FFFCF4;
+  --surface-2: #EFE6D1;
+  --surface-3: #E6DBC2;
+  --surface-sheet: #FFFCF4;
+  --surface-inverse: #151811;
+  --ink-inverse: #FBF7EC;
+  --surface-toast: #151811;
+  --text-toast: #FBF7EC;
+  --hairline: rgba(52, 40, 12, 0.10);
+  --field-border: #857F6A;
+  --text: #151811;
+  --text-muted: #4F5446;
+  --text-faint: #5A5F50;
+  --text-disabled: #A39D8A;
+  --card-edge: rgba(84, 62, 16, 0.10);
+  --control-edge: rgba(52, 40, 12, 0.14);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-card: 0 1px 2px rgba(92, 66, 14, 0.08), 0 8px 22px rgba(92, 66, 14, 0.10);
+  --shadow-raised: 0 14px 36px rgba(76, 54, 10, 0.18);
+  --shadow-phone: 0 34px 80px rgba(76, 54, 10, 0.26);
+  --backdrop: rgba(30, 24, 8, 0.42);
+  --bezel: #15171C;
+  --bezel-edge: #3A3E48;
+  --map-ground: #EFE4C8;
+  --accent: #00E60A;
+  --accent-ink: #041004;
+  --accent-text: #06720F;
+  --accent-soft: #D9F2CF;
+  --accent-pressed: #00CC09;
+  --accent-edge: #06720F;
+  --success: #06720F;
+  --focus-ring: #06720F;
+  --warning: #7A4E00;
+  --warning-soft: #F3E3BF;
+  --danger: #B3261E;
+  --danger-soft: #F6DDD3;
+  --info: #2F4BC2;
+  --live: #0A8A14;
+  --stage-main: #06720F;
+  --stage-essence: #8F5200;
+  --stage-arena: #0B55D9;
+  --you: #CF0F66;
+  --you-ring: #E11D74;
+  --you-collar: #FFFFFF;
+  --text-on-photo: #FFFFFF;
+  --text-on-photo-2: #E6EAE4;
+  --photo-chip: rgba(5, 7, 6, 0.74);
+  --photo-scrim: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0.10) 34%, rgba(5, 7, 6, 0.58) 64%, rgba(5, 7, 6, 0.88) 100%);
+  --photo-grade: saturate(1.22) contrast(1.08) brightness(0.96);
+  --photo-tint: linear-gradient(135deg, rgba(255, 194, 77, 0.16) 0%, rgba(255, 194, 77, 0) 50%, rgba(0, 184, 15, 0.1) 100%);
+  --glow-hero: radial-gradient(120% 90% at 50% 0%, rgba(255, 194, 77, 0.34) 0%, rgba(255, 194, 77, 0.12) 38%, rgba(255, 194, 77, 0) 70%), radial-gradient(90% 70% at 0% 100%, rgba(0, 184, 15, 0.14) 0%, rgba(0, 184, 15, 0) 65%);
+  --glow-cta: 0 10px 26px rgba(0, 184, 15, 0.34), 0 2px 6px rgba(0, 184, 15, 0.22);
+  --glow-dock: 0 6px 18px rgba(0, 184, 15, 0.36);
+  --glow-live: 0 0 0 4px rgba(10, 138, 20, 0.16);
+  --glow-progress: 0 2px 8px rgba(0, 184, 15, 0.3);
+  --progress-fill: linear-gradient(90deg, #06720F 0%, #0A8A14 100%);
+  --haze-top: radial-gradient(140% 260px at 78% -80px, rgba(255, 194, 77, 0.3) 0%, rgba(255, 194, 77, 0.08) 48%, rgba(255, 194, 77, 0) 74%);
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --display-hero: 56px;
+  --display-hero-lh: 54px;
+  --display-title: 36px;
+  --display-title-lh: 38px;
+  --display-card: 44px;
+  --display-card-lh: 44px;
+  --display-card-sm: 34px;
+  --display-card-sm-lh: 36px;
+  --display-section: 22px;
+  --display-section-lh: 26px;
+  --display-num: 72px;
+  --display-num-lh: 68px;
+  --display-track: 0.012em;
+  --display-section-track: 0.03em;
+  --glow-cta-pressed: 0 4px 12px color-mix(in srgb, var(--accent-pressed) 30%, transparent);
+  --glow-cta-breathe: 0 14px 32px color-mix(in srgb, var(--accent-pressed) 20%, transparent);
+  --glow-blend: soft-light;
+  --sheen: rgba(255, 255, 255, 0.22);
+  --block-edge: inset 0 0 0 1px var(--control-edge);
+  --stage-main-night: #00FF00;
+  --stage-essence-night: #FFAA2B;
+  --stage-arena-night: #3CC8FF;
+  --live-night: #00FF00;
+  --glow-live-night: 0 0 0 4px rgba(0, 255, 0, 0.18), 0 0 14px rgba(0, 255, 0, 0.7);
+  color-scheme: light;
+}
+
+/* NIBIRU: electric cyan night, solar cobalt day, the Archivo Black scale */
+.banda-app[data-festival="nb"],
+.banda-app[data-theme="dark"][data-festival="nb"] {
+  --page: #03040A;
+  --canvas: #06080D;
+  --surface-1: #0D1018;
+  --surface-2: #151925;
+  --surface-3: #1D2231;
+  --surface-sheet: #10131C;
+  --surface-inverse: #F3F6FB;
+  --ink-inverse: #090B11;
+  --surface-toast: #1D2231;
+  --text-toast: #F3F6FB;
+  --hairline: rgba(206, 228, 255, 0.08);
+  --field-border: #6B7488;
+  --text: #F3F6FB;
+  --text-muted: #A6AEBD;
+  --text-faint: #8B94A6;
+  --text-disabled: #555D6E;
+  --card-edge: rgba(206, 228, 255, 0.10);
+  --control-edge: transparent;
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.60), 0 10px 24px rgba(0, 0, 0, 0.38);
+  --shadow-raised: 0 16px 40px rgba(0, 0, 0, 0.62);
+  --shadow-phone: 0 40px 90px rgba(0, 0, 0, 0.70);
+  --backdrop: rgba(0, 0, 0, 0.66);
+  --bezel: #10121A;
+  --bezel-edge: #2A2F3D;
+  --map-ground: #090C12;
+  --accent: #52EFFF;
+  --accent-ink: #03141A;
+  --accent-text: #52EFFF;
+  --accent-soft: #0A2630;
+  --accent-pressed: #2FD9EC;
+  --accent-edge: transparent;
+  --success: #3DDC84;
+  --focus-ring: #52EFFF;
+  --warning: #FFD166;
+  --warning-soft: #2E2710;
+  --danger: #FF6A55;
+  --danger-soft: #33170F;
+  --info: #9FB6FF;
+  --live: #52EFFF;
+  --stage-main: #00FF00;
+  --stage-essence: #FFAA2B;
+  --stage-arena: #3CC8FF;
+  --you: #EE1178;
+  --you-ring: #FF4DA6;
+  --you-collar: #FFFFFF;
+  --text-on-photo: #FFFFFF;
+  --text-on-photo-2: #E6EAE4;
+  --photo-chip: rgba(5, 7, 6, 0.74);
+  --photo-scrim: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0.10) 34%, rgba(5, 7, 6, 0.58) 64%, rgba(5, 7, 6, 0.88) 100%);
+  --photo-grade: saturate(1.22) contrast(1.08) brightness(0.96);
+  --photo-tint: linear-gradient(135deg, rgba(34, 227, 255, 0.16) 0%, rgba(34, 227, 255, 0) 46%, rgba(61, 91, 255, 0.14) 100%);
+  --glow-hero: radial-gradient(120% 90% at 50% 0%, rgba(34, 227, 255, 0.26) 0%, rgba(34, 227, 255, 0.1) 36%, rgba(34, 227, 255, 0) 70%), radial-gradient(90% 70% at 100% 100%, rgba(61, 91, 255, 0.2) 0%, rgba(61, 91, 255, 0) 65%);
+  --glow-cta: 0 0 44px rgba(34, 227, 255, 0.38), 0 6px 18px rgba(34, 227, 255, 0.24);
+  --glow-dock: 0 0 24px rgba(34, 227, 255, 0.5), 0 0 6px rgba(34, 227, 255, 0.6);
+  --glow-live: 0 0 0 4px rgba(34, 227, 255, 0.18), 0 0 14px rgba(34, 227, 255, 0.7);
+  --glow-progress: 0 0 14px rgba(34, 227, 255, 0.55);
+  --progress-fill: linear-gradient(90deg, #2FD9EC 0%, #52EFFF 70%, #B1F8FF 100%);
+  --haze-top: radial-gradient(140% 240px at 50% -60px, rgba(34, 227, 255, 0.13) 0%, rgba(34, 227, 255, 0.04) 45%, rgba(34, 227, 255, 0) 72%);
+  --font-display: "Archivo Black", "Arial Black", "Segoe UI", sans-serif;
+  --display-hero: 38px;
+  --display-hero-lh: 40px;
+  --display-title: 26px;
+  --display-title-lh: 30px;
+  --display-card: 28px;
+  --display-card-lh: 30px;
+  --display-card-sm: 22px;
+  --display-card-sm-lh: 26px;
+  --display-section: 15px;
+  --display-section-lh: 20px;
+  --display-num: 52px;
+  --display-num-lh: 52px;
+  --display-track: -0.015em;
+  --display-section-track: 0.05em;
+}
+.banda-app[data-theme="light"][data-festival="nb"] {
+  --page: #DDD8CC;
+  --canvas: #F3EFE7;
+  --surface-1: #FFFDF9;
+  --surface-2: #E9E5DC;
+  --surface-3: #DFDAD0;
+  --surface-sheet: #FFFDF9;
+  --surface-inverse: #10131A;
+  --ink-inverse: #F7F5F0;
+  --surface-toast: #10131A;
+  --text-toast: #F7F5F0;
+  --hairline: rgba(18, 24, 44, 0.10);
+  --field-border: #7F8089;
+  --text: #10131A;
+  --text-muted: #4A505D;
+  --text-faint: #555B69;
+  --text-disabled: #A19F9A;
+  --card-edge: rgba(18, 24, 44, 0.08);
+  --control-edge: rgba(18, 24, 44, 0.14);
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --shadow-card: 0 1px 2px rgba(92, 66, 14, 0.08), 0 8px 22px rgba(92, 66, 14, 0.10);
+  --shadow-raised: 0 14px 36px rgba(76, 54, 10, 0.18);
+  --shadow-phone: 0 34px 80px rgba(76, 54, 10, 0.26);
+  --backdrop: rgba(30, 24, 8, 0.42);
+  --bezel: #15171C;
+  --bezel-edge: #3A3E48;
+  --map-ground: #EDE6D6;
+  --accent: #1FDCFA;
+  --accent-ink: #03141A;
+  --accent-text: #0B45D9;
+  --accent-soft: #D8E6FB;
+  --accent-pressed: #12C4E0;
+  --accent-edge: #0B45D9;
+  --success: #0A6B2C;
+  --focus-ring: #0B45D9;
+  --warning: #7A4E00;
+  --warning-soft: #F3E3BF;
+  --danger: #B3261E;
+  --danger-soft: #F6DDD3;
+  --info: #2F4BC2;
+  --live: #0B55D9;
+  --stage-main: #06720F;
+  --stage-essence: #8F5200;
+  --stage-arena: #0B55D9;
+  --you: #CF0F66;
+  --you-ring: #E11D74;
+  --you-collar: #FFFFFF;
+  --text-on-photo: #FFFFFF;
+  --text-on-photo-2: #E6EAE4;
+  --photo-chip: rgba(5, 7, 6, 0.74);
+  --photo-scrim: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0.10) 34%, rgba(5, 7, 6, 0.58) 64%, rgba(5, 7, 6, 0.88) 100%);
+  --photo-grade: saturate(1.22) contrast(1.08) brightness(0.96);
+  --photo-tint: linear-gradient(135deg, rgba(255, 194, 77, 0.16) 0%, rgba(255, 194, 77, 0) 50%, rgba(11, 111, 224, 0.1) 100%);
+  --glow-hero: radial-gradient(120% 90% at 50% 0%, rgba(255, 194, 77, 0.34) 0%, rgba(255, 194, 77, 0.12) 38%, rgba(255, 194, 77, 0) 70%), radial-gradient(90% 70% at 0% 100%, rgba(11, 111, 224, 0.14) 0%, rgba(11, 111, 224, 0) 65%);
+  --glow-cta: 0 10px 26px rgba(11, 111, 224, 0.34), 0 2px 6px rgba(11, 111, 224, 0.22);
+  --glow-dock: 0 6px 18px rgba(11, 111, 224, 0.36);
+  --glow-live: 0 0 0 4px rgba(11, 85, 217, 0.16);
+  --glow-progress: 0 2px 8px rgba(11, 111, 224, 0.3);
+  --progress-fill: linear-gradient(90deg, #0B45D9 0%, #0B55D9 100%);
+  --haze-top: radial-gradient(140% 260px at 78% -80px, rgba(255, 194, 77, 0.3) 0%, rgba(255, 194, 77, 0.08) 48%, rgba(255, 194, 77, 0) 74%);
+  --font-display: "Archivo Black", "Arial Black", "Segoe UI", sans-serif;
+  --display-hero: 38px;
+  --display-hero-lh: 40px;
+  --display-title: 26px;
+  --display-title-lh: 30px;
+  --display-card: 28px;
+  --display-card-lh: 30px;
+  --display-card-sm: 22px;
+  --display-card-sm-lh: 26px;
+  --display-section: 15px;
+  --display-section-lh: 20px;
+  --display-num: 52px;
+  --display-num-lh: 52px;
+  --display-track: -0.015em;
+  --display-section-track: 0.05em;
+  --live-night: #52EFFF;
+  --glow-live-night: 0 0 0 4px rgba(34, 227, 255, 0.18), 0 0 14px rgba(34, 227, 255, 0.7);
+}
+
+/* =====================================================================================================
+   02 · BASE AND RESET (scoped to the app)
+   ===================================================================================================== */
+.banda-app {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-align: left;
+}
+.banda-app *,
+.banda-app *::before,
+.banda-app *::after { box-sizing: border-box; }
+.banda-app :where(h1, h2, h3, p, ul, ol, dl, dt, dd, figure) { margin: 0; padding: 0; font-size: inherit; font-weight: inherit; }
+.banda-app :where(ul, ol) { list-style: none; }
+.banda-app :where(button, input) {
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font: inherit; color: inherit; letter-spacing: inherit; text-align: inherit;
+  -webkit-appearance: none; appearance: none;
+}
+.banda-app :where(button) { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+.banda-app :where(button[disabled]) { cursor: default; }
+.banda-app :where(img) { display: block; max-width: 100%; user-select: none; -webkit-user-drag: none; }
+.banda-app :where(i) { font-style: normal; }
+
+.banda-app .icon { width: 20px; height: 20px; flex: none; display: block; }
+
+/* DISPLAY ROLES: the festival's poster face in capitals. Sizes are the per-festival --display-* tokens, set where each role lives. */
+.banda-app .t-display,
+.banda-app .hdr__title,
+.banda-app .section__title,
+.banda-app .pass__level,
+.banda-app .storycard__title,
+.banda-app .gamecard__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: var(--display-track);
+}
+/* big numbers share the face (no case change) */
+.banda-app .crew__pct,
+.banda-app .wallet__amount > span {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: var(--display-track);
+  font-variant-numeric: tabular-nums;
+}
+/* THE LABEL ROLE: marks and kickers. Figtree 700, 11 px, capitals, tracked. Never on a control. */
+.banda-app .live__text,
+.banda-app .hero__kicker,
+.banda-app .feature__kicker,
+.banda-app .pass__kicker,
+.banda-app .gamecard__kicker,
+.banda-app .player__kicker {
+  font-family: var(--font-ui);
+  font-size: 11px; line-height: 14px; font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* every photograph is graded (lush, not grey); concert cards add the tint and the scrim in 08 */
+.banda-app .avatar__img,
+.banda-app .crew__img,
+.banda-app .member__img,
+.banda-app .memberphoto__img,
+.banda-app .shot__img { filter: var(--photo-grade); }
+
+/* =====================================================================================================
+   03 · THE STAGE AND THE PHONE
+   ===================================================================================================== */
+.banda-app .stage {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--stage-gap);
+  padding: var(--stage-pad) 20px;
+  position: relative; isolation: isolate;
+  overflow: hidden; overflow: clip;
+  background: var(--page);
+  color: var(--text);
+}
+/* one very soft stage-light haze on the page: the ambient token as a compact dome that falls from the top edge
+   behind the stage bar and the top of the phone, faded to nothing at its sides */
+.banda-app .stage::before {
+  content: ""; position: absolute; z-index: -1; top: 0; left: 50%; width: 820px; height: 240px; margin-left: -410px;
+  background: var(--haze-top);
+  transform: scaleY(2.4); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 66%, transparent 100%);
+  pointer-events: none;
+}
+
+/* the presenter bar: neutral on purpose, it never competes with the phone */
+.banda-app .stagebar {
+  flex: none;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 6px 16px;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 6px 8px 6px 18px;
+  background: var(--surface-1);
+  border: 1px solid var(--card-edge);
+  border-radius: 24px;
+  box-shadow: var(--card-highlight), var(--shadow-card);
+}
+.banda-app .stagebar__group { display: flex; align-items: center; gap: 8px; }
+.banda-app .stagebar__label { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+/* Motion and Reset: two plain pills of the same height and shape. Motion on = the neutral inverse, like a selected option. */
+.banda-app .stagebar__motion,
+.banda-app .stagebar__reset {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 14px 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text);
+  white-space: nowrap;
+  transition: background-color var(--t-press), color var(--t-press);
+}
+.banda-app .stagebar__motion { margin-left: 2px; }
+.banda-app .stagebar__reset { margin-left: -10px; }
+.banda-app .stagebar__motion::before { content: ""; position: absolute; left: -9px; top: 6px; bottom: 6px; width: 1px; background: var(--hairline); }
+.banda-app .stagebar__motion::after,
+.banda-app .stagebar__reset::after { content: ""; position: absolute; inset: -6px 0; }
+.banda-app .stagebar__motion .icon,
+.banda-app .stagebar__reset .icon { width: 16px; height: 16px; color: var(--text-muted); }
+.banda-app .stagebar__motion.is-on { background: var(--surface-inverse); color: var(--ink-inverse); }
+.banda-app .stagebar__motion.is-on .icon { color: var(--ink-inverse); }
+.banda-app .stagebar__motion:not(.is-on):hover,
+.banda-app .stagebar__reset:hover { background: var(--surface-2); }
+.banda-app .stagebar__motion:not(.is-on):active,
+.banda-app .stagebar__reset:active { background: var(--surface-3); }
+
+.banda-app .phone-wrap {
+  flex: none; position: relative;
+  width: calc(393px * var(--phone-scale, 1));
+  height: calc(852px * var(--phone-scale, 1));
+}
+.banda-app .phone {
+  position: relative;
+  width: 393px; height: 852px;
+  transform-origin: 0 0;
+  transform: scale(var(--phone-scale, 1));
+  border-radius: 50px;
+  background: var(--canvas);
+  box-shadow: 0 0 0 9px var(--bezel), 0 0 0 10px var(--bezel-edge), var(--shadow-phone);
+}
+.banda-app .phone__screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  border-radius: 50px;
+  overflow: hidden; overflow: clip;
+  background: var(--canvas);
+  color: var(--text);
+  isolation: isolate;
+}
+/* the ambient stage haze: painted once on the canvas behind the status bar and the header; it does not scroll and never catches a tap */
+.banda-app .phone__haze {
+  position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 280px;
+  background: var(--haze-top);
+  pointer-events: none;
+}
+/* the map has its own sky */
+.banda-app .phone__screen:has(> .screen[data-screen="map"]) > .phone__haze,
+.banda-app .phone__screen:has(> .screen[data-screen="guest-map"]) > .phone__haze { display: none; }
+.banda-app .phone__island {
+  position: absolute; z-index: 70; top: 11px; left: 50%;
+  width: 118px; height: 33px; margin-left: -59px;
+  border-radius: var(--r-pill); background: #000000;
+  pointer-events: none;
+}
+.banda-app .phone__homebar {
+  position: absolute; z-index: 70; bottom: 8px; left: 50%;
+  width: 134px; height: 5px; margin-left: -67px;
+  border-radius: var(--r-pill); background: var(--text); opacity: 0.86;
+  pointer-events: none;
+}
+.banda-app .stage__note {
+  flex: none; max-width: 860px;
+  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em;
+  color: var(--text-muted); text-align: center;
+}
+
+/* =====================================================================================================
+   04 · STATUS BAR, SCREEN, VIEW, HEADER, SECTIONS
+   ===================================================================================================== */
+.banda-app .statusbar {
+  flex: none; position: relative; z-index: 5;
+  height: var(--status-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 30px 0 38px;
+  background: transparent;   /* the canvas is .phone__screen; the haze shows behind */
+}
+.banda-app .statusbar__time { font-size: 16px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.banda-app .statusbar__icons { display: flex; align-items: center; gap: 6px; }
+.banda-app .statusbar__icons .icon { width: 18px; height: 18px; }
+
+/* the phone's one scroll box */
+.banda-app .screen {
+  flex: 1 1 0; min-height: 0; position: relative; z-index: 1;
+  overflow-x: hidden; overflow-x: clip; overflow-y: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+  overscroll-behavior: contain;
+  background: transparent;
+}
+.banda-app .screen::-webkit-scrollbar { display: none; }
+
+.banda-app .view {
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  gap: var(--s-4);
+  padding: 0 var(--margin) 28px;
+}
+.banda-app .view > * { flex: none; }
+.banda-app .phone__screen[data-has-page] .view { padding-bottom: 40px; }
+
+/* screens that fill the height and never scroll as a whole */
+.banda-app .screen[data-screen="map"],
+.banda-app .screen[data-screen="guest-map"],
+.banda-app .screen[data-screen="page-thread"] { overflow: hidden; overflow: clip; }
+.banda-app .screen[data-screen="map"] > .view,
+.banda-app .screen[data-screen="guest-map"] > .view,
+.banda-app .screen[data-screen="page-thread"] > .view { height: 100%; min-height: 0; }
+
+/* tab-screen header */
+.banda-app .hdr {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  min-height: 56px; margin-bottom: -4px;
+}
+.banda-app .hdr__text { min-width: 0; flex: 1 1 auto; }
+.banda-app .hdr__title {
+  font-size: var(--display-title); line-height: var(--display-title-lh);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.banda-app .hdr__me {
+  flex: none; width: 44px; height: 44px; margin-right: -4px;
+  display: grid; place-items: center; border-radius: 50%;
+}
+.banda-app .hdr__me .avatar { width: 36px; height: 36px; }
+
+/* page header: back arrow, UI face */
+.banda-app .hdr--page { justify-content: flex-start; gap: var(--s-2); }
+.banda-app .hdr--page .hdr__title {
+  font-family: var(--font-ui); font-weight: 600;
+  font-size: 17px; line-height: 22px; letter-spacing: 0; text-transform: none;
+}
+.banda-app .hdr__sub { font-size: 13px; line-height: 18px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .hdr__back {
+  flex: none; width: 44px; height: 44px; margin-left: -12px; margin-right: -4px;
+  display: grid; place-items: center; border-radius: 50%;
+  color: var(--text);
+  transition: background-color var(--t-press);
+}
+.banda-app .hdr__back .icon { width: 24px; height: 24px; }
+.banda-app .hdr__back:active { background: var(--surface-2); }
+.banda-app .hdr--page .avatars,
+.banda-app .hdr--page > .avatar { margin-right: 2px; }
+
+/* sections */
+.banda-app .section { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-2); }
+.banda-app .section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding: 0 2px; }
+.banda-app .section__title { font-size: var(--display-section); line-height: var(--display-section-lh); letter-spacing: var(--display-section-track); }
+.banda-app .section__aside { font-size: 13px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.banda-app .pane { display: flex; flex-direction: column; gap: var(--s-4); }
+.banda-app .lead { font-size: 15px; line-height: 21px; color: var(--text-muted); padding: 0 2px; }
+.banda-app .fineprint { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-faint); padding: 0 2px; }
+.banda-app .page__actions { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-1); }
+
+/* =====================================================================================================
+   05 · DOCK, SHEET, TOAST
+   ===================================================================================================== */
+.banda-app .dock {
+  flex: none; position: relative; z-index: 20;
+  height: var(--dock-h);
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  align-items: start;
+  padding: 0 6px var(--home-inset);
+  background: var(--surface-sheet);
+  border-top: 1px solid var(--hairline);
+}
+.banda-app .phone__screen[data-has-page] .dock { display: none; }
+.banda-app .dock__item {
+  position: relative;
+  height: 59px; padding-top: 9px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  color: var(--text-muted);
+  transition: color var(--t-state);
+}
+.banda-app .dock__icon { position: relative; display: grid; place-items: center; width: 28px; height: 26px; }
+.banda-app .dock__icon .icon { width: 24px; height: 24px; }
+.banda-app .dock__label { font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
+.banda-app .dock__item.is-on { color: var(--accent-text); }
+.banda-app .dock__item.is-on .dock__label { font-weight: 600; }
+.banda-app .dock__item.is-locked { color: var(--text-faint); }
+.banda-app .dock__item.is-locked .dock__icon,
+.banda-app .dock__item.is-locked .dock__label { opacity: 0.62; }
+/* the closed tab, while you are on it: neutral, not the accent (nothing here is "live") */
+.banda-app .dock__item.is-locked.is-on { color: var(--text); }
+.banda-app .dock__item.is-locked.is-on .dock__icon,
+.banda-app .dock__item.is-locked.is-on .dock__label { opacity: 1; }
+.banda-app .dock__dot {
+  position: absolute; top: 0; right: -2px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--surface-sheet);
+}
+/* the centre slot: a 52 px puck that lifts out of the bar. Inactive = neutral. Active = the one lit dock button:
+   a solid accent disc with dark ink and the dock glow. */
+.banda-app .dock__item--center { padding-top: 0; gap: 5px; }   /* V8: 5 px puts the centre label on the baseline of the other four */
+.banda-app .dock__item--center .dock__icon {
+  width: 52px; height: 52px; margin-top: -18px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 0 0 4px var(--surface-sheet);
+  color: var(--text);
+}
+.banda-app .dock__item--center.is-on .dock__icon {
+  background: var(--accent); border-color: transparent; color: var(--accent-ink);
+  box-shadow: var(--fill-edge), var(--glow-dock-tight);
+}
+/* V8 (review R1-27): in the light theme every accent glow is 10 px of blur at 25 %; the fills do not change */
+.banda-app[data-theme="light"] .dock__item--center.is-on .dock__icon { box-shadow: var(--fill-edge), var(--glow-day); }
+.banda-app .dock__item--center.is-on .dock__icon .icon { stroke-width: 2.2; }
+
+/* sheets live inside the phone */
+.banda-app .sheet-layer { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+.banda-app .scrim { position: absolute; inset: 0; background: var(--backdrop); pointer-events: auto; }
+.banda-app .sheet {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  max-height: 86%;
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: 28px var(--margin) 34px;
+  overflow-x: hidden; overflow-y: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+  background: var(--surface-sheet);
+  border-radius: 24px 24px 0 0;
+  box-shadow: var(--shadow-raised);
+  pointer-events: auto;
+}
+.banda-app .sheet::-webkit-scrollbar { display: none; }
+.banda-app .sheet > * { flex: none; }
+.banda-app .sheet__grip {
+  position: absolute; top: 8px; left: 50%;
+  width: 36px; height: 4px; margin-left: -18px;
+  border-radius: var(--r-pill); background: var(--text-faint); opacity: 0.55;
+}
+.banda-app .sheet__kicker { font-size: 13px; line-height: 18px; color: var(--text-muted); margin-bottom: -4px; }
+.banda-app .sheet__title { font-size: 20px; line-height: 26px; font-weight: 600; }
+.banda-app .sheet__line { font-size: 15px; line-height: 21px; color: var(--text-muted); margin-top: -2px; }
+.banda-app .sheet__actions { display: flex; flex-direction: column; gap: var(--s-1); margin-top: var(--s-3); }
+.banda-app .sheet__skip {
+  position: absolute; top: 14px; right: 6px;
+  height: 44px; padding: 0 14px;
+  font-size: 15px; line-height: 20px; font-weight: 600; color: var(--text-muted);
+  border-radius: var(--r-pill);
+}
+.banda-app .sheet .chips,
+.banda-app .sheet .options,
+.banda-app .sheet .list,
+.banda-app .sheet .amounts,
+.banda-app .sheet .order,
+.banda-app .sheet .tags,
+.banda-app .sheet .who,
+.banda-app .sheet .note { margin-top: var(--s-2); }
+.banda-app .sheet .fineprint { margin-top: var(--s-1); text-align: center; }
+.banda-app .sheet .list { background: var(--surface-2); border-color: transparent; box-shadow: none; }
+
+/* toast: one line just above the dock, or above the bottom edge when a page is open */
+.banda-app .toast-layer {
+  position: absolute; z-index: 50; left: var(--margin); right: var(--margin);
+  bottom: calc(var(--dock-h) + 14px);
+  display: flex; justify-content: center;
+  pointer-events: none;
+}
+.banda-app .phone__screen[data-has-page] .toast-layer { bottom: 36px; }
+/* director, final pass: on the story page the toast sits above the Share button, not on it */
+.banda-app .phone__screen[data-has-page]:has(.view--story) .toast-layer { bottom: 104px; }
+.banda-app .toast {
+  max-width: 100%; min-height: 44px;
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: 0 18px;
+  background: var(--surface-toast); color: var(--text-toast);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-raised);
+  font-size: 14px; line-height: 18px; font-weight: 500;
+  pointer-events: auto;
+}
+.banda-app .toast .icon { width: 18px; height: 18px; opacity: 0.72; }
+.banda-app .toast__text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .toast__act {
+  flex: none; height: 44px; margin-right: -12px; padding: 0 14px;
+  font-size: 14px; line-height: 18px; font-weight: 700; color: var(--text-toast);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  margin-left: 6px;
+}
+
+/* =====================================================================================================
+   06 · BUTTONS, CHIPS, SEGMENTS, DAY PILLS, SWITCH, METER
+   ===================================================================================================== */
+.banda-app .btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 22px;
+  border-radius: var(--r-pill);
+  font-size: 16px; line-height: 20px; font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--t-press), color var(--t-press);
+}
+.banda-app .btn--block { display: flex; width: 100%; }
+.banda-app .btn--sm { min-height: 44px; padding: 0 18px; font-size: 14px; line-height: 18px; }
+.banda-app .btn .icon { width: 20px; height: 20px; }
+
+/* the one primary button of a screen: solid accent, near-black ink, and its bloom */
+.banda-app .btn--primary {
+  background: var(--accent); color: var(--accent-ink); font-weight: 700;
+  box-shadow: var(--fill-edge), var(--glow-cta);
+  transition: background-color var(--t-press), box-shadow var(--t-press);
+}
+.banda-app .btn--primary:active { background: var(--accent-pressed); box-shadow: var(--fill-edge), var(--glow-cta-pressed); }
+/* V8 (review R1-27): the light theme keeps the bloom to 10 px of blur at 25 % (rest, pressed and breathing) */
+.banda-app[data-theme="light"] .btn--primary { box-shadow: var(--fill-edge), var(--glow-day); }
+.banda-app[data-theme="light"] .btn--primary:active { box-shadow: var(--fill-edge), 0 1px 6px color-mix(in srgb, var(--accent) 25%, transparent); }
+.banda-app[data-theme="light"] .btn--primary[disabled],
+.banda-app[data-theme="light"] .btn--primary.is-disabled { box-shadow: none; }
+.banda-app .btn--secondary { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--control-edge); }
+.banda-app .btn--secondary:active { background: var(--surface-3); }
+.banda-app .btn--quiet { background: transparent; color: var(--text); min-height: 44px; }
+.banda-app .btn--quiet:active { background: var(--surface-2); }
+.banda-app .btn--danger { background: var(--surface-2); color: var(--danger); box-shadow: inset 0 0 0 1px var(--control-edge); }
+.banda-app .btn--danger:active { background: var(--surface-3); }
+.banda-app .btn.is-disabled,
+.banda-app .btn[disabled] { background: var(--surface-2); color: var(--text-disabled); box-shadow: none; }
+
+/* chips: 38 px tall, the tap area reaches 44 (V8, review R1-06) */
+.banda-app .chips { display: flex; gap: var(--s-2); }
+.banda-app .chips--wrap { flex-wrap: wrap; gap: 10px var(--s-2); }
+.banda-app .filters { display: flex; gap: var(--s-2); }
+.banda-app .chip {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 38px; padding: 0 12px; min-width: 0; max-width: 100%;
+  border-radius: var(--r-chip);
+  background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 14px; line-height: 18px; font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--t-state), color var(--t-state);
+}
+.banda-app .chip::after { content: ""; position: absolute; inset: -3px 0; }
+.banda-app .chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .chip .icon { width: 18px; height: 18px; color: var(--text-muted); }
+.banda-app .chip--select { padding-right: 8px; gap: 2px; }
+.banda-app .chip--select .icon { width: 18px; height: 18px; }
+.banda-app .chip:active { background: var(--surface-3); }
+.banda-app .chip.is-on { background: var(--surface-inverse); color: var(--ink-inverse); font-weight: 600; }
+.banda-app .chip.is-on .icon { color: var(--ink-inverse); }
+.banda-app .chips--wrap .chip { height: 40px; padding: 0 14px; }
+.banda-app .chips--wrap .chip::after { inset: -2px 0; }
+
+/* segmented control */
+.banda-app .seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  padding: 3px; gap: 2px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  border-radius: var(--r-pill);
+}
+.banda-app .seg__opt {
+  position: relative;
+  height: 40px; padding: 0 10px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill);
+  font-size: 14px; line-height: 18px; font-weight: 500; color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color var(--t-state), color var(--t-state);
+}
+.banda-app .seg__opt::after { content: ""; position: absolute; inset: -2px 0; }
+.banda-app .seg__opt.is-on { background: var(--surface-inverse); color: var(--ink-inverse); font-weight: 600; }
+/* on the stage bar */
+.banda-app .seg--4 .seg__opt { padding: 0 4px; }
+.banda-app .seg--bar { display: inline-flex; padding: 2px; gap: 0; }
+.banda-app .seg--bar .seg__opt { height: 30px; padding: 0 12px; font-size: 13px; line-height: 18px; }
+.banda-app .seg--bar .seg__opt::after { inset: -7px 0; }
+
+/* day pills: five equal pills, text only */
+.banda-app .daypills { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.banda-app .daypill {
+  height: 44px; padding: 0 4px;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 14px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color var(--t-state), color var(--t-state);
+}
+.banda-app .daypill__dow,
+.banda-app .daypill__num { display: block; }
+.banda-app .daypill.is-today { font-weight: 600; color: var(--text); }
+.banda-app .daypill.is-on { background: var(--surface-inverse); color: var(--ink-inverse); font-weight: 600; }
+
+/* switch */
+.banda-app .switch {
+  flex: none; position: relative;
+  width: 50px; height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+  border: 1px solid var(--field-border);
+  transition: background-color var(--t-state);
+}
+.banda-app .switch > i {
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform var(--t-state), background-color var(--t-state);
+}
+.banda-app .switch.is-on { background: var(--accent); border-color: transparent; box-shadow: var(--fill-edge); }
+.banda-app .switch.is-on > i { transform: translateX(20px); background: var(--accent-ink); }
+
+/* meters are flat … */
+.banda-app .meter { height: 8px; border-radius: var(--r-pill); background: var(--surface-3); overflow: hidden; }
+.banda-app .meter__fill { display: block; height: 100%; min-width: 8px; border-radius: var(--r-pill); background: var(--accent-text); }
+.banda-app .meter--timer { height: 6px; }
+/* … except the Battle Pass fill: luminous, with a hot leading tip (its sheen is in 16) */
+.banda-app .pass .meter { overflow: visible; }
+.banda-app .pass .meter__fill { position: relative; overflow: hidden; background: var(--progress-fill); box-shadow: var(--glow-progress); }
+
+/* THE LIVE MARK: an 8 px dot in the live colour with its ring (and bloom in dark), then the label. Still by default;
+   the pulse is in 16. .live--sm is the compact form that replaces the hour in a set row (same 44 px column). */
+.banda-app .live { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; vertical-align: middle; }
+.banda-app .live__dot {
+  position: relative; flex: none; display: block;
+  width: var(--live-dot); height: var(--live-dot); border-radius: 50%;
+  background: var(--live);
+  box-shadow: var(--glow-live);
+}
+.banda-app .live__text { color: var(--accent-text); }
+.banda-app .live--sm { gap: 6px; }
+.banda-app .live--sm .live__text { letter-spacing: 0.06em; }
+/* on a photo (always dark, in both themes) the mark uses the festival's night live colour and its night glow */
+.banda-app .hero__live .live__text,
+.banda-app .feature .live__text { color: var(--live-night); }
+.banda-app .hero__live .live__dot,
+.banda-app .feature .live__dot { background: var(--live-night); box-shadow: var(--glow-live-night); }
+
+/* A STAGE'S IDENTITY: a small flat rounded square in the stage's colour, then its name in the colour of the line it sits in.
+   Square on purpose: a round dot always means LIVE (Main Stage and LIVE share one green in the default combination). */
+.banda-app .stagetag { white-space: nowrap; }
+.banda-app .stagetag__dot {
+  display: inline-block; width: var(--stage-dot); height: var(--stage-dot); margin-right: 6px;
+  border-radius: 2px; background: var(--text-faint);
+  vertical-align: 0.02em;
+}
+.banda-app .stagetag[data-stage="main"] .stagetag__dot { background: var(--stage-main); }
+.banda-app .stagetag[data-stage="essence"] .stagetag__dot { background: var(--stage-essence); }
+.banda-app .stagetag[data-stage="arena"] .stagetag__dot { background: var(--stage-arena); }
+/* on a photo (always dark, in both themes) the stage mark uses the night colours, like the LIVE mark above */
+.banda-app .feature .stagetag[data-stage="main"] .stagetag__dot { background: var(--stage-main-night); }
+.banda-app .feature .stagetag[data-stage="essence"] .stagetag__dot { background: var(--stage-essence-night); }
+.banda-app .feature .stagetag[data-stage="arena"] .stagetag__dot { background: var(--stage-arena-night); }
+
+/* avatars */
+.banda-app .avatar {
+  flex: none; position: relative;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  overflow: hidden;
+  background: var(--surface-3); color: var(--text);
+  font-size: 15px; line-height: 1; font-weight: 600;
+}
+.banda-app .avatar__img { width: 100%; height: 100%; object-fit: cover; }
+.banda-app .avatar--lg { width: 56px; height: 56px; font-size: 20px; }
+.banda-app .avatar--mono[data-tint="1"] { background: color-mix(in srgb, var(--info) 24%, var(--surface-2)); }
+.banda-app .avatar--mono[data-tint="2"] { background: color-mix(in srgb, var(--warning) 22%, var(--surface-2)); }
+.banda-app .avatar--mono[data-tint="3"] { background: color-mix(in srgb, var(--danger) 20%, var(--surface-2)); }
+.banda-app .avatar--mono[data-tint="4"] { background: color-mix(in srgb, var(--success) 20%, var(--surface-2)); }
+.banda-app .avatars { flex: none; display: inline-flex; align-items: center; }
+.banda-app .avatars .avatar { width: 34px; height: 34px; font-size: 13px; box-shadow: 0 0 0 2px var(--surface-1); }
+.banda-app .avatars .avatar + .avatar { margin-left: -10px; }
+
+.banda-app .dot { flex: none; display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+/* tags, notes */
+.banda-app .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.banda-app .tag {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 10px;
+  border-radius: 8px; background: var(--surface-2); color: var(--text-muted);
+  font-size: 13px; line-height: 18px; font-weight: 500;
+}
+.banda-app .note {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-chip);
+  background: var(--surface-2); color: var(--text);
+  font-size: 14px; line-height: 20px;
+}
+.banda-app .note .icon { width: 20px; height: 20px; color: var(--text-muted); }
+.banda-app .note--ok { background: var(--accent-soft); }
+.banda-app .note--ok .icon { color: var(--success); }
+.banda-app .note--pending { background: var(--warning-soft); }
+.banda-app .note--pending .icon { color: var(--warning); }
+
+/* empty states */
+.banda-app .empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-2);
+  padding: 44px 20px 28px;
+}
+.banda-app .empty__icon {
+  width: 56px; height: 56px; margin-bottom: var(--s-2);
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--surface-2); color: var(--text-muted);
+}
+.banda-app .empty__icon .icon { width: 26px; height: 26px; }
+.banda-app .empty__title { font-size: 20px; line-height: 26px; font-weight: 600; }
+.banda-app .empty__line { font-size: 15px; line-height: 21px; color: var(--text-muted); max-width: 290px; }
+.banda-app .empty .btn { margin-top: var(--s-3); }
+.banda-app .empty--prompt,
+.banda-app .empty--locked { padding-top: 72px; }
+
+/* =====================================================================================================
+   07 · LISTS, ROWS, CARDS, OPTIONS
+   ===================================================================================================== */
+/* card depth: the fill, a 1 px edge, an inset top highlight and a soft drop shadow (warm brown in light). Rows inside stay flat. */
+.banda-app .card {
+  background: var(--surface-1);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-highlight), var(--shadow-card);
+  padding: var(--s-4);
+}
+.banda-app .list {
+  display: flex; flex-direction: column;
+  background: var(--surface-1);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-highlight), var(--shadow-card);
+  overflow: hidden;
+}
+.banda-app .row {
+  position: relative;
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 56px; padding: 9px var(--s-4);
+  transition: background-color var(--t-press);
+}
+.banda-app .row + .row::before { content: ""; position: absolute; top: 0; left: var(--s-4); right: var(--s-4); height: 1px; background: var(--hairline); }
+.banda-app .row[data-act]:active { background: var(--surface-2); }
+.banda-app .row__icon { flex: none; width: 24px; height: 24px; display: grid; place-items: center; color: var(--text-muted); }
+.banda-app .row__icon .icon { width: 22px; height: 22px; }
+.banda-app .row__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.banda-app .row__title { font-size: 16px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .row__sub { font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.banda-app .row__end { flex: none; max-width: 46%; display: flex; align-items: center; min-width: 0; }
+.banda-app .row__value { font-size: 14px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .row__chev { flex: none; margin: 0 -6px 0 -6px; color: var(--text-faint); }
+.banda-app .row__chev .icon { width: 18px; height: 18px; }
+.banda-app .row__done { display: grid; place-items: center; color: var(--success); }
+.banda-app .row__done .icon { width: 22px; height: 22px; }
+.banda-app .row--news { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.banda-app .row--news .row__title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15px; line-height: 21px; }
+.banda-app .row--switch { min-height: 56px; }
+.banda-app .row.is-done .row__title { color: var(--text-muted); font-weight: 500; }
+.banda-app .row.is-done .row__icon { color: var(--text-faint); }
+.banda-app .row.is-busy .row__sub { color: var(--text); }
+/* a reward explains itself in full: its line may take a second line */
+.banda-app .reward .row__title,
+.banda-app .reward .row__sub { white-space: normal; }
+
+/* option: a selectable row (radio). The ring fills with the accent and a check when chosen. */
+.banda-app .options { display: flex; flex-direction: column; gap: var(--s-2); }
+.banda-app .option {
+  position: relative;
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 54px; padding: 8px 14px 8px 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  overflow: hidden;
+  transition: background-color var(--t-state);
+}
+.banda-app .option__body { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.banda-app .option__label { font-size: 16px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .option__sub { font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.banda-app .option__end { position: relative; flex: none; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banda-app .option__mark,
+.banda-app .tier__check {
+  position: relative; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--field-border);
+  color: transparent;
+}
+.banda-app .option__mark .icon,
+.banda-app .tier__check .icon { width: 14px; height: 14px; stroke-width: 3; }
+.banda-app .option.is-on { background: var(--accent-soft); box-shadow: none; }
+.banda-app .option.is-on .option__mark,
+.banda-app .tier.is-on .tier__check { background: var(--accent); border-color: transparent; color: var(--accent-ink); box-shadow: var(--fill-edge); }
+/* locked guesses show how everyone voted */
+.banda-app .option__bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--surface-3); border-radius: 14px 4px 4px 14px; }
+.banda-app .option.is-locked { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--hairline); }
+.banda-app .option.is-locked .option__end { color: var(--text-muted); }
+.banda-app .option.is-locked.is-on { background: var(--surface-1); }
+.banda-app .option.is-locked.is-on .option__bar { background: var(--accent-soft); }
+.banda-app .option.is-locked.is-on .option__end { color: var(--text); }
+/* quiz answers */
+.banda-app .option.is-right { background: var(--accent-soft); }
+.banda-app .option.is-right .option__label { color: var(--text); }
+.banda-app .option.is-wrong { background: var(--danger-soft); }
+.banda-app .option.is-wrong .option__label { color: var(--danger); }
+
+/* stepper */
+.banda-app .stepper { flex: none; display: inline-flex; align-items: center; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--control-edge); border-radius: var(--r-pill); }
+.banda-app .stepper__btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--text); }
+.banda-app .stepper__btn:active { background: var(--surface-3); }
+.banda-app .stepper__btn[disabled] { color: var(--text-disabled); }
+.banda-app .stepper__n { min-width: 26px; text-align: center; font-size: 17px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* =====================================================================================================
+   08 · GUEST HOME, TICKETS, CHECKOUT, SCAN
+   ===================================================================================================== */
+.banda-app .view--home { padding-top: 4px; }
+.banda-app .hero {
+  position: relative; height: 272px;
+  border-radius: var(--r-hero); overflow: hidden;
+  background: var(--surface-2);
+}
+/* PHOTO CARDS. Each is its own stacking group; bottom to top: the graded image · the colour tint (soft light) ·
+   the spotlight haze (hero and headliner only) · the scrim · the text. */
+.banda-app .hero,
+.banda-app .feature,
+.banda-app .storycard,
+.banda-app .gamecard,
+.banda-app .person,
+.banda-app .crewhero,
+.banda-app .player { isolation: isolate; }
+.banda-app .hero__img,
+.banda-app .feature__img,
+.banda-app .storycard__img,
+.banda-app .gamecard__img,
+.banda-app .person__img,
+.banda-app .crewhero__img,
+.banda-app .player__img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--photo-grade); }
+/* the tint: concert photos only, never a face */
+.banda-app .hero::before,
+.banda-app .feature::before,
+.banda-app .storycard::before,
+.banda-app .gamecard::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background: var(--photo-tint);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+/* the stage-spotlight haze: above the photo and its tint, under the scrim and the text; fills the card, takes its radius */
+.banda-app .hero__glow,
+.banda-app .feature__glow {
+  position: absolute; z-index: -1; inset: 0;
+  border-radius: inherit;
+  background: var(--glow-hero);
+  background-size: 112% 100%, 100% 100%;
+  background-position: 50% 0, 0 0;
+  background-repeat: no-repeat;
+  mix-blend-mode: var(--glow-blend);
+  pointer-events: none;
+}
+.banda-app .hero__scrim,
+.banda-app .feature__scrim,
+.banda-app .storycard__scrim,
+.banda-app .gamecard__scrim,
+.banda-app .person__scrim,
+.banda-app .crewhero__scrim,
+.banda-app .player__scrim { position: absolute; inset: 0; background: var(--photo-scrim); pointer-events: none; }
+/* V8 (review R1-26): the hero has its own scrim. Clear down to 35 % of the card, 85 % black from the top of the wordmark down */
+.banda-app .hero__scrim { background: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0) 35%, rgba(5, 7, 6, 0.85) 60%, rgba(5, 7, 6, 0.92) 100%); }
+.banda-app .hero__text { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column-reverse; gap: 8px; }
+.banda-app .hero__title { font-size: var(--display-hero); line-height: var(--display-hero-lh); color: var(--text-on-photo); text-wrap: balance; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.36), 0 2px 20px rgba(0, 0, 0, 0.45); }
+/* the date line is the one accent-coloured line of type (as in the official app) */
+.banda-app .hero__kicker { font-size: 12px; line-height: 16px; color: var(--accent); }
+/* what is on stage right now: a readable dark chip at the top left of the photo */
+.banda-app .hero__live {
+  position: absolute; top: 14px; left: 14px; max-width: calc(100% - 28px);
+  display: flex; align-items: center; gap: 8px;
+  height: 30px; padding: 0 12px 0 11px;
+  border-radius: var(--r-pill);
+  background: var(--photo-chip);
+  color: var(--text-on-photo);
+}
+.banda-app .hero__livewho { min-width: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-on-photo); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.banda-app .scan-card { display: flex; flex-direction: column; gap: var(--s-1); padding: 18px var(--s-4) 8px; }
+.banda-app .scan-card__title { font-size: 20px; line-height: 26px; font-weight: 600; }
+.banda-app .scan-card__line { font-size: 15px; line-height: 21px; color: var(--text-muted); margin-bottom: var(--s-3); }
+.banda-app .scan-card .btn--quiet { color: var(--text-muted); font-size: 15px; }
+
+/* tickets */
+.banda-app .tiers { display: flex; flex-direction: column; gap: var(--s-2); }
+.banda-app .tier {
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 72px; padding: 12px var(--s-4);
+  transition: background-color var(--t-state);
+}
+.banda-app .tier__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .tier__name { font-size: 16px; line-height: 22px; font-weight: 600; }
+.banda-app .tier__line { font-size: 13px; line-height: 18px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.banda-app .tier__price { flex: none; font-size: 20px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banda-app .tier.is-on { background: var(--accent-soft); }
+.banda-app .tier.is-disabled .tier__name,
+.banda-app .tier.is-disabled .tier__price { color: var(--text-disabled); }
+.banda-app .tier.is-disabled .tier__check { visibility: hidden; }
+
+/* the pay bar: a footer that sticks just above the dock. The band behind the pill is the canvas itself, so a card
+   scrolling past is cut at one clean edge and never shows through beside the pill. */
+.banda-app .view:has(> .paybar) { padding-bottom: 0; }
+.banda-app .paybar {
+  position: sticky; bottom: 0; z-index: 6;
+  margin: auto calc(var(--margin) * -1) 0;
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: 20px 24px 20px 36px;
+  background: var(--canvas);
+}
+.banda-app .paybar::before {
+  content: ""; position: absolute; z-index: -1; inset: 12px var(--margin);
+  background: var(--surface-sheet);
+  border: 1px solid var(--hairline);
+  border-radius: 34px;
+  box-shadow: var(--shadow-raised);
+}
+.banda-app .phone__screen[data-has-page] .paybar { padding-bottom: 42px; }
+.banda-app .phone__screen[data-has-page] .paybar::before { bottom: 34px; }
+.banda-app .paybar__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.banda-app .paybar__name { font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .paybar__price { font-size: 18px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banda-app .paybar .btn { flex: none; min-height: 48px; }
+
+/* order */
+.banda-app .order { display: flex; flex-direction: column; }
+.banda-app .order__row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 60px; font-size: 15px; line-height: 21px; color: var(--text-muted); }
+.banda-app .order__row + .order__row { border-top: 1px solid var(--hairline); }
+.banda-app .order__row--total { min-height: 56px; }
+.banda-app .order__name { min-width: 0; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text); }
+.banda-app .order__total { font-size: 20px; line-height: 24px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* scan sheet, done states */
+.banda-app .scan,
+.banda-app .done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-2); padding: 12px 12px 4px; }
+.banda-app .scan .sheet__line,
+.banda-app .done .sheet__line { max-width: 300px; margin-top: 0; }
+/* the scan mark: the wristband on a disc with three pairs of signal arcs, all inside one 176 px box (nothing overflows) */
+.banda-app .scan__band {
+  position: relative; width: 176px; height: 176px; margin: 0 0 4px;
+  display: grid; place-items: center;
+  color: var(--text);
+}
+.banda-app .scan__band::before {
+  content: ""; position: absolute; inset: 44px; border-radius: 50%;
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--control-edge);
+}
+.banda-app .scan__band .icon { position: relative; width: 40px; height: 40px; stroke-width: 1.6; }
+.banda-app .scan__band > i {
+  position: absolute; border-radius: 50%;
+  border: 2px solid transparent; border-left-color: var(--text-muted); border-right-color: var(--text-muted);
+}
+.banda-app .scan__band > i:nth-child(1) { inset: 30px; opacity: 0.85; }
+.banda-app .scan__band > i:nth-child(2) { inset: 15px; opacity: 0.48; }
+.banda-app .scan__band > i:nth-child(3) { inset: 0; opacity: 0.22; }
+.banda-app .scan--scanning { padding-top: 20px; }
+.banda-app .scan--found { padding-top: 24px; padding-bottom: 20px; }
+/* success: the same disc, tinted, with a firm check */
+.banda-app .scan__ok,
+.banda-app .done__ok {
+  width: 88px; height: 88px; margin: 4px 0 14px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent-soft); color: var(--success);
+}
+.banda-app .scan__ok .icon,
+.banda-app .done__ok .icon { width: 38px; height: 38px; stroke-width: 2.2; }
+.banda-app .pair { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 10px; }
+.banda-app .pair > .avatar { box-shadow: 0 0 0 3px var(--surface-sheet); }
+.banda-app .pair > .avatar + .avatar { margin-left: -24px; }
+.banda-app .pair .avatars .avatar { width: 48px; height: 48px; box-shadow: 0 0 0 3px var(--surface-sheet); }
+.banda-app .pair .avatars .avatar + .avatar { margin-left: -16px; }
+
+/* text field */
+.banda-app .input {
+  display: block; width: 100%; height: 52px; padding: 0 16px;
+  border-radius: var(--r-chip);
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--field-border);
+  font-size: 17px; line-height: 22px; font-weight: 500;
+}
+.banda-app .input::placeholder { color: var(--text-faint); opacity: 1; }
+.banda-app .codeform { display: flex; flex-direction: column; gap: var(--s-2); margin-top: var(--s-2); }
+.banda-app .codeform .input { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.banda-app .codeform.is-error .input { border-color: var(--danger); }
+.banda-app .codeform__error { font-size: 13px; line-height: 18px; color: var(--danger); padding: 0 2px; }
+
+/* =====================================================================================================
+   09 · LINEUP AND CALENDAR
+   ===================================================================================================== */
+/* the controls (view switch, days, filters) sit 12 px apart as one group; content keeps the 16 px rhythm */
+.banda-app .view--lineup > .seg + .daypills,
+.banda-app .view--lineup > .filters { margin-top: -4px; }
+
+/* the day's headliner: the one photo card */
+.banda-app .feature {
+  position: relative; height: 212px;
+  border-radius: var(--r-hero); overflow: hidden;
+  background: var(--surface-2);
+}
+.banda-app .feature__main {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  padding: 16px 18px 20px; text-align: left; color: var(--text-on-photo);
+}
+/* the scrim is stretched upward so its 0.58 stop sits at the top of the text block */
+.banda-app .feature__scrim { top: -45%; }
+.banda-app .feature__kicker { color: var(--text-on-photo-2); }
+/* the headliner's name has the card's full width (only the last line shares its row with Going); a long name takes a second line */
+.banda-app .feature__name {
+  font-size: var(--display-card); line-height: var(--display-card-lh); color: var(--text-on-photo);
+  max-width: 100%; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow-wrap: anywhere; text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.40);
+}
+/* the step-down for a long name (17 characters or more). The templates do not mark it yet: see the handoff note. */
+.banda-app .feature--long .feature__name { font-size: var(--display-card-sm); line-height: var(--display-card-sm-lh); }
+.banda-app .feature__meta { margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--text-on-photo-2); font-variant-numeric: tabular-nums; }
+.banda-app[data-mode="in"] .feature__meta { padding-right: 116px; }
+.banda-app .feature .going { position: absolute; right: 14px; bottom: 11px; background: rgba(255, 255, 255, 0.18); color: var(--text-on-photo); box-shadow: none; }
+.banda-app .feature .going.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: var(--fill-edge); }
+
+/* Going: off = neutral pill with a plus, on = accent with a check */
+.banda-app .going {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 88px; height: 40px; padding: 0 14px 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 14px; line-height: 18px; font-weight: 600;
+  transition: background-color var(--t-state), color var(--t-state);
+}
+.banda-app .going::after { content: ""; position: absolute; inset: -2px -2px; }
+.banda-app .going .icon { width: 18px; height: 18px; }
+.banda-app .going.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: var(--fill-edge); }
+.banda-app .going.is-on .icon { stroke-width: 2.4; }
+
+/* set rows: hour · artist + one line · Going */
+.banda-app .sets {
+  display: flex; flex-direction: column;
+  background: var(--surface-1);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-highlight), var(--shadow-card);
+  overflow: hidden;
+}
+.banda-app .set { position: relative; display: flex; align-items: center; gap: var(--s-2); padding-right: 12px; }
+.banda-app .set + .set::before { content: ""; position: absolute; top: 0; left: 72px; right: 0; height: 1px; background: var(--hairline); }
+.banda-app .set__main {
+  flex: 1 1 auto; min-width: 0; min-height: 68px;
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: 10px 0 10px var(--s-4); text-align: left;
+}
+.banda-app .set__time { flex: none; width: 44px; font-size: 14px; line-height: 18px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .set__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.banda-app .set__name { font-size: 17px; line-height: 22px; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.banda-app .set__meta { font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.banda-app .set.is-going .set__time { color: var(--text); font-weight: 600; }
+/* playing now: the LIVE mark takes the hour's place; the name steps up one weight. No border, no glow on the row. */
+.banda-app .set__time .live { display: flex; }
+.banda-app .set.is-live .set__name { font-weight: 700; }
+/* finished sets: one quiet label, then the same rows a step back */
+.banda-app .sets__label { margin: 4px 2px -8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted); }
+.banda-app .sets--past .set__time { color: var(--text-faint); font-weight: 500; }
+.banda-app .sets--past .set__name { color: var(--text-muted); font-weight: 500; }
+.banda-app .sets--past .set__meta { color: var(--text-faint); }
+.banda-app .sets--past .going:not(.is-on) { color: var(--text-muted); }
+
+/* calendar: 72 px per hour, a 48 px rail, blocks at their true times */
+.banda-app .cal { padding: 10px 0 8px; }
+.banda-app .cal__grid { position: relative; }
+.banda-app .cal__hour { position: absolute; left: 48px; right: 0; height: 0; border-top: 1px solid var(--hairline); }
+.banda-app .cal__hourlabel {
+  position: absolute; left: -48px; top: -8px; width: 38px;
+  text-align: right;
+  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.banda-app .cal__block {
+  position: absolute; left: 54px; width: var(--cal-col);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  padding: 7px 10px 4px 12px;
+  container-type: size;
+  border-radius: var(--r-chip);
+  background: var(--surface-2);
+  border: 0 solid transparent; border-width: 1px 0 2px; background-clip: padding-box;
+  box-shadow: var(--block-edge);
+  text-align: left; overflow: hidden;
+  transition: background-color var(--t-press);
+}
+.banda-app .cal__block:active { background-color: var(--surface-3); }
+.banda-app .cal__block--1of1 { width: var(--cal-col); }
+.banda-app .cal__block--1of2,
+.banda-app .cal__block--2of2 { width: calc((var(--cal-col) - 6px) / 2); }
+.banda-app .cal__block--2of2 { left: calc(54px + (var(--cal-col) - 6px) / 2 + 6px); }
+.banda-app .cal__block--1of3,
+.banda-app .cal__block--2of3,
+.banda-app .cal__block--3of3 { width: calc((var(--cal-col) - 12px) / 3); }
+.banda-app .cal__block--2of3 { left: calc(54px + (var(--cal-col) - 12px) / 3 + 6px); }
+.banda-app .cal__block--3of3 { left: calc(54px + ((var(--cal-col) - 12px) / 3 + 6px) * 2); }
+/* the overlap mark is a full-height amber stripe on the block's edge; a stage's identity is a small rounded square beside its name */
+.banda-app .cal__block.is-overlap { box-shadow: inset var(--overlap-stripe) 0 0 var(--warning), var(--block-edge); padding-left: 13px; }
+.banda-app .cal__block.is-live .cal__name { font-weight: 700; }
+/* a third-width block keeps more of its 98 px for text */
+.banda-app .cal__block--1of3,
+.banda-app .cal__block--2of3,
+.banda-app .cal__block--3of3 { padding-left: 9px; padding-right: 5px; }
+.banda-app .cal__block--1of3.is-overlap,
+.banda-app .cal__block--2of3.is-overlap,
+.banda-app .cal__block--3of3.is-overlap { padding-left: 11px; }
+.banda-app .cal__name { width: 100%; max-width: 100%; font-size: 15px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .cal__meta { width: 100%; max-width: 100%; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a short block drops the lines that do not fit instead of cutting them in half */
+@container (max-height: 51px) { .banda-app .cal__meta + .cal__meta { display: none; } }
+@container (max-height: 35px) { .banda-app .cal__meta { display: none; } }
+/* a third-width block (three sets at once): the metadata steps down to 11 px and the stage dot to 6 px, so "Essence Stage" still fits whole */
+@container (max-width: 104px) {
+  .banda-app .cal__meta { font-size: 11px; letter-spacing: -0.005em; }
+  .banda-app .cal__meta .stagetag__dot { width: 6px; height: 6px; margin-right: 4px; border-radius: 1.5px; }
+}
+@container (max-width: 104px) and (min-height: 66px) {
+  .banda-app .cal__name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+}
+.banda-app .cal__gap {
+  position: absolute; left: 54px; right: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-faint);
+  pointer-events: none;
+}
+
+/* artist sheet */
+.banda-app .who { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .who .avatars .avatar { width: 28px; height: 28px; box-shadow: 0 0 0 2px var(--surface-sheet); }
+
+/* =====================================================================================================
+   10 · MAP (a column: header, chips, the map, tools — nothing overlaps the map)
+   ===================================================================================================== */
+.banda-app .view--map { gap: var(--s-3); padding-bottom: 12px; }
+.banda-app .map-filters { display: flex; gap: var(--s-2); }
+.banda-app .map-filters .chip { flex: 1 1 auto; }
+.banda-app .map-host {
+  position: relative; flex: 1 1 0; min-height: 0;
+  border-radius: 22px; overflow: hidden; overflow: clip;
+  background: var(--map-ground);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+  touch-action: none; user-select: none;
+}
+.banda-app .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.banda-app .map-pins { position: absolute; inset: 0; pointer-events: none; }
+
+.banda-app .map-tools { display: flex; align-items: stretch; gap: var(--s-2); }
+.banda-app .map-tool {
+  flex: 1 1 0; min-width: 0; height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 14px;
+  background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  transition: background-color var(--t-press);
+}
+.banda-app .map-tool .icon { width: 20px; height: 20px; }
+.banda-app .map-tool__label { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.banda-app .map-tool:active { background: var(--surface-3); }
+/* V8 (review R1-10): selected = the neutral inverse, like the active filter chip above the map */
+.banda-app .map-tool.is-on { background: var(--surface-inverse); color: var(--ink-inverse); box-shadow: none; }
+.banda-app .map-tool.is-on .map-tool__label { color: var(--ink-inverse); font-weight: 600; }
+.banda-app .map-zoom { flex: none; display: flex; border-radius: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--control-edge); overflow: hidden; }
+.banda-app .map-tool--zoom { flex: none; width: 48px; border-radius: 0; background: transparent; box-shadow: none; }
+.banda-app .map-tool--zoom + .map-tool--zoom { box-shadow: inset 1px 0 0 var(--hairline); }
+
+/* pins: the element is a zero-size point at the marker's anchor */
+.banda-app .map-pin {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  overflow: visible; pointer-events: auto;
+  color: var(--text);
+}
+.banda-app .map-pin.is-hidden { display: none; }
+.banda-app .map-pin__dot {
+  position: absolute; left: -11px; bottom: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-sheet); color: var(--text-muted);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+.banda-app .map-pin__dot::after { content: ""; position: absolute; inset: -11px; border-radius: 50%; }
+.banda-app .map-pin__dot .icon { width: 13px; height: 13px; stroke-width: 2.1; }
+.banda-app .map-pin__label {
+  position: absolute; left: 0; top: 3px;
+  transform: translateX(-50%);
+  display: none;
+  padding: 2px 8px; border-radius: 8px;
+  background: var(--surface-toast); color: var(--text-toast);
+  font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+}
+.banda-app .map-pin.is-labelled .map-pin__label,
+.banda-app .map-pin.is-selected .map-pin__label,
+.banda-app .map-pin[data-cat="stage"] .map-pin__label,
+.banda-app .map-pin[data-cat="exit"] .map-pin__label { display: block; }
+/* stage: a clear disc + label chip */
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot {
+  left: -18px; width: 36px; height: 36px;
+  background: var(--surface-inverse); color: var(--ink-inverse);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot .icon { width: 18px; height: 18px; stroke-width: 2; }
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot::after { inset: -4px; }
+/* exit: a compact badge + label */
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot {
+  left: -14px; width: 28px; height: 28px; border-radius: 9px;
+  background: var(--surface-sheet); color: var(--text);
+}
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot .icon { width: 15px; height: 15px; }
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot::after { inset: -8px; }
+.banda-app .map-pin[data-cat="exit"] .map-pin__label { font-weight: 500; background: var(--surface-sheet); color: var(--text); box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.2); }
+/* a pass-gated place: quieter dot with a dashed neutral edge */
+.banda-app .map-pin[data-locked] .map-pin__dot { color: var(--text-faint); box-shadow: none; border: 1px dashed var(--field-border); }
+/* selected: accent fill, accent ink, label shown */
+.banda-app .map-pin.is-selected { z-index: 5; }
+.banda-app .map-pin.is-selected .map-pin__dot,
+.banda-app .map-pin.is-selected[data-cat="stage"] .map-pin__dot,
+.banda-app .map-pin.is-selected[data-cat="exit"] .map-pin__dot {
+  left: -18px; width: 36px; height: 36px; border-radius: 50%; border: 0;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+.banda-app .map-pin.is-selected .map-pin__dot .icon { width: 18px; height: 18px; }
+.banda-app .map-pin.is-selected .map-pin__label { background: var(--surface-toast); color: var(--text-toast); font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24); }
+/* you are here */
+.banda-app .map-you { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.banda-app .map-you__halo { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); opacity: 0.2; }
+.banda-app .map-you__dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 2.5px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+
+/* =====================================================================================================
+   11 · ACTIVITIES: TASKS, STORY
+   ===================================================================================================== */
+.banda-app .pass { display: flex; flex-direction: column; gap: var(--s-3); padding-bottom: 6px; }
+.banda-app .pass__head { display: flex; flex-direction: column; gap: 6px; }
+.banda-app .pass__kicker { color: var(--text-muted); }
+.banda-app .pass__level { font-size: var(--display-card); line-height: var(--display-card-lh); font-variant-numeric: tabular-nums; }
+.banda-app .pass__next { font-size: 14px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .pass .btn { align-self: flex-start; margin-left: -18px; margin-top: -6px; color: var(--text); }
+
+.banda-app .lvl {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-3); color: var(--text-muted);
+  font-size: 15px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.banda-app .lvl.is-on { background: var(--accent-soft); color: var(--accent-text); }
+
+.banda-app .storycard,
+.banda-app .gamecard { position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--surface-2); }
+.banda-app .storycard { height: 212px; }
+.banda-app .storycard__scrim { top: -28px; }
+/* the game card carries three lines and a button on the photo: its scrim is twice the card, strong from 105 px down */
+.banda-app .gamecard__scrim { top: -100%; }
+.banda-app .storycard__text { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .storycard__title,
+.banda-app .gamecard__title { font-size: var(--display-card-sm); line-height: var(--display-card-sm-lh); color: var(--text-on-photo); text-wrap: balance; }
+.banda-app .storycard__line,
+.banda-app .gamecard__line { font-size: 14px; line-height: 20px; color: var(--text-on-photo-2); }
+
+.banda-app .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.banda-app .shot { position: relative; aspect-ratio: 1 / 1; border-radius: var(--r-chip); overflow: hidden; background: var(--surface-2); }
+/* V8 (review R1-12): an unticked shot is the photo at 75 % brightness with an empty ring; a ticked one is at full light with the accent check */
+.banda-app .shot__img { width: 100%; height: 100%; object-fit: cover; filter: var(--photo-grade) brightness(0.75); }
+.banda-app .shot.is-on .shot__img { filter: var(--photo-grade); }
+.banda-app .shot__mark {
+  position: absolute; top: 6px; right: 6px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(5, 7, 6, 0.30); color: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+}
+.banda-app .shot__mark .icon { width: 13px; height: 13px; stroke-width: 3; }
+.banda-app .shot.is-on .shot__mark { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: var(--fill-edge); }
+
+/* story page */
+.banda-app .making { display: flex; flex-direction: column; gap: var(--s-5); padding: 56px 8px 0; }
+.banda-app .making__title { font-size: 22px; line-height: 28px; font-weight: 600; }
+.banda-app .making__steps { display: flex; flex-direction: column; gap: 14px; }
+.banda-app .making__step { display: flex; align-items: center; gap: var(--s-3); font-size: 15px; line-height: 21px; color: var(--text-muted); }
+.banda-app .making__step .icon { color: var(--text-faint); }
+.banda-app .making__step.is-done { color: var(--text); }
+.banda-app .making__step.is-done .icon { color: var(--success); }
+
+.banda-app .view--story > .player { flex: 1 1 auto; }
+.banda-app .player { position: relative; min-height: 420px; border-radius: var(--r-hero); overflow: hidden; background: var(--surface-2); cursor: pointer; }
+/* four looks that are told apart in a still: bright and crisp · warm amber · vivid and shifted · washed, near mono */
+.banda-app .player[data-style="flash"] .player__img { filter: contrast(1.1) saturate(1.15) brightness(1.08); }
+.banda-app .player[data-style="sunset"] .player__img { filter: sepia(0.62) saturate(1.7) hue-rotate(-14deg) contrast(1.04); }
+.banda-app .player[data-style="hype"] .player__img { filter: saturate(2.1) contrast(1.3) hue-rotate(28deg); }
+.banda-app .player[data-style="vhs"] .player__img { filter: grayscale(0.88) contrast(0.9) brightness(1.16); }
+.banda-app .player__bars { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; gap: 4px; }
+.banda-app .player__bars > i { flex: 1 1 0; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.36); }
+.banda-app .player__bars > i.is-done,
+.banda-app .player__bars > i.is-on { background: #FFFFFF; }
+.banda-app .player__text { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 4px; }
+.banda-app .player__kicker { color: var(--text-on-photo-2); }
+.banda-app .player__title { font-size: var(--display-hero); line-height: var(--display-hero-lh); color: var(--text-on-photo); }
+.banda-app .player__line { font-size: 15px; line-height: 21px; color: var(--text-on-photo-2); }
+
+/* =====================================================================================================
+   12 · GAMES, INFO PAGES, CHATS
+   ===================================================================================================== */
+.banda-app .gamecard { min-height: 264px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 16px; }
+.banda-app .gamecard__text { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .gamecard__kicker { color: var(--text-on-photo-2); font-variant-numeric: tabular-nums; }
+.banda-app .gamecard .btn { position: relative; }
+
+.banda-app .game { display: flex; flex-direction: column; gap: var(--s-4); }
+.banda-app .quiz { display: flex; flex-direction: column; gap: var(--s-3); }
+.banda-app .quiz__q { font-size: 17px; line-height: 22px; font-weight: 600; padding: 0 2px; }
+.banda-app .quiz__count { font-size: 13px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-bottom: -6px; }
+.banda-app .lyric__line { font-size: 24px; line-height: 32px; font-weight: 600; padding: 12px 2px 8px; }
+.banda-app .lyric__blank { display: inline-block; min-width: 76px; min-height: 30px; padding: 0 4px; vertical-align: bottom; text-align: center; border-bottom: 2px solid var(--text-faint); }
+.banda-app .gamestart { display: flex; flex-direction: column; gap: var(--s-2); padding: 40px 2px 8px; }
+.banda-app .gamestart__title { font-size: 24px; line-height: 30px; font-weight: 600; }
+.banda-app .gamestart__line { font-size: 15px; line-height: 21px; color: var(--text-muted); }
+.banda-app .gameresult { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-3); padding: 56px 12px 20px; }
+.banda-app .gameresult__score { font-size: var(--display-num); line-height: var(--display-num-lh); font-variant-numeric: tabular-nums; }
+.banda-app .gameresult__line { font-size: 17px; line-height: 24px; color: var(--text-muted); max-width: 300px; }
+
+.banda-app .bingo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.banda-app .bingo__cell {
+  aspect-ratio: 1 / 1; padding: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2);
+  border-radius: 14px;
+  background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 13px; line-height: 17px; font-weight: 500; text-align: center;
+  transition: background-color var(--t-state);
+}
+.banda-app .bingo__cell .icon { width: 24px; height: 24px; color: var(--text-muted); }
+.banda-app .bingo__cell.is-on { background: var(--accent-soft); font-weight: 600; box-shadow: none; }
+.banda-app .bingo__cell.is-on .icon { color: var(--accent-text); stroke-width: 2.4; }
+
+/* wait levels: one fact in the metadata line */
+/* a queue's state mark is a small rounded square, like a stage mark: a round dot always means LIVE */
+.banda-app .queue .row__sub::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 2px; background: var(--text-faint); vertical-align: 0.02em; }
+.banda-app .queue--short .row__sub::before { background: var(--success); }
+.banda-app .queue--busy .row__sub::before { background: var(--warning); }
+.banda-app .queue--long .row__sub::before { background: var(--danger); }
+
+/* info pages */
+.banda-app .doc { display: flex; flex-direction: column; gap: var(--s-3); }
+.banda-app .doc__lead { font-size: 17px; line-height: 24px; }
+.banda-app .doc__facts {
+  display: flex; flex-direction: column;
+  background: var(--surface-1); border: 1px solid var(--card-edge); border-radius: var(--r-card); box-shadow: var(--card-highlight), var(--shadow-card);
+  padding: 2px var(--s-4);
+}
+/* a fact is a label column and a value column, both left-aligned: a long value wraps under itself, never ragged-left */
+.banda-app .doc__fact { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: var(--s-3); padding: 13px 0; }
+.banda-app .doc__fact + .doc__fact { border-top: 1px solid var(--hairline); }
+.banda-app .doc__fact > dt { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.banda-app .doc__fact > dd { font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banda-app .doc__h { font-size: 17px; line-height: 22px; font-weight: 600; margin-top: var(--s-2); }
+.banda-app .doc__p { font-size: 15px; line-height: 22px; color: var(--text-muted); }
+.banda-app .doc__times { font-size: 15px; line-height: 22px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .doc__list { display: flex; flex-direction: column; gap: var(--s-2); }
+.banda-app .doc__list > li { position: relative; padding-left: 18px; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+.banda-app .doc__list > li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--text-faint); }
+.banda-app .doc__qa { display: flex; flex-direction: column; gap: var(--s-2); }
+.banda-app .doc__qa .doc__h { margin-top: var(--s-3); }
+.banda-app .doc__qa .doc__h:first-child { margin-top: 0; }
+
+/* chats */
+.banda-app .chatrow { min-height: 68px; }
+.banda-app .chatrow > .avatar { width: 44px; height: 44px; }
+.banda-app .chatrow > .avatars { min-width: 44px; }
+.banda-app .chatrow.is-unread .row__title { font-weight: 700; }
+.banda-app .chatrow.is-unread .row__sub { color: var(--text); }
+
+.banda-app .view--thread { gap: 0; padding-bottom: 0; }
+.banda-app .thread {
+  flex: 1 1 0; min-height: 0;
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: 12px 0 12px;
+  overflow-x: hidden; overflow-y: auto;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.banda-app .thread::-webkit-scrollbar { display: none; }
+.banda-app .thread > * { flex: none; }
+.banda-app .thread > :first-child { margin-top: auto; }
+.banda-app .msg { max-width: 80%; padding: 9px 14px; border-radius: 20px; }
+.banda-app .msg__text { font-size: 15px; line-height: 21px; overflow-wrap: anywhere; }
+.banda-app .msg__from { display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted); margin-bottom: 1px; }
+.banda-app .msg--in { align-self: flex-start; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--control-edge); border-bottom-left-radius: 6px; }
+.banda-app .msg--out { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 6px; }
+.banda-app .msg--system { align-self: center; max-width: 88%; padding: 6px 0; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-faint); }
+.banda-app .meetup {
+  width: 82%; max-width: 82%;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px var(--s-3);
+  padding: 14px;
+  background: var(--surface-1); border: 1px solid var(--card-edge); box-shadow: var(--card-highlight), var(--shadow-card);
+  border-radius: var(--r-card);
+}
+.banda-app .meetup.msg--out { border-bottom-right-radius: 6px; background: var(--surface-1); }
+.banda-app .meetup.msg--in { border-bottom-left-radius: 6px; background: var(--surface-1); }
+.banda-app .meetup__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text); }
+.banda-app .meetup__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.banda-app .meetup__kicker { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+.banda-app .meetup__place { font-size: 16px; line-height: 22px; font-weight: 600; }
+.banda-app .meetup__line { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .meetup__state { flex: 1 1 100%; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--hairline); }
+.banda-app .meetup .btn { flex: 1 1 100%; min-height: 44px; font-size: 15px; line-height: 20px; }   /* V8 (review R1-02): 44 px, the one action of the thread */
+
+.banda-app .threadfoot { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 8px 0 34px; }
+/* the suggestion never truncates: a long place name takes a second line */
+.banda-app .chip--suggest { max-width: 100%; height: auto; min-height: 38px; padding: 8px 12px; white-space: normal; text-align: left; justify-content: flex-start; }
+.banda-app .chip--suggest > span { overflow: visible; }
+.banda-app .chip--suggest .icon { align-self: flex-start; }
+.banda-app .composer { display: flex; align-items: center; gap: var(--s-2); width: 100%; }
+.banda-app .composer__input { flex: 1 1 auto; min-width: 0; height: 46px; border-radius: var(--r-pill); font-size: 15px; font-weight: 400; padding: 0 18px; }
+.banda-app .composer__send { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); box-shadow: var(--fill-edge); transition: background-color var(--t-press); }
+.banda-app .composer__send:active { background: var(--accent-pressed); }
+
+/* =====================================================================================================
+   13 · DISCOVER: PEOPLE, CREWS, A CREW PAGE
+   ===================================================================================================== */
+.banda-app .people { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-3); }
+.banda-app .people > .chip { align-self: flex-start; }
+.banda-app .person { position: relative; height: 440px; border-radius: var(--r-hero); overflow: hidden; background: var(--surface-2); }
+.banda-app .person__main { position: absolute; inset: 0; width: 100%; height: 100%; text-align: left; }
+.banda-app .person__text { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .person__name { font-size: 24px; line-height: 30px; font-weight: 600; color: var(--text-on-photo); }
+.banda-app .person__line { font-size: 14px; line-height: 20px; color: var(--text-on-photo-2); }
+.banda-app .person__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
+.banda-app .person__actions .btn { padding: 0 12px; }
+
+.banda-app .crews { display: flex; flex-direction: column; gap: var(--s-3); }
+.banda-app .crew { padding: 0; overflow: hidden; }
+.banda-app .crew__main { display: flex; align-items: center; gap: var(--s-3); width: 100%; padding: 12px 16px 10px 12px; text-align: left; }
+.banda-app .crew__img { flex: none; width: 64px; height: 64px; border-radius: var(--r-chip); object-fit: cover; }
+.banda-app .crew__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .crew__name { font-size: 17px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; text-wrap: balance; }
+.banda-app .crew__meta { font-size: 13px; line-height: 18px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .crew__match { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.banda-app .crew__pct { font-size: var(--display-card-sm); line-height: var(--display-card-sm-lh); }
+.banda-app .crew__pctlabel { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+.banda-app .crew__members { display: flex; align-items: center; gap: 2px; padding: 0 12px 10px 10px; }
+.banda-app .crew__member { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+.banda-app .crew__member .avatar { width: 38px; height: 38px; }
+.banda-app .crew__state { margin-left: auto; padding-right: 4px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.banda-app .crew__state .icon { width: 16px; height: 16px; stroke-width: 2.4; }
+.banda-app .crew.is-sent .crew__state { color: var(--text-muted); font-weight: 500; }
+.banda-app .crew.is-matched .crew__state { color: var(--success); }
+
+.banda-app .view--crew .row__title { white-space: normal; font-size: 15px; line-height: 21px; font-weight: 500; }
+.banda-app .crewhero { position: relative; height: 236px; border-radius: var(--r-hero); overflow: hidden; background: var(--surface-2); }
+.banda-app .crewhero__scrim { top: -28px; }
+.banda-app .crewhero__text { position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; align-items: baseline; gap: 10px; }
+.banda-app .crewhero__pct { font-size: var(--display-num); line-height: var(--display-num-lh); color: var(--text-on-photo); font-variant-numeric: tabular-nums; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.40); }
+.banda-app .crewhero__label { font-size: 15px; line-height: 21px; font-weight: 500; color: var(--text-on-photo-2); }
+.banda-app .phone__screen[data-has-page] .view--crew { padding-bottom: 0; }
+.banda-app .view--crew > .page__actions {
+  position: sticky; bottom: 0; z-index: 6;
+  flex-direction: row-reverse; align-items: center; gap: var(--s-2);
+  margin: auto calc(var(--margin) * -1) 0;
+  padding: 12px var(--margin) 30px;
+  background: var(--canvas);
+  box-shadow: 0 -1px 0 var(--hairline);
+}
+.banda-app .view--crew > .page__actions > * { flex: 1 1 0; width: auto; min-width: 0; margin: 0; }
+.banda-app .view--crew > .page__actions > .btn--quiet { flex: 0 0 96px; min-height: 52px; }
+.banda-app .members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.banda-app .member { display: flex; flex-direction: column; gap: var(--s-2); text-align: left; }
+.banda-app .member__img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--r-card); background: var(--surface-2); }
+.banda-app .member__name { font-size: 15px; line-height: 20px; font-weight: 600; padding: 0 2px; }
+.banda-app .memberphoto { height: 248px; border-radius: var(--r-card); overflow: hidden; background: var(--surface-2); margin-bottom: var(--s-2); }
+.banda-app .memberphoto__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+
+/* =====================================================================================================
+   14 · ME AND ITS SHEETS
+   ===================================================================================================== */
+.banda-app .wristband { display: flex; flex-direction: column; gap: 14px; }
+.banda-app .wristband__top { display: flex; align-items: center; gap: var(--s-3); }
+.banda-app .wristband__who { flex: 1 1 auto; min-width: 0; }
+.banda-app .wristband__name { font-size: 20px; line-height: 26px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.banda-app .wristband__tier { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .wristband__qr { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--control-edge); }
+.banda-app .wristband__qr:active { background: var(--surface-3); }
+.banda-app .wristband__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-top: 12px; border-top: 1px solid var(--hairline); }
+.banda-app .wristband__code { font-size: 13px; line-height: 18px; color: var(--text-faint); font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+.banda-app .wristband__age { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .wristband__age .icon { width: 16px; height: 16px; color: var(--success); }
+
+.banda-app .wallet { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.banda-app .wallet__text { min-width: 0; }
+.banda-app .wallet__label { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .wallet__amount { font-size: 17px; line-height: var(--display-card-lh); font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.banda-app .wallet__amount > span { font-size: var(--display-card); line-height: var(--display-card-lh); color: var(--text); }
+.banda-app .wallet .btn { flex: none; min-width: 124px; }
+.banda-app .view--me > .btn--quiet { color: var(--danger); margin-top: var(--s-1); }
+/* while a toast shows on Me, the scroll box ends 88 px higher: the toast gets a strip of canvas to itself and can never
+   sit on Sign out (or on any other row), wherever the page is scrolled. Nothing moves; the strip returns with the toast. */
+.banda-app .phone__screen[data-has-page]:has(.toast) .screen[data-screen="page-me"] { margin-bottom: 88px; }
+
+.banda-app .amounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.banda-app .amount {
+  height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 14px; background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  transition: background-color var(--t-state), color var(--t-state);
+}
+.banda-app .amount__n { font-size: 20px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banda-app .amount__u { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+.banda-app .amount.is-on { background: var(--surface-inverse); color: var(--ink-inverse); }
+.banda-app .amount.is-on .amount__u { color: var(--ink-inverse); opacity: 0.7; }
+
+.banda-app .qr { align-self: center; width: 216px; height: 216px; margin: 8px 0 12px; padding: 12px; border-radius: var(--r-card); background: #FFFFFF; }
+.banda-app .qr__svg { display: block; width: 100%; height: 100%; fill: #000000; }
+.banda-app .sheet--qr .sheet__title,
+.banda-app .sheet--qr .sheet__line { text-align: center; }
+.banda-app .sheet--qr .sheet__line { font-variant-numeric: tabular-nums; }
+
+/* =====================================================================================================
+   15 · STATES AND FOCUS
+   ===================================================================================================== */
+/* pointer hover: the demo runs on a desktop. One neutral step on the control itself; selection and the accent never change. */
+@media (hover: hover) {
+  .banda-app .btn--primary:hover,
+  .banda-app .composer__send:hover { background: var(--accent-pressed); }
+  .banda-app .btn--secondary:hover,
+  .banda-app .btn--danger:hover,
+  .banda-app .chip:not(.is-on):hover,
+  .banda-app .daypill:not(.is-on):hover,
+  .banda-app .going:not(.is-on):hover,
+  .banda-app .option:not(.is-on):not([disabled]):hover,
+  .banda-app .amount:not(.is-on):hover,
+  .banda-app .map-tool:not(.is-on):hover,
+  .banda-app .bingo__cell:not(.is-on):hover,
+  .banda-app .stepper__btn:not([disabled]):hover,
+  .banda-app .wristband__qr:hover,
+  .banda-app .cal__block:hover { background-color: var(--surface-3); }
+  .banda-app .feature .going:not(.is-on):hover { background-color: rgba(255, 255, 255, 0.28); }
+  .banda-app .btn--quiet:hover,
+  .banda-app .hdr__back:hover,
+  .banda-app .row[data-act]:hover,
+  .banda-app .tier:not(.is-on):not([disabled]):hover { background-color: var(--surface-2); }
+  .banda-app .sheet .row[data-act]:hover { background-color: var(--surface-3); }
+  .banda-app .seg__opt:not(.is-on):hover,
+  .banda-app .dock__item:not(.is-on):not(.is-locked):hover,
+  .banda-app .sheet__skip:hover { color: var(--text); }
+}
+
+.banda-app :focus { outline: none; }
+.banda-app :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.banda-app .row:focus-visible,
+.banda-app .set__main:focus-visible,
+.banda-app .crew__main:focus-visible,
+.banda-app .feature__main:focus-visible,
+.banda-app .person__main:focus-visible,
+.banda-app .option:focus-visible,
+.banda-app .input:focus-visible { outline-offset: -2px; }
+.banda-app .input:focus { border-color: var(--text); }
+
+/* =====================================================================================================
+   16 · MOTION  (ambience only: every screen reads correctly as a still)
+   One source: the root attribute data-motion, kept by the engine. Every animation is declared under
+   .banda-app[data-motion="full"]. Under data-motion="reduced" nothing here applies and each item shows its still form:
+     LIVE dot ........ the steady dot with its soft ring (and bloom in dark); no second dot
+     spotlight haze .. the fixed gradient at full value, centred
+     primary bloom ... the static bloom at its base value
+     Battle Pass ..... the gradient with its hot tip and glow; no sheen
+     dock glow ....... present at once, no fade
+   Nothing flashes faster than 0.63 times a second (the LIVE pulse, 1600 ms).
+   ===================================================================================================== */
+@keyframes banda-live-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+@keyframes banda-live-ring { from { transform: scale(1); opacity: 0.55; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes banda-haze { from { background-position: 0% 0, 0 0; opacity: 0.85; } to { background-position: 100% 0, 0 0; opacity: 1; } }
+@keyframes banda-breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes banda-sheen { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(40px); } }
+@keyframes banda-dock-in { from { box-shadow: var(--fill-edge), 0 0 0 0 transparent; } }
+
+/* the dock glow fades in when the centre tab becomes active (it appears at once when motion is reduced) */
+.banda-app[data-motion="full"] .dock__item--center.is-on .dock__icon { animation: banda-dock-in var(--t-glow) both; }
+
+/* the LIVE dot: the front dot dips to 0.72, a second dot behind it grows to 2.6 times and fades */
+.banda-app[data-motion="full"] .live__dot { animation: banda-live-dot var(--live-period) var(--live-ease) infinite; }
+.banda-app[data-motion="full"] .live__dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: inherit;
+  animation: banda-live-ring var(--live-period) var(--live-ease) infinite;
+}
+/* the spotlight haze: the top ellipse drifts 6 percent each way and breathes between 0.85 and 1 (one sweep = half the period) */
+.banda-app[data-motion="full"] .hero__glow,
+.banda-app[data-motion="full"] .feature__glow { animation: banda-haze calc(var(--haze-drift-period) / 2) ease-in-out infinite alternate; }
+/* the primary button's bloom breathes: a second, wider bloom fades in and out over the static one */
+.banda-app[data-motion="full"] .btn--primary:not([disabled]):not(.is-disabled)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: var(--glow-cta-breathe);
+  opacity: 0; pointer-events: none;
+  animation: banda-breathe var(--cta-breathe-period) ease-in-out infinite;
+}
+.banda-app[data-theme="light"][data-motion="full"] .btn--primary:not([disabled]):not(.is-disabled)::before { box-shadow: 0 4px 10px color-mix(in srgb, var(--accent) 18%, transparent); }
+/* the Battle Pass sheen: a 40 px band of light crosses the fill once per period */
+.banda-app[data-motion="full"] .pass .meter__fill::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%;
+  background: linear-gradient(90deg, transparent calc(100% - 40px), var(--sheen) calc(100% - 20px), transparent 100%);
+  animation: banda-sheen var(--progress-sheen-period) linear infinite;
+}
+
+/* assets/v8_interactive.css — BANDA V8 · the styles of the V8 DOM (wave 1: V8_swipe_and_pass · wave 2 polish: V8_apply_css).
+   Appended after design_system.css and before map_pins.css. Every selector starts with .banda-app; every colour is a design_system token,
+   so dark, light and both festivals are right from the start. Motion sits under [data-motion="full"]; a reduced root shows the still forms.
+   Glow (rule 8): only the ready tile's Claim pill and the LIKE stamp here; the meter fill keeps the one it already has. No pink.
+   The swipe engine writes transform (card, peek) and opacity (stamps) inline, frame by frame: this file never transitions those.
+
+   CONTENTS   A the swipe deck and its stamps · B the Battle Pass card (head, rail, tiles, line) · C task rows · D perks in Me ·
+              E the route pill · F the wave 2 DOM (brand, chats, calendar, games, FAQ, crews, Me) · G motion */
+
+/* =====================================================================================================
+   A · THE SWIPE DECK  (Discover › People). The engine writes transform / opacity inline while a card is held or in flight.
+   The deck is a stack: the next person shows as a 9 px lip above the top card. The lip comes from the peek's transform ORIGIN
+   (the engine only ever writes scale(0.95 … 1) on it): at 0.95 its top edge stands 9 px above the box, at 1 it is the top card's box
+   exactly, so the swap at the end of a throw shows no jump.
+   ===================================================================================================== */
+.banda-app .deck { position: relative; z-index: 1; height: 430px; margin-top: 10px; }
+.banda-app .deck > .person { position: absolute; inset: 0; height: auto; }
+.banda-app .person[data-swipe-card] {
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  cursor: grab; transform-origin: 50% 82%;
+  box-shadow: var(--shadow-card);
+}
+.banda-app .person[data-swipe-card] .person__main { cursor: inherit; }
+/* held: the card lifts one neutral step */
+.banda-app .person.is-dragging { cursor: grabbing; box-shadow: var(--shadow-raised); will-change: transform; }
+/* the next person: same box, same radius, under the top card, a step darker, never interactive */
+.banda-app .person--peek {
+  transform: scale(0.95); transform-origin: 50% -180px;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+.banda-app .person--peek .person__img { filter: var(--photo-grade) brightness(0.62); }
+/* … and it comes up to full light as soon as the top card is off centre, so the swap at the end of a throw shows no jump */
+.banda-app .deck:has(> [data-swipe-dir]) .person--peek .person__img { filter: var(--photo-grade); }
+
+/* the lower 40 % of a person photo carries at least 70 % black: the name, the shared-set chips and the line read on any photo */
+.banda-app .person__scrim { background: linear-gradient(to bottom, rgba(5, 7, 6, 0) 0%, rgba(5, 7, 6, 0) 36%, rgba(5, 7, 6, 0.46) 50%, rgba(5, 7, 6, 0.74) 60%, rgba(5, 7, 6, 0.90) 100%); }
+/* shared sets: at most two dark pills on one line, above the name */
+.banda-app .person__sets { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; margin-bottom: 6px; overflow: hidden; }
+.banda-app .person__set {
+  flex: 0 1 auto; min-width: 0; height: 26px; padding: 0 10px 0 8px;
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: var(--r-pill);
+  background: rgba(5, 7, 6, 0.62); color: var(--text-on-photo);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden;
+}
+.banda-app .person__set .icon { width: 14px; height: 14px; color: var(--text-on-photo-2); }
+.banda-app .person__set > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* the two stamps: one family. The same dark plate, border, radius and size; LIKE in the festival's night accent with a soft glow,
+   PASS in white (never red). At rest invisible, never in the way of a tap. */
+.banda-app .person__stamp {
+  position: absolute; z-index: 2; top: 24px;
+  padding: 6px 14px 4px;
+  border: 3px solid currentColor; border-radius: var(--r-chip);
+  background: var(--photo-chip);
+  font-family: var(--font-display); font-weight: 400; font-synthesis: none;
+  font-size: 34px; line-height: 36px; letter-spacing: 0.06em;
+  opacity: 0; pointer-events: none;
+}
+.banda-app .person__stamp--like { left: 18px; transform: rotate(-12deg); color: var(--live-night); box-shadow: 0 0 22px color-mix(in srgb, var(--live-night) 30%, transparent); }
+.banda-app .person__stamp--pass { right: 18px; transform: rotate(12deg); color: var(--text-on-photo); }
+
+/* the finished deck: Start over sits 8 px under the button to Crews */
+.banda-app .empty .btn + .btn { margin-top: 0; }
+
+/* =====================================================================================================
+   B · THE BATTLE PASS CARD  (Activities › Tasks): head row, meter, the rail of eight tiles, one quiet line
+   ===================================================================================================== */
+.banda-app .pass { gap: var(--s-3); padding-bottom: var(--s-3); overflow: hidden; overflow: clip; }
+.banda-app .bp__head { position: relative; display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 10px; }
+.banda-app .bp__title { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .bp__title .pass__kicker { font-size: 12px; line-height: 16px; white-space: nowrap; }
+.banda-app .bp__level { font-size: var(--display-card-sm); line-height: var(--display-card-sm-lh); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.banda-app .bp__xp { flex: none; padding-bottom: 7px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.banda-app .bp__wallet {
+  flex: none; align-self: flex-end; height: 32px; padding: 0 12px 0 10px;
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: var(--r-pill); background: var(--surface-3); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.banda-app .bp__wallet .icon { width: 16px; height: 16px; color: var(--text-muted); }
+.banda-app .bp__walletn { font-size: 15px; line-height: 18px; font-weight: 700; letter-spacing: 0; }
+/* the "+20" that rises from the wallet chip after a claim: full motion only */
+.banda-app .bp__gain { display: none; position: absolute; right: 14px; bottom: 30px; font-size: 15px; line-height: 18px; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+/* the rail: bleeds to the card's edges; three and a half tiles in view, and a 20 px fade on each clipped edge says "more this way" */
+.banda-app .bp-track {
+  position: relative; display: flex; align-items: stretch; gap: 8px; column-gap: 8px;
+  margin: 2px calc(var(--s-4) * -1) 0; padding: 4px var(--s-4) 8px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+}
+.banda-app .bp-track::-webkit-scrollbar { display: none; }
+.banda-app .bp-track.is-dragging { cursor: grabbing; }
+.banda-app .bp-track.is-dragging .bp-tier { pointer-events: none; }
+
+/* a tile: the card's own surface. The four states differ in shape, not only in colour:
+   claimed = no edge, a tick · ready = a filled tile with the filled Claim pill · next = a solid neutral edge · locked = a dashed edge, a lock */
+.banda-app .bp-tier {
+  position: relative; flex: 0 0 92px; width: 92px; min-height: 132px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 24px 5px 9px;
+  border: 1px solid transparent; border-radius: 14px;
+  background: transparent; color: var(--text);
+  text-align: center; cursor: inherit;
+}
+.banda-app .bp-tier__badge { position: absolute; top: 7px; left: 9px; font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .bp-tier__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
+.banda-app .bp-tier__icon .icon { width: 20px; height: 20px; }
+.banda-app .bp-tier__name { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 30px; font-size: 12.5px; line-height: 15px; font-weight: 600; text-wrap: balance; overflow-wrap: anywhere; }
+.banda-app .bp-tier__state { flex: none; position: relative; height: 26px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.banda-app .bp-tier__state .icon { width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* claimed: settled and quiet. A faint fill with no edge, a muted name, the tick in the "mine" colour, the word in the muted text colour */
+.banda-app .bp-tier.is-claimed { background: color-mix(in srgb, var(--surface-2) 46%, transparent); }
+.banda-app .bp-tier.is-claimed .bp-tier__icon { background: var(--surface-2); }
+.banda-app .bp-tier.is-claimed .bp-tier__name { color: var(--text-muted); }
+.banda-app .bp-tier.is-claimed .bp-tier__state .icon { color: var(--success); }
+/* ready: the one tile that asks for a tap. A step up in surface; its Claim pill is the one loud thing (accent fill, soft glow) */
+.banda-app .bp-tier.is-ready { background: var(--surface-2); border-color: var(--card-edge); cursor: pointer; }
+.banda-app .bp-tier.is-ready .bp-tier__badge { color: var(--text); }
+.banda-app .bp-tier.is-ready .bp-tier__icon { background: var(--surface-3); color: var(--text); }
+.banda-app .bp-tier.is-ready .bp-tier__state {
+  align-self: stretch; height: 28px; margin: 0 3px -1px; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: var(--fill-edge), 0 0 14px color-mix(in srgb, var(--accent) 38%, transparent);
+  font-size: 13px; font-weight: 700;
+}
+.banda-app[data-theme="light"] .bp-tier.is-ready .bp-tier__state { box-shadow: var(--fill-edge), 0 3px 10px color-mix(in srgb, var(--accent) 25%, transparent); }
+.banda-app .bp-tier.is-ready:active .bp-tier__state { background: var(--accent-pressed); }
+/* next: the one you are working on. The card's surface, a solid neutral edge, full-strength text */
+.banda-app .bp-tier.is-next { border-color: color-mix(in srgb, var(--field-border) 78%, transparent); }
+.banda-app .bp-tier.is-next .bp-tier__badge,
+.banda-app .bp-tier.is-next .bp-tier__icon,
+.banda-app .bp-tier.is-next .bp-tier__state { color: var(--text); }
+.banda-app .bp-tier.is-next .bp-tier__state { font-size: 13px; font-weight: 700; }
+/* locked: there, but far. A dashed edge, a lock, lower contrast (still 4.5 : 1) */
+.banda-app .bp-tier.is-locked { border: 1px dashed color-mix(in srgb, var(--field-border) 62%, transparent); }
+.banda-app .bp-tier.is-locked .bp-tier__name { color: var(--text-muted); font-weight: 500; }
+.banda-app .bp-tier.is-locked .bp-tier__icon { background: transparent; box-shadow: inset 0 0 0 1px var(--hairline); color: var(--text-faint); }
+.banda-app .bp-tier.is-locked .bp-tier__badge,
+.banda-app .bp-tier.is-locked .bp-tier__state { color: var(--text-faint); }
+.banda-app .bp-tier:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+.banda-app .bp__line { font-size: 13px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* =====================================================================================================
+   C · TASK ROWS: the XP reads at a glance, a finished row stays readable, the one-tap pill is a real target
+   ===================================================================================================== */
+.banda-app .task .row__sub { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); }
+.banda-app .task.is-done .row__title { color: var(--text-muted); font-weight: 600; }
+.banda-app .task.is-done .row__sub { color: var(--text-muted); font-weight: 500; }
+.banda-app .task.is-done .row__icon { color: var(--text-muted); }
+.banda-app .task__go {
+  position: relative;
+  min-width: 78px; height: 36px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); background: var(--surface-3); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  font-size: 13px; line-height: 16px; font-weight: 600; white-space: nowrap;
+}
+.banda-app .task--instant:active .task__go { background: var(--surface-inverse); color: var(--ink-inverse); }
+
+/* =====================================================================================================
+   D · PERKS IN ME: plain rows that lead somewhere (a chevron); the icon carries the "mine" colour
+   ===================================================================================================== */
+.banda-app .perk .row__title,
+.banda-app .perk .row__sub { white-space: normal; }
+.banda-app .perk .row__icon { color: var(--accent-text); }
+.banda-app .perk__on { display: grid; place-items: center; color: var(--success); }
+.banda-app .perk__on .icon { width: 20px; height: 20px; }
+
+/* =====================================================================================================
+   E · THE ROUTE PILL  (Map: in the flow between the chips and the map, never over the canvas)
+   ===================================================================================================== */
+.banda-app .routepill {
+  display: flex; align-items: center; gap: var(--s-2);
+  min-height: 44px; padding: 0 6px 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--card-edge);
+}
+.banda-app .routepill__icon { flex: none; width: 24px; height: 24px; display: grid; place-items: center; color: var(--accent-text); }
+.banda-app .routepill__icon .icon { width: 20px; height: 20px; }
+.banda-app .routepill__text { flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banda-app .routepill__time { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+/* cancel: a 32 px disc you can see, with a 44 px reach */
+.banda-app .routepill__x { position: relative; flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-3); color: var(--text); box-shadow: inset 0 0 0 1px var(--control-edge); }
+.banda-app .routepill__x::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.banda-app .routepill__x .icon { width: 16px; height: 16px; stroke-width: 2.2; }
+.banda-app .routepill__x:active { background: var(--surface-inverse); color: var(--ink-inverse); }
+.banda-app .routepill__x:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* =====================================================================================================
+   F · THE WAVE 2 DOM  (review actions, section 3.2)
+   ===================================================================================================== */
+/* the product's name on the presenter bar: the display face, then a hairline. It hides before the bar would wrap. */
+.banda-app .stagebar__brand {
+  position: relative; flex: none; padding-right: 16px;
+  font-family: var(--font-display); font-weight: 400; font-synthesis: none;
+  font-size: 18px; line-height: 24px; letter-spacing: 0.05em; color: var(--text); white-space: nowrap;
+}
+.banda-app .stagebar__brand::after { content: ""; position: absolute; right: 0; top: 1px; bottom: 1px; width: 1px; background: var(--hairline); }
+/* one row at 1080 px: gaps first (bar, groups, option padding), and under 1040 px the wordmark steps aside */
+@media (max-width: 1180px) {
+  .banda-app .stagebar { gap: 6px 10px; padding-left: 14px; }
+  .banda-app .stagebar__group { gap: 6px; }
+  .banda-app .stagebar__brand { padding-right: 10px; letter-spacing: 0.03em; }
+  .banda-app .seg--bar .seg__opt { padding: 0 10px; }
+  .banda-app .stagebar__motion,
+  .banda-app .stagebar__reset { padding: 0 12px 0 10px; }
+}
+@media (max-width: 1039px) { .banda-app .stagebar__brand { display: none; } }
+
+/* Calendar: the one overlap line (in the voice of the "free" line, never the warning colour) and the stage dot of a short card */
+.banda-app .cal__note { padding: 2px var(--s-4) 10px 54px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.banda-app .cal__name .stagetag__dot { margin-right: 6px; vertical-align: 0.06em; }
+.banda-app [data-stage="main"] > .cal__name .stagetag__dot,
+.banda-app .cal__name [data-stage="main"] .stagetag__dot,
+.banda-app .cal__name .stagetag__dot[data-stage="main"],
+.banda-app .cal__name .stagetag__dot--main { background: var(--stage-main); }
+.banda-app [data-stage="essence"] > .cal__name .stagetag__dot,
+.banda-app .cal__name [data-stage="essence"] .stagetag__dot,
+.banda-app .cal__name .stagetag__dot[data-stage="essence"],
+.banda-app .cal__name .stagetag__dot--essence { background: var(--stage-essence); }
+.banda-app [data-stage="arena"] > .cal__name .stagetag__dot,
+.banda-app .cal__name [data-stage="arena"] .stagetag__dot,
+.banda-app .cal__name .stagetag__dot[data-stage="arena"],
+.banda-app .cal__name .stagetag__dot--arena { background: var(--stage-arena); }
+
+/* guest Home: the live line is a button now; it keeps the chip it had and gains a press state */
+.banda-app .hero__live[data-act] { cursor: pointer; font: inherit; text-align: left; }
+.banda-app .hero__live[data-act]:active { background: rgba(5, 7, 6, 0.90); }
+.banda-app .hero__live[data-act]:focus-visible { outline: 2px solid var(--text-on-photo); outline-offset: 2px; }
+
+/* chats: the meetup card's body is a button that leads to the map; the list rows carry a time and an unread count */
+.banda-app .meetup__body[data-act] {
+  align-items: stretch; text-align: left; cursor: pointer;
+  margin: -4px -6px; padding: 4px 6px; border-radius: 10px;
+}
+.banda-app .meetup__body[data-act] > * { display: block; }
+.banda-app .meetup__body[data-act]:active { background: var(--surface-2); }
+.banda-app .meetup__body[data-act]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.banda-app .chatrow .row__end { flex-direction: column; align-items: flex-end; justify-content: center; gap: 5px; }
+.banda-app .chatrow__time { flex: none; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.banda-app .chatrow.is-unread .chatrow__time { color: var(--text); font-weight: 600; }
+.banda-app .chatrow__badge {
+  flex: none; min-width: 18px; height: 18px; padding: 0 5px;
+  display: inline-grid; place-items: center; border-radius: var(--r-pill);
+  background: var(--surface-inverse); color: var(--ink-inverse);
+  font-size: 11px; line-height: 18px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center;
+}
+
+/* games: "Your pick" in front of the percentage; the seconds left; lyric answers are big thumb rows */
+.banda-app .option__end { display: flex; align-items: center; gap: 8px; }
+.banda-app .option__mine {
+  flex: none; height: 20px; padding: 0 8px; display: inline-flex; align-items: center;
+  border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 11px; line-height: 14px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+}
+.banda-app .quiz__count { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.banda-app .quiz__left { flex: none; margin-left: auto; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.banda-app .quiz:not([data-round]) .option { min-height: 60px; }
+.banda-app .quiz:not([data-round]) .option .option__label { font-size: 18px; line-height: 24px; }
+
+/* the FAQ: one list card of question rows; the open one shows its answer and turns its chevron */
+.banda-app .faq {
+  display: flex; flex-direction: column;
+  background: var(--surface-1); border: 1px solid var(--card-edge); border-radius: var(--r-card);
+  box-shadow: var(--card-highlight), var(--shadow-card);
+  overflow: hidden;
+}
+.banda-app .faq__item { position: relative; }
+.banda-app .faq__item + .faq__item::before { content: ""; position: absolute; top: 0; left: var(--s-4); right: var(--s-4); height: 1px; background: var(--hairline); }
+.banda-app .faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  width: 100%; min-height: 56px; padding: 12px var(--s-4);
+  font-size: 16px; line-height: 22px; font-weight: 600; text-align: left; color: var(--text);
+}
+.banda-app .faq__q > span { flex: 1 1 auto; min-width: 0; }
+.banda-app .faq__q .icon { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--text-faint); }
+.banda-app .faq__q:active { background: var(--surface-2); }
+.banda-app .faq__q:focus-visible { outline-offset: -2px; }
+.banda-app .faq__item.is-open .faq__q { padding-bottom: 0; min-height: 46px; }
+.banda-app .faq__item.is-open .faq__q .icon { transform: rotate(180deg); color: var(--text); }
+.banda-app .faq__a { padding: 12px var(--s-4) 14px; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+.banda-app .faq__a > * + * { margin-top: var(--s-2); }
+
+/* crews: the strongest reason at the right of the avatar row */
+.banda-app .crew__why { flex: 0 1 auto; min-width: 0; margin-left: auto; padding: 0 4px 0 8px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Me: the QR button is a labelled 40 px pill (the same surface the square had) */
+.banda-app .wristband__qr {
+  position: relative; width: auto; min-width: 44px; height: 40px; padding: 0 14px 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--r-pill);
+  font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap;
+}
+.banda-app .wristband__qr::after { content: ""; position: absolute; inset: -2px 0; }
+.banda-app .wristband__qr .icon { width: 18px; height: 18px; }
+/* the friend code (Under 18): the longer line wraps evenly */
+.banda-app .sheet--qr .sheet__line { text-wrap: balance; }
+
+/* =====================================================================================================
+   G · MOTION  (decoration only; the swipe itself is driven by the engine and already stands still in reduced motion.
+   No transition on transform or opacity of the card, the peek or the stamps: the engine owns those, frame by frame.)
+   ===================================================================================================== */
+.banda-app[data-motion="full"] .person[data-swipe-card] { transition: box-shadow 160ms ease-out; }
+.banda-app[data-motion="full"] .person--peek .person__img { transition: filter 180ms ease-out; }
+/* a finished task visibly pushes the bar */
+.banda-app[data-motion="full"] .pass .meter__fill { transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.banda-app[data-motion="full"] .bp-tier { transition: background-color var(--t-state), border-color var(--t-state), color var(--t-state); }
+.banda-app[data-motion="full"] .bp-tier:active { transform: scale(0.97); }
+.banda-app[data-motion="full"] .bp-track.is-dragging .bp-tier:active { transform: none; }
+/* the Claim pill breathes, slowly and a little: the pill, not the tile */
+.banda-app[data-motion="full"] .bp-tier.is-ready .bp-tier__state { animation: banda-bp-breathe 2600ms ease-in-out infinite; }
+/* the claim: the pill settles into the tick, the wallet number bumps once and a "+N" rises from it. Nothing crosses the screen. */
+.banda-app[data-motion="full"] .bp-tier.is-just .bp-tier__state { animation: banda-bp-settle 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.banda-app[data-motion="full"] .bp__wallet.is-bump .bp__walletn { animation: banda-bp-pop 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both; color: var(--accent-text); }
+.banda-app[data-motion="full"] .bp__gain { display: block; animation: banda-bp-rise 820ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.banda-app[data-motion="full"] .faq__q .icon { transition: transform var(--t-state); }
+.banda-app[data-motion="full"] .shot__img { transition: filter var(--t-state); }
+@keyframes banda-bp-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes banda-bp-settle { 0% { transform: scale(0.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes banda-bp-pop { 0% { transform: scale(1); } 45% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes banda-bp-rise { 0% { transform: translateY(8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+
+/* assets/map_pins.css — BANDA V8 · everything inside .map-host, owned by the map module (appended after design_system.css by tools/assemble.mjs).
+   Class and attribute selectors only; tokens come from .banda-app (each new V7 token carries its value as the fallback, and the module
+   mirrors the theme and the festival on .map-pins so a fallback can follow them too). Same selectors as the base "map" section, so these win by order.
+   The module measures the real dot and label boxes and moves a label (inline transform on .map-pin__label) beside / above its dot
+   before it ever hides one, so the base transform of the label must stay translateX(-50%).
+   V8 review MAP-01: label text is 13 px (it was 11.5 px, which the scaled phone showed at about 10 px), the You chip 12.5 px.
+   Motion: the one animation in this file is declared under .banda-app[data-motion="full"]; a reduced root shows the still form. */
+
+/* the dynamic layer sits between the static scene and the pins and never takes a pointer */
+.banda-app .map-host .map-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.banda-app .map-host .map-pins { position: absolute; inset: 0; pointer-events: none; }
+
+/* a label shows only when the module says so (.is-labelled) or the pin is selected */
+.banda-app .map-pin .map-pin__label,
+.banda-app .map-pin[data-cat="stage"] .map-pin__label,
+.banda-app .map-pin[data-cat="exit"] .map-pin__label {
+  display: none;
+  top: 3px; padding: 2px 7px; border-radius: 7px;
+  font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0;
+  background: var(--surface-toast); color: var(--text-toast);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+}
+.banda-app .map-pin.is-labelled .map-pin__label,
+.banda-app .map-pin.is-selected .map-pin__label,
+.banda-app .map-pin.is-labelled[data-cat="stage"] .map-pin__label,
+.banda-app .map-pin.is-labelled[data-cat="exit"] .map-pin__label,
+.banda-app .map-pin.is-selected[data-cat="stage"] .map-pin__label,
+.banda-app .map-pin.is-selected[data-cat="exit"] .map-pin__label { display: block; }
+
+/* service points (bathrooms, food, water …): small quiet dots */
+.banda-app .map-pin .map-pin__dot {
+  left: -9px; bottom: 2px; width: 18px; height: 18px;
+  background: var(--surface-sheet); color: var(--text-muted);
+  box-shadow: 0 0 0 1px var(--hairline), 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.banda-app .map-pin .map-pin__dot .icon { width: 11px; height: 11px; stroke-width: 2.2; }
+.banda-app .map-pin .map-pin__dot::after { inset: -13px; }
+
+/* stage: a clear disc with the icon, a ring in the stage's own light, and a label chip */
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot {
+  left: -15px; bottom: 4px; width: 30px; height: 30px;
+  background: var(--surface-inverse); color: var(--ink-inverse);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+.banda-app .map-pin[data-kind="stage-main"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-main, #00FF00), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.banda-app .map-pin[data-kind="stage-arena"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-arena, #3CC8FF), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.banda-app .map-pin[data-kind="stage"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-essence, #FFAA2B), 0 3px 8px rgba(0, 0, 0, 0.4); }
+.banda-app .map-pins[data-theme="light"] .map-pin[data-kind="stage-main"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-main, #06720F), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.banda-app .map-pins[data-theme="light"] .map-pin[data-kind="stage-arena"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-arena, #0B55D9), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.banda-app .map-pins[data-theme="light"] .map-pin[data-kind="stage"] .map-pin__dot { box-shadow: 0 0 0 2px var(--stage-essence, #8F5200), 0 3px 8px rgba(60, 40, 10, 0.3); }
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot .icon { width: 16px; height: 16px; stroke-width: 2.1; }
+.banda-app .map-pin[data-cat="stage"] .map-pin__dot::after { inset: -7px; }
+
+/* a stage that is playing right now: a small mark in the live colour on its disc. Still form: a steady dot with a soft glow. */
+.banda-app .map-pin.is-live .map-pin__dot::before {
+  content: ""; position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--live, #00FF00);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 7px 1px var(--live, #00FF00);
+}
+.banda-app .map-pins[data-festival="nb"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #52EFFF); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 7px 1px var(--live, #52EFFF); }
+.banda-app .map-pins[data-theme="light"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #0A8A14); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 6px 0 var(--live, #0A8A14); }
+.banda-app .map-pins[data-theme="light"][data-festival="nb"] .map-pin.is-live .map-pin__dot::before { background: var(--live, #0B55D9); box-shadow: 0 0 0 2px var(--surface-sheet), 0 0 6px 0 var(--live, #0B55D9); }
+.banda-app[data-motion="full"] .map-pin.is-live .map-pin__dot::before { animation: banda-map-live 1600ms cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+@keyframes banda-map-live {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.72); opacity: 0.72; }
+}
+
+/* exit: a compact badge with its label */
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot {
+  left: -12px; bottom: 3px; width: 24px; height: 24px; border-radius: 8px;
+  background: var(--surface-sheet); color: var(--text);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot .icon { width: 14px; height: 14px; stroke-width: 2.1; }
+.banda-app .map-pin[data-cat="exit"] .map-pin__dot::after { inset: -10px; }
+.banda-app .map-pin.is-labelled[data-cat="exit"] .map-pin__label {
+  font-weight: 500; background: var(--surface-sheet); color: var(--text);
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* a pass-gated place: quieter dot with a dashed neutral edge */
+.banda-app .map-pin[data-locked] .map-pin__dot { color: var(--text-faint); box-shadow: none; border: 1px dashed var(--field-border); }
+
+/* selected: accent fill, accent ink, label shown */
+.banda-app .map-pin.is-selected .map-pin__dot,
+.banda-app .map-pin.is-selected[data-cat="stage"] .map-pin__dot,
+.banda-app .map-pin.is-selected[data-cat="exit"] .map-pin__dot,
+.banda-app .map-pins .map-pin.is-selected[data-cat="stage"] .map-pin__dot {
+  left: -16px; bottom: 4px; width: 32px; height: 32px; border-radius: 50%; border: 0;
+  background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--surface-sheet), 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+.banda-app .map-pin.is-selected .map-pin__dot .icon { width: 17px; height: 17px; stroke-width: 2.1; }
+.banda-app .map-pin.is-selected .map-pin__label,
+.banda-app .map-pin.is-selected[data-cat="stage"] .map-pin__label,
+.banda-app .map-pin.is-selected[data-cat="exit"] .map-pin__label {
+  background: var(--surface-toast); color: var(--text-toast); font-weight: 600;
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 6px rgba(0, 0, 0, 0.36);
+}
+
+/* you are here: the one pink thing in the app. Halo, core with a crisp white collar, and the You chip.
+   (The heading cone and the two radar rings are drawn by the module on the ground plane, under this dot.) */
+.banda-app .map-you { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.banda-app .map-you.is-hidden { display: none; }
+.banda-app .map-you__halo {
+  position: absolute; left: -30px; top: -30px; width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle closest-side, var(--you, #EE1178) 32%, transparent 100%);
+  opacity: 0.2;
+}
+.banda-app .map-you__dot {
+  position: absolute; left: -9.5px; top: -9.5px; width: 14px; height: 14px; box-sizing: content-box; border-radius: 50%;
+  background: var(--you, #EE1178);
+  border: 2.5px solid var(--you-collar, #FFFFFF);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+.banda-app .map-you__label {
+  position: absolute; left: 0; top: 23.5px; transform: translateX(-50%);
+  display: none; padding: 3px 7px; border-radius: 8px;
+  background: #CF0F66; color: #FFFFFF;
+  font-size: 12.5px; line-height: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.banda-app .map-you.is-labelled .map-you__label { display: block; }
+.banda-app .map-pins[data-theme="light"] .map-you__halo { background: radial-gradient(circle closest-side, var(--you, #CF0F66) 32%, transparent 100%); opacity: 0.16; }
+.banda-app .map-pins[data-theme="light"] .map-you__dot { background: var(--you, #CF0F66); box-shadow: 0 2px 6px rgba(60, 20, 40, 0.38); }
+.banda-app .map-pins[data-theme="light"] .map-you__label { box-shadow: 0 2px 6px rgba(60, 20, 40, 0.3); }

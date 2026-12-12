@@ -1,0 +1,202 @@
+/* assets/story_artist_filters.css — BANDA V11 · the Main-stage artist filter: the suggestion card above the Story player and the three
+   artist overlays (INNA · Mirrorball, Yeat · Rage Bell, Travis Scott · Throwback Flames). Scoped to .banda-app; adds, never overrides V10. */
+
+/* ───────────── the card ───────────── */
+.banda-app .afc-host { margin: 0 0 12px; }
+.banda-app .afc { border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hairline); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.banda-app .afc__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.banda-app .afc__title { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+.banda-app .afc__title .icon { width: 16px; height: 16px; color: var(--accent); }
+.banda-app .afc__sub { font-size: 11px; color: var(--text-muted); text-align: right; }
+.banda-app .afc__demos { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px; padding: 0 2px; }
+.banda-app .afc__demos::-webkit-scrollbar { display: none; }
+.banda-app .afc__demo { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 10px; border-radius: 12px; border: 0; background: var(--surface-3); color: var(--text); cursor: pointer; box-shadow: inset 0 0 0 1px var(--hairline); }
+.banda-app .afc__demo b { font-size: 12.5px; font-weight: 700; }
+.banda-app .afc__demo i { font-style: normal; font-size: 10.5px; color: var(--text-muted); }
+.banda-app .afc__demo.is-on { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.banda-app .afc__demo.is-on i { color: inherit; opacity: 0.75; }
+.banda-app .afc__demo--import { flex-direction: row; align-items: center; gap: 4px; }
+.banda-app .afc__demo--import .icon { width: 14px; height: 14px; }
+.banda-app .afc__hit { display: flex; gap: 10px; align-items: center; }
+.banda-app .afc__pic, .banda-app .afc__onpic { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: #111; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--accent); }
+.banda-app .afc__pic img, .banda-app .afc__onpic img { width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__pic b, .banda-app .afc__onpic b { font-family: var(--font-display); font-size: 20px; color: #fff; }
+.banda-app .afc__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.banda-app .afc__kicker { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
+.banda-app .afc__kicker .icon { width: 12px; height: 12px; }
+.banda-app .afc__artist { font-family: var(--font-display); font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--text); }
+.banda-app .afc__when { font-size: 11.5px; color: var(--text-muted); }
+.banda-app .afc__why { margin: 0; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__why b { color: var(--text); }
+.banda-app .afc__actions { display: flex; gap: 8px; }
+.banda-app .afc__btn { border: 0; cursor: pointer; border-radius: var(--r-pill); font: 700 13px/1 var(--font-ui); padding: 11px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.banda-app .afc__btn--go { flex: 1 1 auto; background: var(--accent); color: var(--accent-ink); }
+.banda-app .afc__btn--go .icon { width: 15px; height: 15px; }
+.banda-app .afc__btn--quiet { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--control-edge, var(--hairline)); }
+.banda-app .afc__miss { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__miss b { color: var(--text); font-size: 14px; }
+.banda-app .afc__miss .afc__btn { align-self: flex-start; }
+.banda-app .afc__busy { margin: 0; font-size: 12px; color: var(--text-muted); }
+.banda-app .afc__how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.banda-app .afc__how li { display: flex; align-items: center; gap: 8px; }
+.banda-app .afc__thumb { position: relative; flex: none; width: 34px; height: 44px; border-radius: 6px; overflow: hidden; background: #111; }
+.banda-app .afc__thumb img, .banda-app .afc__thumb video { width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__thumb em { position: absolute; left: 2px; bottom: 2px; font: 700 7px/1 var(--font-ui); font-style: normal; color: #fff; background: rgba(0,0,0,.6); padding: 2px 3px; border-radius: 3px; }
+.banda-app .afc__how li.is-no .afc__thumb { opacity: 0.55; }
+.banda-app .afc__row { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .afc__row b { font-size: 11.5px; color: var(--text); font-variant-numeric: tabular-nums; }
+.banda-app .afc__row i { font-style: normal; font-size: 11px; color: var(--text-muted); }
+.banda-app .afc__mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--text-muted); }
+.banda-app .afc__mark .icon { width: 13px; height: 13px; }
+.banda-app .afc__how li.is-ok .afc__mark { background: var(--accent); color: var(--accent-ink); }
+.banda-app .afc__fine { margin: 0; font-size: 10.5px; line-height: 1.35; color: var(--text-faint, var(--text-muted)); }
+.banda-app .afc--on { flex-direction: row; align-items: center; gap: 10px; }
+.banda-app .afc__onpic { width: 40px; height: 40px; }
+.banda-app .afc__ontext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.banda-app .afc__ontext b { font-size: 13.5px; color: var(--text); }
+.banda-app .afc__ontext i { font-style: normal; font-size: 11px; color: var(--text-muted); }
+
+/* the preview: the filter over a frame of the matched set, in a wide strip */
+.banda-app .afc__preview { position: relative; height: 150px; border-radius: 12px; overflow: hidden; background: #000 center / cover no-repeat; isolation: isolate; }
+.banda-app .afc__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banda-app .afc__preview[data-af-preview="inna"] .afc__bg { filter: saturate(1.35) contrast(1.06) brightness(1.06) hue-rotate(-8deg); }
+.banda-app .afc__preview[data-af-preview="yeat"] .afc__bg { filter: grayscale(1) contrast(1.5) brightness(0.88); }
+.banda-app .afc__preview[data-af-preview="travis"] .afc__bg { filter: sepia(0.6) saturate(1.6) contrast(1.22) hue-rotate(-14deg) brightness(0.92); }
+
+/* ───────────── the overlays (shared) ───────────── */
+.banda-app .af-live { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.banda-app .af { position: absolute; inset: 0; container-type: size; overflow: hidden; pointer-events: none; color: #fff; font-family: var(--font-ui); }
+.banda-app .af i, .banda-app .af span, .banda-app .af b { font-style: normal; }
+.banda-app .af__wash { position: absolute; inset: 0; }
+.banda-app .af__low { position: absolute; left: 7cqw; right: 7cqw; bottom: 9cqh; display: flex; flex-direction: column; gap: 1.6cqh; }
+.banda-app .af__name { font-family: var(--font-display); line-height: 0.9; text-transform: uppercase; }
+.banda-app .af__meta { font: 700 3.6cqw/1.2 var(--font-ui); letter-spacing: 0.08em; }
+/* the preview strip is wide and short: size its lettering by its height */
+.banda-app .afc__preview .af .af__low { bottom: 9cqh; left: 5cqw; right: 5cqw; gap: 3cqh; }
+.banda-app .afc__preview .af .af__name { font-size: 40cqh; }
+.banda-app .afc__preview .af--travis .af__name { font-size: 24cqh; }
+.banda-app .afc__preview .af .af__meta { font-size: 6.6cqh; }
+.banda-app .afc__preview .af--yeat .af__meter { top: 10cqh; height: 12cqh; }
+.banda-app .afc__preview .af--yeat .af__corner { width: 8cqh; height: 8cqh; }
+.banda-app .afc__preview .af--travis .af__side { display: none; }
+
+/* the colour grade on the picture or clip (the studio is on Raw underneath, so nothing else is graded) */
+.banda-app .story[data-artist-filter="inna"] .sf__pic { filter: saturate(1.35) contrast(1.06) brightness(1.06) hue-rotate(-8deg) !important; }
+.banda-app .story[data-artist-filter="yeat"] .sf__pic { filter: grayscale(1) contrast(1.5) brightness(0.88) !important; }
+.banda-app .story[data-artist-filter="travis"] .sf__pic { filter: sepia(0.6) saturate(1.6) contrast(1.22) hue-rotate(-14deg) brightness(0.92) !important; }
+.banda-app .story[data-artist-filter="generic"] .sf__pic { filter: contrast(1.15) saturate(1.1) !important; }
+
+/* the Beach, Please! mark: top right, just under the story's pause button (28 px at top 16 px, right 8 px) */
+.banda-app .af__logo { position: absolute; top: 50px; right: 10px; z-index: 2; width: 30cqw; line-height: 0; }
+.banda-app .af__logo svg { display: block; width: 100%; height: auto; }
+.banda-app .af--inna .af__logo { color: #FFE7A3; filter: drop-shadow(0 0 0.5cqw #D6127F) drop-shadow(0 0 2.4cqw rgba(255, 46, 160, 0.7)); }
+.banda-app .af--yeat .af__logo { color: #EDEDED; filter: drop-shadow(0 0 1.6cqw rgba(0, 0, 0, 0.85)) drop-shadow(0.5cqw 0 0 rgba(255, 30, 30, 0.8)); }
+.banda-app .af--travis .af__logo { color: #FFE2BF; filter: drop-shadow(0 0 2.4cqw rgba(255, 110, 0, 0.8)); }
+.banda-app .af--generic .af__logo { color: #fff; }
+.banda-app .afc__preview .af .af__logo { top: 8cqh; right: 3cqw; width: auto; }
+.banda-app .afc__preview .af .af__logo svg { height: 30cqh; width: auto; }
+
+/* ───────────── INNA · Mirrorball ───────────── */
+.banda-app .afc__preview .af--inna .af__low { gap: 8cqh; }
+.banda-app .af--inna .af__wash { background: linear-gradient(160deg, rgba(255, 46, 160, 0.55) 0%, rgba(255, 46, 160, 0.10) 45%, rgba(255, 196, 61, 0.50) 100%); mix-blend-mode: soft-light; }
+.banda-app .af--inna::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 110%, rgba(255, 46, 160, 0.55), transparent 60%); mix-blend-mode: screen; }
+.banda-app .af--inna .af__leak { position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 35%, rgba(255, 214, 120, 0.38) 48%, transparent 60%); mix-blend-mode: screen; animation: af-leak 4.8s ease-in-out infinite; }
+.banda-app .af--inna .af__spark { position: absolute; width: 6cqw; height: 6cqw; color: #FFE7A3; filter: drop-shadow(0 0 1.6cqw rgba(255, 200, 90, 0.9)); animation: af-twinkle 1.8s ease-in-out infinite; }
+.banda-app .af--inna .af__spark svg { width: 100%; height: 100%; display: block; }
+.banda-app .af--inna .af__spark--0 { left: 12%; top: 18%; animation-delay: 0s; }
+.banda-app .af--inna .af__spark--1 { left: 74%; top: 27%; width: 8cqw; height: 8cqw; animation-delay: .4s; }
+.banda-app .af--inna .af__spark--2 { left: 64%; top: 34%; width: 4cqw; height: 4cqw; animation-delay: .9s; }
+.banda-app .af--inna .af__spark--3 { left: 22%; top: 46%; width: 4.5cqw; height: 4.5cqw; animation-delay: 1.3s; }
+.banda-app .af--inna .af__spark--4 { left: 86%; top: 52%; animation-delay: .7s; }
+.banda-app .af--inna .af__spark--5 { left: 40%; top: 8%; width: 3.6cqw; height: 3.6cqw; animation-delay: 1.1s; }
+.banda-app .af--inna .af__spark--6 { left: 6%; top: 64%; width: 5cqw; height: 5cqw; animation-delay: .2s; }
+.banda-app .af--inna .af__name { font-size: 26cqw; font-style: italic; letter-spacing: 0.01em; background: linear-gradient(180deg, #FFF6D8 0%, #FFD36B 38%, #E9A227 55%, #FFE9A8 72%, #C98613 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0.6cqw 0 #D6127F) drop-shadow(0 0 3cqw rgba(255, 46, 160, 0.7)); transform: skewX(-8deg); }
+.banda-app .af--inna .af__low { isolation: isolate; }
+.banda-app .af--inna .af__low::before { content: ""; position: absolute; z-index: -1; inset: 30% -30cqw -30cqw; background: linear-gradient(180deg, transparent, rgba(58, 0, 48, 0.86) 45%); }
+.banda-app .af--inna .af__meta { color: #FFF4FA; text-shadow: 0 0 2px rgba(58, 0, 48, 0.9), 0 0 2cqw rgba(214, 18, 127, 0.9); }
+
+/* ───────────── Yeat · Rage Bell ───────────── */
+.banda-app .af--yeat .af__wash { background: linear-gradient(180deg, rgba(255, 20, 20, 0.0) 40%, rgba(255, 20, 20, 0.35) 100%); mix-blend-mode: multiply; }
+.banda-app .af--yeat::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px); }
+.banda-app .af--yeat .af__bars { position: absolute; left: 0; right: 0; top: 30%; height: 3cqh; background: rgba(255, 30, 30, 0.75); mix-blend-mode: screen; animation: af-tear 2.2s steps(1) infinite; }
+.banda-app .af--yeat .af__corner { position: absolute; width: 12cqw; height: 12cqw; border: 0.9cqw solid #FF1E1E; }
+.banda-app .af--yeat .af__corner--tl { left: 5cqw; top: 7cqh; border-right: 0; border-bottom: 0; }
+.banda-app .af--yeat .af__corner--br { right: 5cqw; bottom: 4cqh; border-left: 0; border-top: 0; }
+.banda-app .af--yeat .af__meter { position: absolute; left: 7cqw; top: 13cqh; display: flex; align-items: flex-end; gap: 0.9cqw; height: 7cqh; }
+.banda-app .af--yeat .af__meter b { font: 800 3.4cqw/1 var(--font-ui); letter-spacing: 0.18em; color: #FF1E1E; margin-right: 1.4cqw; align-self: center; }
+.banda-app .af--yeat .af__meter i { width: 1.8cqw; height: 100%; background: #FF1E1E; transform-origin: 50% 100%; animation: af-meter 0.6s ease-in-out infinite alternate; }
+.banda-app .af--yeat .af__meter i:nth-of-type(2) { animation-delay: -.1s; } .banda-app .af--yeat .af__meter i:nth-of-type(3) { animation-delay: -.35s; }
+.banda-app .af--yeat .af__meter i:nth-of-type(4) { animation-delay: -.2s; } .banda-app .af--yeat .af__meter i:nth-of-type(5) { animation-delay: -.5s; }
+.banda-app .af--yeat .af__meter i:nth-of-type(6) { animation-delay: -.05s; } .banda-app .af--yeat .af__meter i:nth-of-type(7) { animation-delay: -.42s; }
+.banda-app .af--yeat .af__bell { position: absolute; width: 9cqw; height: 9cqw; color: #E8E8E8; filter: drop-shadow(0 0 2cqw rgba(255, 30, 30, 0.8)); transform-origin: 50% 10%; animation: af-ring 0.9s ease-in-out infinite; }
+.banda-app .af--yeat .af__bell svg { width: 100%; height: 100%; display: block; }
+.banda-app .af--yeat .af__bell--a { right: 9cqw; top: 29cqh; }
+.banda-app .af--yeat .af__bell--b { right: 21cqw; top: 35cqh; width: 6cqw; height: 6cqw; animation-delay: -.45s; }
+.banda-app .af--yeat .af__name { position: relative; font-size: 30cqw; letter-spacing: 0.06em; color: #EDEDED; background: linear-gradient(180deg, #FFFFFF 0%, #9A9A9A 48%, #FFFFFF 52%, #6B6B6B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: scaleY(1.15); transform-origin: 0 100%; }
+.banda-app .af--yeat .af__name::after { content: attr(data-t); position: absolute; left: 1.2cqw; top: 0; color: rgba(255, 30, 30, 0.75); -webkit-text-fill-color: rgba(255, 30, 30, 0.75); mix-blend-mode: screen; z-index: -1; animation: af-split 1.6s steps(2) infinite; }
+.banda-app .af--yeat .af__meta { color: #FF4A4A; font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.12em; }
+
+/* ───────────── Travis Scott · Throwback Flames ───────────── */
+.banda-app .af--travis .af__wash { background: linear-gradient(180deg, rgba(120, 56, 10, 0.35), rgba(255, 120, 20, 0.25) 70%, rgba(255, 70, 0, 0.45)); mix-blend-mode: overlay; }
+.banda-app .af--travis .af__grain { position: absolute; inset: -50%; opacity: 0.35; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,.55) 0.6px, transparent 0.8px), radial-gradient(rgba(0,0,0,.6) 0.6px, transparent 0.8px); background-size: 3px 3px, 4px 4px; background-position: 0 0, 1px 2px; animation: af-grain 0.5s steps(4) infinite; }
+.banda-app .af--travis .af__fire { position: absolute; left: -10%; right: -10%; bottom: -8%; height: 38%; background: radial-gradient(60% 80% at 25% 100%, rgba(255, 120, 0, 0.85), transparent 70%), radial-gradient(55% 90% at 75% 100%, rgba(255, 70, 0, 0.8), transparent 70%), radial-gradient(40% 70% at 50% 100%, rgba(255, 210, 90, 0.75), transparent 70%); mix-blend-mode: screen; filter: blur(2px); animation: af-flicker 0.9s ease-in-out infinite alternate; }
+.banda-app .af--travis .af__strobe { position: absolute; inset: 0; background: #FFF3E0; opacity: 0; mix-blend-mode: overlay; animation: af-strobe 3.4s linear infinite; }
+.banda-app .af--travis .af__side { position: absolute; left: 4cqw; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 700 3.4cqw/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.24em; color: #FF8A1E; text-shadow: 0 0 2cqw rgba(255, 110, 0, 0.8); }
+.banda-app .af--travis .af__ago { position: absolute; left: 6cqw; top: 9cqh; padding: 1.4cqw 2.8cqw; border-radius: 1.4cqw; background: rgba(20, 10, 4, 0.72); color: #FFD9A8; font: 700 3.4cqw/1 var(--font-ui); letter-spacing: 0.04em; box-shadow: inset 0 0 0 0.4cqw #FF8A1E; }
+.banda-app .af--travis .af__name { font-size: 20cqw; letter-spacing: 0.02em; color: #FFE2BF; text-shadow: 0 0 4cqw rgba(255, 110, 0, 0.75), 0.7cqw 0.7cqw 0 #5A2406; }
+.banda-app .af--travis .af__meta { color: #FFB36B; }
+
+/* ───────────── NIBIRU Arena: Steve Aoki · Cake Drop, Timbaland · Beat Machine, Busta Rhymes · Fast Forward ───────────── */
+.banda-app .af__logo--nb { width: 34cqw; top: 54px; right: 12px; }
+.banda-app .afc__preview .af .af__logo--nb svg { height: 15cqh; }
+.banda-app .story[data-artist-filter="aoki"] .sf__pic, .banda-app .afc__preview[data-af-preview="aoki"] .afc__bg { filter: saturate(1.4) contrast(1.08) brightness(1.04) !important; }
+.banda-app .story[data-artist-filter="timbaland"] .sf__pic, .banda-app .afc__preview[data-af-preview="timbaland"] .afc__bg { filter: grayscale(0.75) contrast(1.2) brightness(0.9) !important; }
+.banda-app .story[data-artist-filter="busta"] .sf__pic, .banda-app .afc__preview[data-af-preview="busta"] .afc__bg { filter: saturate(1.5) contrast(1.32) brightness(0.96) !important; }
+.banda-app .af--aoki .af__logo, .banda-app .af--timbaland .af__logo, .banda-app .af--busta .af__logo { color: #fff; filter: drop-shadow(0 0 1.6cqw rgba(30, 6, 28, 0.75)); }
+.banda-app .af--aoki .af__wash { background: linear-gradient(180deg, rgba(255, 110, 190, 0.55), rgba(255, 160, 209, 0.1) 50%, rgba(140, 70, 255, 0.6)); mix-blend-mode: soft-light; }
+.banda-app .af--aoki .af__drip { position: absolute; left: 0; top: 0; width: 100%; height: 11cqh; color: #FFA0D1; filter: drop-shadow(0 0.6cqw 0 #E0559F); }
+.banda-app .af--aoki .af__spr { position: absolute; top: -4%; width: 1.5cqw; height: 4.6cqw; border-radius: 2cqw; background: var(--c); animation: af-fall 4.6s linear infinite; }
+.banda-app .af--aoki .af__name { font-size: 19cqw; color: #fff; -webkit-text-stroke: 0.5cqw #E0559F; paint-order: stroke fill; text-shadow: 0 1cqw 0 #E0559F, 0 0 5cqw rgba(255, 120, 200, 0.8); }
+.banda-app .af--aoki .af__meta, .banda-app .af--timbaland .af__meta, .banda-app .af--busta .af__meta { text-shadow: 0 0 1.6cqw rgba(20, 4, 24, 0.9); }
+.banda-app .af--timbaland .af__wash { background: linear-gradient(180deg, rgba(120, 70, 220, 0.35), rgba(60, 20, 110, 0.75)); mix-blend-mode: hard-light; }
+.banda-app .af--timbaland .af__name { font-size: 13.4cqw; color: #F1E6FF; }
+.banda-app .af__grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1.2cqw; }
+.banda-app .af__grid i { height: 5.4cqw; border-radius: 1cqw; background: rgba(241, 230, 255, 0.2); animation: af-step 1.2s steps(1) infinite; }
+.banda-app .af__grid i.is-hit { background: #C9A7FF; }
+.banda-app .afc__preview .af__grid { width: 46cqw; gap: 0.7cqw; } .banda-app .afc__preview .af__grid i { height: 9cqh; }
+.banda-app .afc__preview .af--timbaland .af__name { font-size: 25cqh; }
+.banda-app .afc__preview .af--aoki .af__name, .banda-app .afc__preview .af--busta .af__name { font-size: 24cqh; }
+.banda-app .af--busta .af__wash { background: linear-gradient(200deg, rgba(255, 210, 63, 0.4), rgba(255, 60, 110, 0.45)); mix-blend-mode: overlay; }
+.banda-app .af--busta .af__rays { position: absolute; inset: -30%; background: repeating-conic-gradient(from 0deg at 50% 48%, rgba(255, 226, 122, 0.5) 0 2deg, transparent 2deg 11deg); -webkit-mask: radial-gradient(circle at 50% 48%, transparent 30%, #000 62%); mask: radial-gradient(circle at 50% 48%, transparent 30%, #000 62%); animation: af-rays 0.5s steps(3) infinite; }
+.banda-app .af--busta .af__x2 { position: absolute; left: 6cqw; top: 9cqh; font: 400 15cqw/1 var(--font-display); color: #FFE27A; transform: rotate(-8deg); text-shadow: 0.8cqw 0.8cqw 0 #D1225B; }
+.banda-app .afc__preview .af--busta .af__x2 { font-size: 24cqh; }
+.banda-app .af--busta .af__name { font-size: 18cqw; color: #FFE27A; text-shadow: 1cqw 1cqw 0 #D1225B; transform: skewX(-7deg); transform-origin: 0 100%; }
+@keyframes af-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(112cqh) rotate(540deg); } }
+@keyframes af-step { 0% { filter: brightness(2); } 12.5%, 100% { filter: none; } }
+@keyframes af-rays { from { transform: rotate(0); } to { transform: rotate(11deg); } }
+
+/* ───────────── any other Main Stage act · Spotlight ───────────── */
+.banda-app .af--generic .af__wash { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.6)); }
+.banda-app .af--generic .af__spot { position: absolute; inset: 0; background: radial-gradient(45% 35% at 50% 30%, rgba(255, 255, 255, 0.25), transparent 70%); mix-blend-mode: screen; }
+.banda-app .af--generic .af__name { font-size: 16cqw; color: var(--story-accent, #00FF00); }
+
+@keyframes af-twinkle { 0%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes af-leak { 0% { transform: translateX(-30%); } 50% { transform: translateX(30%); } 100% { transform: translateX(-30%); } }
+@keyframes af-tear { 0% { top: 30%; opacity: 1; } 20% { top: 62%; } 40% { opacity: 0; } 60% { top: 18%; opacity: 1; } 80% { top: 74%; opacity: 0; } }
+@keyframes af-meter { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes af-ring { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes af-split { 0% { transform: translateX(0); } 50% { transform: translateX(-2.2cqw); } }
+@keyframes af-grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, 3%); } }
+@keyframes af-flicker { from { opacity: 0.75; transform: scaleY(0.92); } to { opacity: 1; transform: scaleY(1.06); } }
+@keyframes af-strobe { 0%, 70%, 74%, 78%, 100% { opacity: 0; } 72%, 76% { opacity: 0.85; } }
+
+/* the app's Motion switch: still overlays, no strobe */
+.banda-app .story[data-motion="reduced"] .af *, .banda-app[data-motion="reduced"] .afc__preview .af * { animation: none !important; }
+.banda-app .story[data-motion="reduced"] .af__strobe, .banda-app[data-motion="reduced"] .afc__preview .af__strobe { display: none; }
+
+/* Games: the XP is plain text on every tile, as on the Festival Picks */
+.banda-app .gametile:not(.gametile--sm) .gametile__xp, .banda-app .gametile:not(.gametile--sm).is-played .gametile__xp { padding: 0; border-radius: 0; background: none; }
+
+/* the presenter bar: the logo already says the name, so the words show only where the logo can't */
+@media (min-width: 1301px) { .banda-app .stagebar__brand:has(+ .stagebar__logo) { display: none; } }
+@media (min-width: 1075px) { .banda-app .stagebar__brand:has(+ .stagebar__logo[data-festival="bp"]) { display: none; } }

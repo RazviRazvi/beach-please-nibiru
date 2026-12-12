@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover · Meet IRL, safely</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:#F4F7F2}a:hover{color:#ffffff}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes walkA{0%,10%{transform:translate(0,0)}70%,100%{transform:translate(96px,-62px)}}
+@keyframes walkB{0%,10%{transform:translate(0,0)}70%,100%{transform:translate(-90px,-40px)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3);opacity:0}}
+@keyframes bubble{0%,20%{opacity:0;transform:translateY(10px) scale(.9)}30%,100%{opacity:1;transform:none}}
+@keyframes yes{0%,45%{opacity:0;transform:scale(.5)}55%,100%{opacity:1;transform:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #050505; color: #F4F7F2; font-family: Figtree, system-ui, sans-serif">
+  <video ref="{{vid}}" src="/_blob/e2d214852c2d694f2033ddf80156b451" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(4px) brightness(.85); transform: scale(1.08)"></video>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,.6) 0%, rgba(5,5,5,.6) 40%, rgba(5,5,5,.94) 56%, #050505 68%)"></div>
+
+  <div style="position: absolute; top: 58px; left: 20px; right: 20px; display: flex; align-items: center; gap: 6px">
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden"><span style="display: block; height: 100%; background: #00FF00; transform-origin: left; animation: fill 5s linear infinite"></span></span>
+    <a href="A6-Welcome.dc.html" aria-label="Close" style="margin-left: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(5,5,5,.5); text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 110px; height: 230px; border-radius: 24px; overflow: hidden; background: #0b1030; border: 1px solid rgba(255,255,255,.14)">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 22px 22px"></div>
+    <div aria-hidden="true" style="position: absolute; left: 40px; top: 30px; width: 110px; height: 44px; border-radius: 10px; background: rgba(238,17,120,.35); border: 1px solid #EE1178"></div>
+    <span aria-hidden="true" style="position: absolute; left: 46px; top: 38px; font-size: 11px; font-weight: 800">MAIN STAGE</span>
+    <span aria-hidden="true" style="position: absolute; left: 168px; top: 92px; width: 18px; height: 18px; border-radius: 50%; background: #00FF00; animation: ping 1.8s ease-out infinite"></span>
+    <span style="position: absolute; left: 160px; top: 84px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #00FF00; color: #041004; font-weight: 900; font-size: 14px">T3</span>
+    <span aria-hidden="true" style="position: absolute; left: 72px; top: 156px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #F4F7F2; color: #050505; font-size: 11px; font-weight: 900; border: 3px solid #050505; animation: walkA 5s ease-in-out infinite alternate">YOU</span>
+    <span aria-hidden="true" style="position: absolute; left: 260px; top: 136px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #FFA0D1; color: #1d0612; font-size: 12px; font-weight: 900; border: 3px solid #050505; animation: walkB 5s ease-in-out infinite alternate">IO</span>
+    <div style="position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+      <span style="padding: 9px 12px; border-radius: 16px 16px 16px 4px; background: rgba(5,5,5,.85); border: 1px solid rgba(255,255,255,.16); font-size: 13px; font-weight: 600; animation: bubble 5s ease-out infinite">Totem 3 after Nemzzz?</span>
+      <span style="flex: none; padding: 8px 12px; border-radius: 999px; background: #00FF00; color: #041004; font-size: 13px; font-weight: 800; animation: yes 5s ease-out infinite">I'm in</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 54px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 48px; text-transform: uppercase; animation: fade .7s .15s both">Meet IRL,<br><span style="color: #00FF00">the safe way</span></h1>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{safety}}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; gap: 12px; align-items: center; animation: fade .6s {{s.delay}} both">
+          <span style="flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(0,255,0,.14); color: #00FF00">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"/></svg>
+          </span>
+          <span style="font-size: 15px; line-height: 20px; font-weight: 600">{{s.t}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <a href="B6-Consent.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; margin-top: 4px; border-radius: 999px; background: #00FF00; color: #041004; font-size: 17px; font-weight: 800; text-decoration: none; animation: fade .7s .6s both">Next</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      safety: [
+        { t: 'Meet-ups only at public festival totems', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', delay: '.3s' },
+        { t: 'Your crew sees where you went', icon: 'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8', delay: '.42s' },
+        { t: 'Hide and report anyone in one tap', icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3zM9 12l2 2 4-4', delay: '.54s' },
+      ],
+      vid: (el) => { if (!el) return; el.muted = true; el.loop = true; el.playsInline = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); },
+    };
+  }
+}
+</script>
+</body>
+</html>

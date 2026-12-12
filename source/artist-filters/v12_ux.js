@@ -1,0 +1,294 @@
+/* assets/v12_ux.js — BANDA V12 · Structural UX upgrades hooked non-destructively via V6_VIEWS + V10_EXT.
+   1. Activities sub-tabs: "Battle Pass · Story · Games · Deals" (replaces Info with Deals -> window.V12_DEALS.view(S)).
+   2. Profile (Me) page: inserts "Festival Info & Guide" (all real D.pages guides) directly above the Preferences section.
+   3. Discover page: swaps Groups & People so Groups ("crews") is LEFT (first) and the default active tab (on boot & after gate unlock).
+   4. Night Story Share sheet: adds a prominent 2-option Instagram Post Mode chooser:
+      - Post directly in Instagram App (Recommended · Full Organic Reach — navigator.share / instagram://story-camera + fallback toast)
+      - Auto-post via Instagram API (1-Tap API · Limited Reach — instant simulated API post + toast)
+   Exposes window.V12_UX and registers V10_EXT id "v12-ux". */
+(function () {
+  'use strict';
+  var W = window, doc = document, D = W.V6_DATA, L = W.V6_LOGIC, V = W.V6_VIEWS;
+  if (!D || !L || !V || !V.h) return;
+  var h = V.h, esc = h.esc, icon = h.icon, seg = h.seg, row = h.row, section = h.section, list = h.list, hdr = h.hdr, fineprint = h.fineprint, on = h.on;
+
+  /* =====================================================================================================
+     1. ACTIVITIES TAB BAR · Battle Pass | Story | Games | Deals  (replaces Info with Deals)
+     ===================================================================================================== */
+  var ACT_PANES = [
+    { id: 'tasks', label: 'Battle Pass' },
+    { id: 'story', label: 'Story' },
+    { id: 'games', label: 'Games' },
+    { id: 'deals', label: 'Deals' }
+  ];
+  if (D.activities) D.activities.panes = ACT_PANES.slice();
+
+  V.screens.activities = function (S) {
+    if (D.activities) D.activities.panes = ACT_PANES.slice();
+    var P = V.parts;
+    var raw = S.activities && S.activities.pane ? S.activities.pane : 'tasks';
+    var pane = raw === 'info' ? 'deals' : raw;
+    var body = pane === 'story' ? P.storyPane(S)
+      : pane === 'games' ? P.gamesPane(S)
+      : pane === 'deals' ? (W.V12_DEALS && typeof W.V12_DEALS.view === 'function' ? W.V12_DEALS.view(S) : (P.dealsPane ? P.dealsPane(S) : P.infoPane(S)))
+      : P.tasksPane(S);
+    return '<div class="view view--activities" id="view" data-pane="' + esc(pane) + '">' +
+      hdr(S, { title: D.activities.title, me: true }) +
+      seg('act-seg', 'act-pane', ACT_PANES, pane, 'seg--4') +
+      '<div class="pane" id="pane">' + body + '</div></div>';
+  };
+
+  /* =====================================================================================================
+     2. PROFILE (ME) PAGE · Festival Info & Guide inserted directly ABOVE Preferences
+     ===================================================================================================== */
+  function infoRowHtml(p) {
+    var plan = (D.guest && D.guest.plan) || [];
+    var home = plan.filter(function (r) { return r.act === 'open-page' && r.value === p.id; })[0];
+    return row({
+      act: 'open-page',
+      value: p.id,
+      icon: home ? home.icon : p.icon,
+      title: home ? home.title : p.title,
+      sub: home ? home.sub : p.line,
+      chevron: true
+    });
+  }
+
+  function meInfoSection(S) {
+    var pages = D.pages || [];
+    if (!pages.length) return '';
+    var groups = D.pageGroups || [], used = {}, chunks = [];
+    groups.forEach(function (g) {
+      var rows = pages.filter(function (p) { return p.group === g.id; });
+      if (!rows.length) return;
+      rows.forEach(function (p) { used[p.id] = true; });
+      chunks.push('<div class="me-info-group">' + esc(g.label) + '</div>' + rows.map(infoRowHtml).join(''));
+    });
+    var rest = pages.filter(function (p) { return !used[p.id]; });
+    if (rest.length) chunks.push(rest.map(infoRowHtml).join(''));
+    var aside = (S.festival === 'nb' ? 'NIBIRU · ' : '') + pages.length + (pages.length === 1 ? ' guide' : ' guides');
+    return section('Festival Info & Guide', list(chunks.join(''), 'me-info-list'), 'me-info-section', aside);
+  }
+
+  var baseMe = V.pages.me;
+  if (typeof baseMe === 'function') {
+    V.pages.me = function (S) {
+      var html = baseMe(S);
+      var infoHtml = meInfoSection(S);
+      if (!infoHtml) return html;
+      var prefsListAt = html.indexOf('id="prefs"');
+      var at = prefsListAt > 0 ? html.lastIndexOf('<section class="section"', prefsListAt) : -1;
+      if (at < 0) {
+        var prefsTitle = (D.meCopy && D.meCopy.prefsTitle) || 'Preferences';
+        at = html.indexOf('<section class="section"><div class="section__head"><h2 class="section__title">' + esc(prefsTitle) + '</h2>');
+      }
+      return at >= 0 ? html.slice(0, at) + infoHtml + html.slice(at) : html + infoHtml;
+    };
+  }
+
+  /* =====================================================================================================
+     3. DISCOVER PAGE · Swap Groups & People so Groups is LEFT (first) and Default
+     ===================================================================================================== */
+  var DISC_PANES = [
+    { id: 'crews', label: 'Groups' },
+    { id: 'people', label: 'People' }
+  ];
+  if (D.discover) D.discover.panes = DISC_PANES.slice();
+
+  var baseDiscover = V.screens.discover;
+  if (typeof baseDiscover === 'function') {
+    V.screens.discover = function (S) {
+      if (D.discover) D.discover.panes = DISC_PANES.slice();
+      if (S.discover && !S.discover.pane) S.discover.pane = 'crews';
+      return baseDiscover(S);
+    };
+  }
+
+  /* =====================================================================================================
+     4. NIGHT STORY SHARE · Instagram Direct-App vs Auto-post API Chooser
+     ===================================================================================================== */
+  function shareSheet(S) {
+    var T = D.story || {}, sh = S.sheet || {};
+    var busy = sh.busy, mode = sh.igMode === 'api' ? 'api' : 'direct';
+    var isDirect = mode === 'direct', isApi = mode === 'api';
+    var apiBusy = busy === 'instagram-api', anyBusy = !!busy;
+    var others = (T.targets || []).filter(function (t) { return t.id !== 'instagram'; });
+
+    var chooser = '<div class="ig-chooser" id="ig-chooser" data-mode="' + mode + '">' +
+      '<div class="ig-chooser__head">' + icon('instagram') + '<span>Instagram Story · Choose how to post</span></div>' +
+      '<div class="ig-modes" role="radiogroup" aria-label="Instagram posting mode">' +
+        '<button type="button" class="ig-mode' + on(isDirect) + '" id="ig-mode-direct" role="radio" aria-checked="' + isDirect + '" data-act="ig-mode" data-value="direct"' + (anyBusy ? ' disabled' : '') + '>' +
+          '<span class="ig-mode__radio" aria-hidden="true">' + (isDirect ? icon('check') : '') + '</span>' +
+          '<span class="ig-mode__body">' +
+            '<span class="ig-mode__title">Post directly in Instagram App</span>' +
+            '<span class="ig-mode__badge ig-mode__badge--rec">Recommended · Full Organic Reach</span>' +
+            '<span class="ig-mode__desc">Redirects straight to Instagram app so your story isn’t throttled by API limits</span>' +
+          '</span>' +
+        '</button>' +
+        '<button type="button" class="ig-mode' + on(isApi) + '" id="ig-mode-api" role="radio" aria-checked="' + isApi + '" data-act="ig-mode" data-value="api"' + (anyBusy ? ' disabled' : '') + '>' +
+          '<span class="ig-mode__radio" aria-hidden="true">' + (isApi ? icon('check') : '') + '</span>' +
+          '<span class="ig-mode__body">' +
+            '<span class="ig-mode__title">Auto-post via Instagram API</span>' +
+            '<span class="ig-mode__badge ig-mode__badge--api">1-Tap API · Limited Reach</span>' +
+            '<span class="ig-mode__desc">Posts automatically in the background (Instagram API may reduce organic reach)</span>' +
+          '</span>' +
+        '</button>' +
+      '</div>' +
+      '<button type="button" class="btn btn--primary btn--block' + (anyBusy ? ' is-disabled' : '') + '" id="ig-share-go" data-act="ig-share" data-value="' + mode + '"' + (anyBusy ? ' disabled' : '') + '>' +
+        icon('instagram') +
+        '<span>' + esc(apiBusy ? 'Auto-posting via Instagram API…' : isDirect ? 'Post directly in Instagram App' : 'Auto-post via Instagram API') + '</span>' +
+      '</button>' +
+    '</div>';
+
+    var more = others.length
+      ? '<p class="ig-chooser__divider">More ways to share</p>' +
+        list(others.map(function (t) {
+          return row({
+            act: anyBusy ? null : 'share',
+            value: t.id,
+            icon: t.icon,
+            title: t.label,
+            sub: busy === t.id ? T.sharing : t.line,
+            chevron: !anyBusy,
+            cls: busy === t.id ? 'is-busy' : ''
+          });
+        }).join(''), 'share-targets')
+      : '';
+
+    return '<h2 class="sheet__title">' + esc(T.shareTitle || 'Share your story') + '</h2>' +
+      chooser + more +
+      fineprint(T.privateNote || 'Private until you share it.');
+  }
+  V.sheets.share = shareSheet;
+
+  function openInstagramDeepLink(ctx) {
+    var ua = (W.navigator && W.navigator.userAgent) || '';
+    if (/iPhone|iPad|iPod|Android/i.test(ua)) {
+      try {
+        var a = doc.createElement('a');
+        a.href = 'instagram://story-camera';
+        a.style.display = 'none';
+        doc.body.appendChild(a);
+        a.click();
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+      } catch (e) { /* safe fallback below */ }
+    }
+    ctx.toast('Opening Instagram App (instagram://story-camera) · Full organic reach!', false, 'instagram');
+    ctx.render();
+  }
+
+  function runInstagramShare(mode, ctx) {
+    var S = ctx.S, sh = S.sheet;
+    if (!sh || sh.id !== 'share' || sh.busy) return;
+    if (mode === 'api') {
+      sh.igMode = 'api';
+      sh.busy = 'instagram-api';
+      var ms = (D.story && D.story.shareMs) || 900;
+      ctx.arm('v12-ig-api', ms, function () {
+        if (ctx.S.sheet && ctx.S.sheet.id === 'share') ctx.closeSheet();
+        ctx.toast('Auto-posted to Instagram Stories via API (reach may be limited)', false, 'instagram');
+      });
+      return;
+    }
+    /* Direct-to-Instagram App mode: navigator.share when supported, else instagram://story-camera + clean fallback */
+    var facts = typeof L.storyFacts === 'function' ? L.storyFacts(S) : null;
+    var festName = facts && facts.festival ? facts.festival : (S.festival === 'nb' ? 'NIBIRU' : 'Beach, Please!');
+    var shareTitle = festName + ' · Night Story';
+    var shareText = facts && facts.artist
+      ? 'My ' + festName + ' night story (' + facts.night + ' · ' + facts.artist + ')'
+      : 'My ' + festName + ' night story';
+    ctx.closeSheet();
+    if (W.navigator && typeof W.navigator.share === 'function') {
+      try {
+        var p = W.navigator.share({ title: shareTitle, text: shareText });
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            ctx.toast('Shared directly via Instagram App · Full organic reach!', false, 'instagram');
+            ctx.render();
+          }, function (err) {
+            if (err && err.name === 'AbortError') {
+              ctx.toast('Instagram App share cancelled', false, 'instagram');
+              ctx.render();
+            } else {
+              openInstagramDeepLink(ctx);
+            }
+          });
+          return;
+        }
+      } catch (e) { /* fall through to deep link */ }
+    }
+    openInstagramDeepLink(ctx);
+  }
+
+  /* =====================================================================================================
+     V10_EXT REGISTRATION
+     ===================================================================================================== */
+  (W.V10_EXT = W.V10_EXT || { list: [] }).list.push({
+    id: 'v12-ux',
+    initState: function (S) {
+      if (D.activities) D.activities.panes = ACT_PANES.slice();
+      if (D.discover) D.discover.panes = DISC_PANES.slice();
+      if (S.discover) S.discover.pane = 'crews';
+    },
+    actions: {
+      'ig-mode': function (p, ctx) {
+        var sh = ctx.S.sheet;
+        if (!sh || sh.id !== 'share' || sh.busy) return;
+        sh.igMode = p.value === 'api' ? 'api' : 'direct';
+      },
+      'ig-share': function (p, ctx) {
+        var sh = ctx.S.sheet;
+        if (!sh || sh.id !== 'share' || sh.busy) return;
+        var mode = p.value === 'api' || p.value === 'direct' ? p.value : (sh.igMode || 'direct');
+        runInstagramShare(mode, ctx);
+      }
+    },
+    wrap: {
+      'act-pane': function (p, ctx, base) {
+        var v = p.value === 'info' ? 'deals' : p.value;
+        if (v === 'tasks' || v === 'story' || v === 'games' || v === 'deals') {
+          ctx.S.activities.pane = v;
+          return;
+        }
+        return base(p);
+      },
+      'gate-accept': function (p, ctx, base) {
+        var wasOpen = L.discoverState(ctx.S) === 'open';
+        var r = base(p);
+        if (!wasOpen && L.discoverState(ctx.S) === 'open' && ctx.S.discover) {
+          ctx.S.discover.pane = 'crews';
+        }
+        return r;
+      },
+      'open-share': function (p, ctx, base) {
+        var r = base(p);
+        if (ctx.S.sheet && ctx.S.sheet.id === 'share' && !ctx.S.sheet.igMode) {
+          ctx.S.sheet.igMode = 'direct';
+        }
+        return r;
+      },
+      'share': function (p, ctx, base) {
+        if (p.value === 'instagram') {
+          var sh = ctx.S.sheet;
+          if (!sh || sh.id !== 'share' || sh.busy) return;
+          return runInstagramShare(sh.igMode || 'direct', ctx);
+        }
+        return base(p);
+      }
+    },
+    syncTimers: function (ctx) {
+      var sh = ctx.S.sheet;
+      if (!(sh && sh.id === 'share' && sh.busy === 'instagram-api')) {
+        ctx.cancel('v12-ig-api');
+      }
+    }
+  });
+
+  W.V12_UX = {
+    version: '12.0',
+    activitiesPanes: ACT_PANES,
+    discoverPanes: DISC_PANES,
+    meInfoSection: meInfoSection,
+    shareSheet: shareSheet
+  };
+})();

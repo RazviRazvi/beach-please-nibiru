@@ -1,0 +1,33 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-11T18:10:00Z" },
+  "title": "BANDA onboarding mockups",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "A1 · Splash", "is_interactive": true },
+    "A2-Pocket.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "A2 · The festival in your pocket", "is_interactive": true },
+    "A3-Wristband.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "A3 · Tap your wristband", "is_interactive": true },
+    "A4-Vibe.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "A4 · Pick your vibe", "is_interactive": true },
+    "A5-Story.dc.html": { "x": 1880, "y": 0, "w": 390, "h": 844, "title": "A5 · Your night, as a story", "is_interactive": true },
+    "A6-Welcome.dc.html": { "x": 2350, "y": 0, "w": 390, "h": 844, "title": "A6 · You're in", "is_interactive": true },
+    "B1-Meet.dc.html": { "x": 0, "y": 1264, "w": 390, "h": 844, "title": "B1 · Meet your people", "is_interactive": true },
+    "B2-Hidden.dc.html": { "x": 470, "y": 1264, "w": 390, "h": 844, "title": "B2 · Hidden until you say so", "is_interactive": true },
+    "B3-Swipe.dc.html": { "x": 940, "y": 1264, "w": 390, "h": 844, "title": "B3 · Swipe or match crews", "is_interactive": true },
+    "B4-Sets.dc.html": { "x": 1410, "y": 1264, "w": 390, "h": 844, "title": "B4 · Matched by your sets", "is_interactive": true },
+    "B4b-Quiz.dc.html": { "x": 1880, "y": 1264, "w": 390, "h": 844, "title": "B4b · Personality questions", "is_interactive": true },
+    "B4c-Profile.dc.html": { "x": 2350, "y": 1264, "w": 390, "h": 844, "title": "B4c · Your festival personality", "is_interactive": true },
+    "B5-IRL.dc.html": { "x": 2820, "y": 1264, "w": 390, "h": 844, "title": "B5 · Meet IRL, safely", "is_interactive": true },
+    "B6-Consent.dc.html": { "x": 3290, "y": 1264, "w": 390, "h": 844, "title": "B6 · Turn on Discover", "is_interactive": true }
+  },
+  "order": [
+    "Main.dc.html", "A2-Pocket.dc.html", "A3-Wristband.dc.html", "A4-Vibe.dc.html", "A5-Story.dc.html", "A6-Welcome.dc.html",
+    "B1-Meet.dc.html", "B2-Hidden.dc.html", "B3-Swipe.dc.html", "B4-Sets.dc.html", "B4b-Quiz.dc.html", "B4c-Profile.dc.html", "B5-IRL.dc.html", "B6-Consent.dc.html"
+  ],
+  "notes": {
+    "titleA": { "x": 0, "y": -300, "text": "Onboarding 1 · First launch", "kind": "title1", "maxW": 2740 },
+    "titleB": { "x": 0, "y": 964, "text": "Onboarding 2 · Discover › Meet new people", "kind": "title1", "maxW": 3680 },
+    "credits": { "x": 2820, "y": 0, "w": 300, "size": "s", "fill": "gray", "text": "Background videos: Mixkit (mixkit.co), Mixkit Free licence, cut to 9:16 and compressed. Clips: EDM festival stage, festival audience, lasers, DJ with LED screens, fireworks over the beach, friends dancing, club crowd, friends by a campfire, sunrise over the sea.\n\nPress Play on any screen: the green buttons move to the next screen." }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover · Matched by your sets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050505}
+a{color:#F4F7F2}a:hover{color:#ffffff}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.14)}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lit{0%,20%{background:rgba(255,255,255,.07);color:#F4F7F2;border-color:rgba(255,255,255,.12)}35%,85%{background:#00FF00;color:#041004;border-color:#00FF00}100%{background:rgba(255,255,255,.07);color:#F4F7F2;border-color:rgba(255,255,255,.12)}}
+@keyframes link{0%,22%{transform:scaleX(0)}36%,84%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes count{0%,30%{opacity:0;transform:scale(.6)}40%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #050505; color: #F4F7F2; font-family: Figtree, system-ui, sans-serif">
+  <video ref="{{vid}}" src="/_blob/6f203b819156252fee9c3f9f8326b731" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 10s ease-in-out infinite alternate"></video>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,.7) 0%, rgba(5,5,5,.75) 40%, rgba(5,5,5,.94) 60%, #050505 72%)"></div>
+
+  <div style="position: absolute; top: 58px; left: 20px; right: 20px; display: flex; align-items: center; gap: 6px">
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: #00FF00"></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); overflow: hidden"><span style="display: block; height: 100%; background: #00FF00; transform-origin: left; animation: fill 5s linear infinite"></span></span>
+    <span style="flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22)"></span>
+    <a href="A6-Welcome.dc.html" aria-label="Close" style="margin-left: 8px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(5,5,5,.5); text-decoration: none">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </a>
+  </div>
+
+  <div style="position: absolute; top: 116px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; font-size: 12px; font-weight: 800; letter-spacing: .12em; color: rgba(244,247,242,.7)">
+      <span>YOUR LINEUP</span><span>IOANA'S LINEUP</span>
+    </div>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; position: relative">
+        <span style="height: 40px; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); font-size: 13px; line-height: 16px; font-weight: 700; animation: {{r.anim}}"><span>{{r.a}}</span><span style="font-weight: 500; opacity: .75">{{r.at}}</span></span>
+        <span style="height: 40px; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.07); font-size: 13px; line-height: 16px; font-weight: 700; animation: {{r.anim}}"><span>{{r.b}}</span><span style="font-weight: 500; opacity: .75">{{r.bt}}</span></span>
+        <span aria-hidden="true" style="position: absolute; left: calc(50% - 14px); top: 19px; width: 28px; height: 3px; background: {{r.line}}; transform-origin: left; animation: link 5s ease-in-out {{r.delay}} infinite"></span>
+      </div>
+    </sc-for>
+  </div>
+  <span style="position: absolute; right: 22px; top: 436px; display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: #F4F7F2; color: #050505; font-size: 15px; font-weight: 800; animation: count 5s ease-out infinite">3 sets in common</span>
+
+  <div style="position: absolute; left: 24px; right: 24px; bottom: 54px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 46px; line-height: 48px; text-transform: uppercase; animation: fade .7s .15s both">Matched by<br><span style="color: #00FF00">the music</span></h1>
+    <p style="margin: 0; font-size: 16px; line-height: 23px; color: rgba(244,247,242,.78)">We line up your saved sets with theirs. Same stage, same time, so meeting up is the easy part.</p>
+    <p style="margin: 0; font-size: 13px; line-height: 18px; color: rgba(244,247,242,.6)">Others see your first name, age, one photo and the sets you both saved. Nothing else.</p>
+    <a href="B4b-Quiz.dc.html" style="display: flex; align-items: center; justify-content: center; height: 58px; margin-top: 4px; border-radius: 999px; background: #00FF00; color: #041004; font-size: 17px; font-weight: 800; text-decoration: none; animation: fade .7s .4s both">Next</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [
+      ['Ihateroza', '18:55 · Essence', 'Killa Fonic', '19:40 · Arena', false],
+      ['Apollored1', '18:40 · Main', 'Apollored1', '18:40 · Main', true],
+      ['DJ Oldskull', '21:00 · Essence', 'Puya', '21:30 · Arena', false],
+      ['Nemzzz', '23:20 · Main', 'Nemzzz', '23:20 · Main', true],
+      ['Șatra B.E.N.Z.', '01:00 · Essence', 'Șatra B.E.N.Z.', '01:00 · Essence', true],
+      ['INNA', '02:00 · Main', 'Mentol', '02:30 · Arena', false],
+    ];
+    let k = 0;
+    const rows = data.map((d) => {
+      const shared = d[4]; const delay = shared ? (k++ * 0.35).toFixed(2) + 's' : '0s';
+      return { a: d[0], at: d[1], b: d[2], bt: d[3], delay, line: shared ? '#00FF00' : 'transparent', anim: shared ? 'lit 5s ease-in-out ' + delay + ' infinite' : 'none' };
+    });
+    return {
+      rows,
+      vid: (el) => { if (!el) return; el.muted = true; el.loop = true; el.playsInline = true; const p = el.play(); if (p && p.catch) p.catch(() => {}); },
+    };
+  }
+}
+</script>
+</body>
+</html>

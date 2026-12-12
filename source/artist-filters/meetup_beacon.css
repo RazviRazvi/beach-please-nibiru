@@ -1,0 +1,35 @@
+
+/* assets/v11 · the meetup beacon */
+.banda-app .mlight { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--l1); box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--l1); margin: 4px; }
+.banda-app .mlight--two { background: linear-gradient(90deg, var(--l1) 50%, var(--l2) 50%); box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--hairline); }
+.banda-app .meetlight { flex: 1 1 100%; display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.banda-app .meetlight span { min-width: 0; display: flex; flex-direction: column; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.banda-app .meetlight b { font-size: 15px; line-height: 20px; font-weight: 700; color: var(--text); }
+.banda-app .meetacts { flex: 1 1 100%; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+.banda-app .meetup .meetacts .btn { min-height: 46px; padding: 0 14px; white-space: nowrap; }
+.banda-app .meetup:has(.meetacts) { width: 100%; max-width: 318px; }
+.banda-app .beacon { --beat: 1400ms; position: absolute; inset: 0; z-index: 88; overflow: hidden; background: #000; color: var(--ink); user-select: none; -webkit-user-select: none; animation: beacon-in .25s ease-out both; }
+.banda-app .beacon__light { position: absolute; inset: 0; background: var(--l1); animation: beacon-breathe var(--beat) ease-in-out var(--at, 0ms) infinite; }
+.banda-app .beacon--two .beacon__light { background: var(--l1); animation: beacon-swap calc(var(--beat) * 2) linear var(--at, 0ms) infinite; }
+.banda-app .beacon.is-still .beacon__light { animation: none; }
+.banda-app .beacon--two.is-still .beacon__light { background: linear-gradient(180deg, var(--l1) 50%, var(--l2) 50%); }
+.banda-app .beacon__ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--status-h, 0px) + 18px) 22px max(26px, env(safe-area-inset-bottom)); transition: opacity .45s ease; }
+.banda-app .beacon--two .beacon__mid, .banda-app .beacon--two .beacon__foot { margin: 0 -8px; padding: 18px; border-radius: 22px; background: #050505; color: #fff; }      /* two colors, light or dark: the words get their own ground */
+.banda-app .beacon--two .beacon__who { padding: 10px 16px; border-radius: 16px; background: #050505; color: #fff; }
+.banda-app .beacon--two .beacon__met { background: #fff; color: #050505; }
+.banda-app .beacon.is-bare .beacon__ui { opacity: 0; }
+.banda-app .beacon__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.banda-app .beacon__who { margin: 0; min-width: 0; font-size: 17px; line-height: 22px; font-weight: 700; }
+.banda-app .beacon__x { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .86); color: #fff; }
+.banda-app .beacon__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 84px; line-height: .94; letter-spacing: 0; text-transform: uppercase; overflow-wrap: anywhere; }
+.banda-app[data-festival="nb"] .beacon__name { font-size: 54px; line-height: 1; }
+.banda-app .beacon--two .beacon__name { font-size: 60px; } .banda-app[data-festival="nb"] .beacon--two .beacon__name { font-size: 40px; }
+.banda-app .beacon__how { margin: 14px 0 0; max-width: 300px; font-size: 20px; line-height: 27px; font-weight: 700; }
+.banda-app .beacon__where { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 16px; line-height: 22px; font-weight: 700; }
+.banda-app .beacon__where .icon { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.banda-app .beacon__tip { margin: 8px 0 16px; font-size: 14px; line-height: 19px; font-weight: 600; }
+.banda-app .beacon__met { width: 100%; min-height: 56px; border-radius: 999px; background: #050505; color: #fff; font-size: 17px; font-weight: 700; text-align: center; text-shadow: none; }
+.banda-app .beacon button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes beacon-in { from { opacity: 0; } }
+@keyframes beacon-breathe { 0%, 70%, 100% { opacity: 1; } 85% { opacity: .35; } }      /* bright most of the time, so the color reads true; one short dip */
+@keyframes beacon-swap { 0%, 44% { background: var(--l1); } 50%, 94% { background: var(--l2); } 100% { background: var(--l1); } }

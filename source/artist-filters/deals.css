@@ -1,0 +1,762 @@
+/* assets/deals.css — BANDA V12 · Partner Deals Tab, Brand Storefront Sheet, Me Info Section & Story IG Post Mode Chooser.
+   100% theme-aware via .banda-app design tokens (--accent, --accent-ink, --accent-text, --accent-soft, --surface-1/2/3, --card-edge, --hairline, --text, --text-muted).
+   Works cleanly across Dark & Light themes for both Beach, Please! (neon green) and NIBIRU (neon pink). */
+
+/* ───────────── 4-tab Activities segment sizing for "Battle Pass · Story · Games · Deals" ───────────── */
+.banda-app .seg--4 .seg__opt {
+  font-size: 13px;
+  padding: 0 4px;
+}
+
+/* ───────────── Partner Deals Tab (Activities › Deals) ───────────── */
+.banda-app .deals {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banda-app .deals-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--r-card, 18px);
+  background: var(--bg-card, var(--surface-1));
+  box-shadow: var(--card-highlight), inset 0 0 0 1px var(--border, var(--card-edge)), var(--shadow-card);
+}
+
+.banda-app .deals-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.banda-app .deals-hero__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.banda-app .deals-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.banda-app .deals-hero__kicker .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.banda-app .deals-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: var(--display-track, 0.012em);
+  color: var(--text);
+}
+
+.banda-app .deals-hero__xp {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deals-hero__xp b {
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.banda-app .deals-hero__xp:active {
+  transform: scale(0.97);
+}
+
+.banda-app .deals-hero__bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.banda-app .deals-hero__bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--progress-fill, var(--accent));
+  box-shadow: var(--glow-progress);
+  transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.banda-app .deals-hero__meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deals-hero__meta b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* category filter pills */
+.banda-app .deals-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--margin, 16px));
+  padding: 2px var(--margin, 16px);
+}
+
+.banda-app .deals-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.banda-app .deals-cats .chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 2-column partner brand grid */
+.banda-app .deals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.banda-app .deal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card, 18px);
+  overflow: hidden;
+  background: var(--bg-card, var(--surface-1));
+  box-shadow: var(--card-highlight), inset 0 0 0 1px var(--border, var(--card-edge)), var(--shadow-card);
+  color: var(--text);
+  text-align: left;
+  transition: transform var(--t-press, 120ms ease-out), box-shadow var(--t-state, 200ms ease);
+}
+
+.banda-app .deal-card:active {
+  transform: scale(0.975);
+}
+
+.banda-app .deal-card.has-claimed {
+  box-shadow: var(--card-highlight), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent), var(--shadow-card);
+}
+
+/* logo area with XP badge pinned top-right */
+.banda-app .deal-card__logo-wrap {
+  position: relative;
+  width: 100%;
+  height: 98px;
+  padding: 26px 10px 12px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.banda-app .deal-card__xp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 46%, transparent), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.banda-app[data-theme="light"] .deal-card__xp {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 0 0 1px var(--accent-edge);
+}
+
+.banda-app .deal-card__got {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: var(--r-pill, 999px);
+  background: rgba(0, 0, 0, 0.62);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+}
+
+.banda-app .deal-card__got .icon {
+  width: 11px;
+  height: 11px;
+  color: var(--accent);
+}
+
+.banda-app .deal-card__logo {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banda-app .deal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 152px;
+  max-height: 52px;
+}
+
+/* exclusive deal directly under the logo */
+.banda-app .deal-card__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px 12px;
+}
+
+.banda-app .deal-card__deal {
+  font-size: 17px;
+  line-height: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-card__sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted, var(--text-muted));
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.banda-app .deal-card__foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--hairline);
+}
+
+.banda-app .deal-card__name {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.banda-app .deal-card__more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.banda-app .deal-card__more .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* ───────────── Brand Products Storefront Sheet (V.sheets.dealBrand) ───────────── */
+.banda-app .sheet--dealBrand {
+  max-height: 90%;
+  padding-top: 24px;
+}
+
+.banda-app .deal-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banda-app .deal-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.banda-app .deal-sheet__logo {
+  flex: none;
+  width: 84px;
+  height: 62px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.banda-app .deal-sheet__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banda-app .deal-sheet__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.banda-app .deal-sheet__offer {
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 800;
+}
+
+.banda-app .deal-sheet__xp {
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-sheet__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__spot {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-sheet__spot .icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.banda-app .deal-sheet__close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__bp {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+}
+
+.banda-app .deal-sheet__bprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+
+.banda-app .deal-sheet__bprow > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.banda-app .deal-sheet__bprow .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-sheet__bpxp {
+  font-weight: 700;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-sheet__bpbar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.banda-app .deal-sheet__bpbar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--progress-fill, var(--accent));
+  transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* product cards inside brand sheet */
+.banda-app .deal-prods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.banda-app .deal-prod {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+}
+
+.banda-app .deal-prod.is-claimed {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.banda-app .deal-prod__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.banda-app .deal-prod__name {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .deal-prod__badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 800;
+}
+
+.banda-app .deal-prod__desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-prod__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.banda-app .deal-prod__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.banda-app .deal-prod__orig {
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-prod__price {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.banda-app .deal-prod__cta {
+  flex: none;
+  min-height: 38px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+  border-radius: 12px;
+}
+
+.banda-app .deal-prod__done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.banda-app .deal-prod__done .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* unlocked voucher code box */
+.banda-app .deal-voucher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-card, var(--surface-1));
+  border: 1px dashed color-mix(in srgb, var(--accent-text) 65%, transparent);
+}
+
+.banda-app .deal-voucher__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.banda-app .deal-voucher__label {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .deal-voucher__code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.banda-app .deal-voucher__btn {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.banda-app .deal-voucher__btn:active {
+  opacity: 0.8;
+}
+
+/* ───────────── Profile (Me) › Festival Info & Guide section ───────────── */
+.banda-app .me-info-group {
+  padding: 10px 16px 4px;
+  font-size: 11.5px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.banda-app .me-info-group + .row::before {
+  display: none;
+}
+
+.banda-app .me-info-group:not(:first-child) {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ───────────── Story Share Sheet › Instagram Direct-App vs API Post Mode Chooser ───────────── */
+.banda-app .ig-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.banda-app .ig-chooser__head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .ig-chooser__head .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-text);
+}
+
+.banda-app .ig-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banda-app .ig-mode {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border, var(--card-edge));
+  color: var(--text);
+  text-align: left;
+  transition: box-shadow var(--t-state, 200ms ease), background-color var(--t-state, 200ms ease);
+}
+
+.banda-app .ig-mode.is-on {
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-2));
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+}
+
+.banda-app .ig-mode__radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--text-faint);
+  display: grid;
+  place-items: center;
+  color: var(--accent-ink);
+}
+
+.banda-app .ig-mode.is-on .ig-mode__radio {
+  border-color: var(--accent-text);
+  background: var(--accent);
+}
+
+.banda-app .ig-mode__radio .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+.banda-app .ig-mode__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banda-app .ig-mode__title {
+  font-size: 14.5px;
+  line-height: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.banda-app .ig-mode__badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: var(--r-pill, 999px);
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+}
+
+.banda-app .ig-mode__badge--rec {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.banda-app .ig-mode__badge--api {
+  background: var(--surface-3);
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .ig-mode__desc {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--muted, var(--text-muted));
+}
+
+.banda-app .ig-chooser__divider {
+  margin: 6px 0 -2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-faint);
+}

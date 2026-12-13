@@ -290,7 +290,7 @@
       '<section class="scan-card" id="scan-card">' +
         '<h2 class="scan-card__title">' + esc(G.scan.title) + '</h2>' +
         '<button type="button" class="btn btn--primary btn--block scanbtn" id="scan-btn" data-act="scan">' + icon('scan') + '<span>Scan wristband to unlock festival mode</span></button>' +
-        '<button type="button" class="btn btn--quiet btn--block" id="code-btn" data-act="scan-code"><span>Enter the code instead</span></button>' +
+        '<button type="button" class="btn btn--secondary btn--block" id="home-buy-tickets" data-act="open-tickets" data-value="pass">' + icon('ticket') + '<span>Buy tickets</span></button>' +
       '</section>' +
       (strip.length ? '<section class="section lstrip" id="hl-strip" data-count="' + strip.length + '"><div class="section__head"><h2 class="section__title">Headliners</h2><span class="section__aside">' + esc(F.dates) + '</span></div>' +
         '<div class="lstrip__grid">' + strip.map(function (s) { return stripCard(S, s); }).join('') + '</div></section>' : '') +

@@ -593,7 +593,7 @@
     replaceState(L.initialState({ festival: S.festival, theme: S.theme, gender: S.gender, age: S.age, mode: 'in' }));
     S.orders = orders;
     if (best && best.rank > L.tierById(S.tier).rank) S.tier = best.id;
-    if (L.isMinor(S)) entryToast(); else S.sheet = { id: 'interests', first: true };      /* an Under 18 band goes straight in (My interests stays in Me) */
+    entryToast();      /* an Under 18 band goes straight in (My interests stays in Me) */
     mapSync(false); storySync();
   }
 

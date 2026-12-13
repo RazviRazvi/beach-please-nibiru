@@ -58,6 +58,11 @@ rep("3% of each top-up, online or on site", "3% of each top-up at on-site booths
 rep("The festival is cashless: top up your wristband online or on site and tap it to pay. What you do not spend can be refunded.", "The festival is cashless: top up your wristband or exchange your Battle Pass reward balance in person at any on-site Top-Up Booth, then tap it to pay. What you do not spend can be refunded.")
 rep("The festival is cashless. Top up your wristband online or at the Top-Up Points, then tap it at any stand.", "The festival is cashless. Wristbands are topped up in person at on-site Top-Up Booths — exchange your Battle Pass reward balance or load credit at any booth, then tap to pay.")
 
+# Guest entry hygiene: remove "Enter the code instead" everywhere & skip post-scan interests popup
+rep("btn({ label: G.scan.codeCta, act: 'scan-code', variant: 'quiet', block: true, elId: 'code-btn' }) +", "btn({ label: 'Buy tickets', act: 'open-tickets', value: 'pass', variant: 'secondary', block: true, icon: 'ticket', elId: 'home-buy-tickets' }) +")
+rep("'<button type=\"button\" class=\"btn btn--quiet btn--block\" id=\"code-btn\" data-act=\"scan-code\"><span>Enter the code instead</span></button>' +", "'<button type=\"button\" class=\"btn btn--secondary btn--block\" id=\"home-buy-tickets\" data-act=\"open-tickets\" data-value=\"pass\">' + icon('ticket') + '<span>Buy tickets</span></button>' +")
+rep("if (L.isMinor(S)) entryToast(); else S.sheet = { id: 'interests', first: true };", "entryToast();")
+
 # 3a · NIBIRU's 74-day season: the day slider, month names where a day stands alone, and a line for evenings with no concert listed
 rep("  function dayPills(S) {\n", "  function dayPills(S) {\n    if (window.V11_SEASON && window.V11_SEASON.long()) return window.V11_SEASON.strip(S, window.V6_VIEWS.h);\n", 2)
 rep("esc((d ? d.dow + ' ' + d.num : '') + ' · ')", "esc((d ? d.dow + ' ' + d.num + (d.mon ? ' ' + d.mon : '') : '') + ' · ')")

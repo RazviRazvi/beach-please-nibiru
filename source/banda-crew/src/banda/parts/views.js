@@ -189,7 +189,7 @@
       '<section class="scan-card card" id="scan-card">' +
         '<h2 class="scan-card__title">' + esc(G.scan.title) + '</h2><p class="scan-card__line">' + esc(G.scan.line) + '</p>' +
         btn({ label: G.scan.cta, act: 'scan', variant: 'primary', block: true, icon: 'scan', elId: 'scan-btn' }) +
-        btn({ label: G.scan.codeCta, act: 'scan-code', variant: 'quiet', block: true, elId: 'code-btn' }) +
+        btn({ label: 'Buy tickets', act: 'open-tickets', value: 'pass', variant: 'secondary', block: true, icon: 'ticket', elId: 'home-buy-tickets' }) +
       '</section>' +
       section(G.planTitle, list(G.plan.map(function (r) { return row({ act: r.act, value: r.value, icon: r.icon, title: r.title, sub: r.sub, chevron: true }); }).join('')), 'home-plan') +
       section(G.infoTitle, list(G.info.map(function (id) { var p = L.byId(D.pages, id); return row({ act: 'open-page', value: p.id, icon: p.icon, title: p.title, chevron: true }); }).join('')), 'home-info') +

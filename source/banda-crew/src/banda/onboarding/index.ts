@@ -457,7 +457,7 @@ function onClick(e: MouseEvent) {
   switch (a) {
     case 'go': go(v as Step); break
     case 'skip': {
-      if (s?.mode !== 'in') { close(); break }                       // browse as a guest
+      if (s?.mode !== 'in') { close(); B.go('lineup'); break }        // browse Lineup/Map/Tickets as a guest; tapping Home returns to Tap your wristband
       if (s.sheet?.id === 'interests') B.act('interests-done')
       close(); B.go('lineup'); break
     }
@@ -524,6 +524,8 @@ function watch() {
   lastFest = s.festival
   // A · a fresh guest state (first start, Reset, sign-out): straight to Tap your wristband
   if (replaced && s.mode === 'guest' && (!prev || prev.mode === 'in' || st.flow !== 'A')) { open('A', 'a3'); lastKey = key; return }
+  // A · guest tapped Home (e.g. changed their mind after Buy tickets): return directly to Tap your wristband instead of the old guest screen
+  if (s.mode === 'guest' && key === 'home' && lastKey && lastKey !== 'home' && st.flow !== 'A') { open('A', 'a3'); lastKey = key; return }
   // the other festival's app opened: a guest lands straight on that app's wristband scan; an open layer takes that festival's copy
   if (festChanged) {
     if (s.mode === 'guest' && !st.scanning) { open('A', 'a3'); lastKey = key; return }

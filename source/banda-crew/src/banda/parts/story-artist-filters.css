@@ -1132,6 +1132,197 @@
   line-height: 17px;
   color: var(--text-muted);
 }
+
+/* ───────────── Top-of-page Admin Panel Button (.stagebar & mobile .mobile-adminbar) ───────────── */
+.banda-app .stagebar__admin {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px 0 11px;
+  margin-left: 4px;
+  border-radius: var(--r-pill, 999px);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(135deg, #3DFF6E 0%, #0CE852 100%);
+  color: #041307;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 0 0 1px rgba(61, 255, 110, 0.48),
+    0 2px 14px rgba(61, 255, 110, 0.32);
+  transition:
+    transform var(--t-press, 120ms ease-out),
+    box-shadow var(--t-state, 200ms ease),
+    filter var(--t-press, 120ms ease-out);
+}
+.banda-app .stagebar__admin .icon {
+  width: 15px;
+  height: 15px;
+  color: currentColor;
+  stroke-width: 2.2;
+}
+.banda-app .stagebar__admin-ext {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 800;
+  transform: translateY(-0.5px);
+  transition: transform var(--t-press, 120ms ease-out);
+}
+.banda-app .stagebar__admin:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px rgba(61, 255, 110, 0.74),
+    0 4px 22px rgba(61, 255, 110, 0.52);
+}
+.banda-app[data-motion="full"] .stagebar__admin:hover {
+  transform: translateY(-1px);
+}
+.banda-app[data-motion="full"] .stagebar__admin:hover .stagebar__admin-ext {
+  transform: translate(1.5px, -1.5px);
+}
+.banda-app .stagebar__admin:active {
+  transform: translateY(0) scale(0.975);
+  filter: brightness(0.96);
+}
+.banda-app .stagebar__admin:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Light theme · Beach, Please! */
+.banda-app[data-theme="light"] .stagebar__admin {
+  background: linear-gradient(135deg, #3DFF6E 0%, #1CE858 100%);
+  color: #041307;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 0 0 1px #06720F,
+    0 3px 12px rgba(6, 114, 15, 0.24);
+}
+.banda-app[data-theme="light"] .stagebar__admin:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px #06720F,
+    0 5px 18px rgba(6, 114, 15, 0.36);
+}
+
+/* NIBIRU theme · neon pink (#FF8FC8) */
+.banda-app[data-festival="nb"] .stagebar__admin {
+  background: linear-gradient(135deg, #FF8FC8 0%, #FF68B4 100%);
+  color: #1A0412;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 0 0 1px rgba(255, 143, 200, 0.54),
+    0 2px 14px rgba(255, 143, 200, 0.36);
+}
+.banda-app[data-festival="nb"] .stagebar__admin:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 0 1px rgba(255, 143, 200, 0.78),
+    0 4px 22px rgba(255, 143, 200, 0.56);
+}
+.banda-app[data-theme="light"][data-festival="nb"] .stagebar__admin {
+  background: linear-gradient(135deg, #FF8FC8 0%, #FF70BA 100%);
+  color: #1A0412;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 0 0 1px #BE185D,
+    0 3px 12px rgba(190, 24, 93, 0.24);
+}
+.banda-app[data-theme="light"][data-festival="nb"] .stagebar__admin:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px #BE185D,
+    0 5px 18px rgba(190, 24, 93, 0.36);
+}
+
+@media (max-width: 1280px) {
+  .banda-app .stagebar {
+    column-gap: 10px;
+  }
+}
+@media (max-width: 1180px) {
+  .banda-app .stagebar__admin {
+    margin-left: 0;
+    padding: 0 11px 0 9px;
+  }
+}
+
+/* Mobile / narrow device mode (.banda-device) top quick bar — hidden on desktop & native iOS */
+.banda-app .mobile-adminbar {
+  display: none;
+  flex: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--hairline);
+  z-index: 40;
+}
+.banda-app .mobile-adminbar__fests {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  min-width: 0;
+}
+.banda-app .mobile-adminbar__fest {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill, 999px);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color var(--t-press, 120ms ease-out), color var(--t-press, 120ms ease-out);
+}
+.banda-app .mobile-adminbar__fest.is-on {
+  background: var(--surface-inverse);
+  color: var(--ink-inverse);
+}
+.banda-app .stagebar__admin--sm {
+  height: 30px;
+  margin-left: 0;
+  padding: 0 11px 0 9px;
+  font-size: 12.5px;
+  line-height: 16px;
+}
+.banda-app .stagebar__admin--sm .icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 360px) {
+  .banda-app .mobile-adminbar {
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 6px;
+  }
+  .banda-app .mobile-adminbar__fest {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .banda-app .stagebar__admin--sm {
+    padding: 0 9px 0 8px;
+    font-size: 12px;
+  }
+}
 /* assets/v11 · Chat Top-Left Profile + Red `!` Report Button + Guardian AI Chat Safety Agent
    Works across all 4 themes: Beach, Please! (dark & light) and NIBIRU (dark & light), plus data-motion="reduced". */
 

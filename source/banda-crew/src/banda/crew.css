@@ -66,6 +66,10 @@ html.banda-device .banda-app .phone {
 html.banda-device .banda-app .phone__screen { border-radius: 0; }
 html.banda-device .banda-app .statusbar { padding: 0; }
 html.banda-device .banda-app .statusbar > * { visibility: hidden; }
+/* Mobile web (non-native): show the slim top festival/admin bar above the phone so it never covers in-app headers */
+html.banda-device:not(.native) .banda-app { --status-h: 6px; }
+html.banda-device:not(.native) .banda-app .mobile-adminbar { display: flex; }
+html.banda-device:not(.native) .banda-app .phone-wrap { flex: 1 1 0; min-height: 0; width: 100%; height: auto; }
 
 /* a chat's meeting point on the map, in the meetup's own light */
 .meetpin {

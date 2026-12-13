@@ -41,9 +41,16 @@ function serve(port, handler) {
     s.listen(port, "127.0.0.1", ok);
   });
 }
+const appSite = files(path.join(here, "app"), "banda.html");
 const site = files(path.join(here, "admin", "site"), "index.html");
-await serve(5190, files(path.join(here, "app"), "banda.html"));
-await serve(5180, (req, res) => { let i = 0; const next = () => (i < middlewares.length ? middlewares[i++](req, res, next) : site(req, res)); next(); });
+const admin = (req, res) => { let i = 0; const next = () => (i < middlewares.length ? middlewares[i++](req, res, next) : site(req, res)); next(); };
+await serve(5190, (req, res) => {
+  const urlPath = (req.url ?? "/").split("?")[0];
+  if (urlPath === "/admin" || urlPath === "/admin/") { req.url = "/index.html"; return site(req, res); }
+  if (urlPath.startsWith("/live/") || urlPath.startsWith("/assets/") || urlPath.startsWith("/cv/") || urlPath.startsWith("/fonts/") || urlPath === "/brand/bp-logo.webp") return admin(req, res);
+  return appSite(req, res);
+});
+await serve(5180, admin);
 
 const links = [["Beach, Please! app", "http://localhost:5190/"], ["NIBIRU app", "http://localhost:5190/?app=nibiru"], ["Beach, Please! admin panel", "http://localhost:5180/#/bp/vision"], ["NIBIRU admin panel", "http://localhost:5180/#/nb/vision"]];
 console.log("\nBeach, Please! and NIBIRU are running. Keep this window open.\n\n" + links.map(([n, u]) => `  ${n.padEnd(28)}${u}`).join("\n") + "\n\nTo stop it, press Ctrl+C or close this window.\n");

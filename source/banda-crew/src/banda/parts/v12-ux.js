@@ -5,6 +5,9 @@
    4. Night Story Share sheet: adds a prominent 2-option Instagram Post Mode chooser:
       - Post directly in Instagram App (Recommended · Full Organic Reach — navigator.share / instagram://story-camera + fallback toast)
       - Auto-post via Instagram API (1-Tap API · Limited Reach — instant simulated API post + toast)
+   5. Top-of-page Admin Panel launcher button: prominent neon button in desktop .stagebar (#open-admin-btn) and sleek top bar in
+      narrow/mobile .banda-device mode (#mobile-adminbar / #open-admin-btn-mobile) with smart URL resolution (?admin= override,
+      local/LAN :5190 -> :5180, file: -> localhost:5180, single-host fallback -> /admin/) and live bp/nb festival route sync.
    Exposes window.V12_UX and registers V10_EXT id "v12-ux". */
 (function () {
   'use strict';
@@ -259,6 +262,108 @@
   }
 
   /* =====================================================================================================
+     5. TOP-OF-PAGE ADMIN PANEL BUTTON (Desktop .stagebar + Mobile .banda-device .mobile-adminbar)
+     ===================================================================================================== */
+  function resolveAdminUrl(fest) {
+    var f = fest === 'nb' ? 'nb' : 'bp';
+    var route = '/#/' + f + '/vision';
+    try {
+      var params = typeof W.URLSearchParams === 'function' ? new W.URLSearchParams(W.location.search || '') : null;
+      var raw = params ? (params.get('admin') || '').trim() : '';
+      if (raw && (/^javascript:/i.test(raw) || /^data:/i.test(raw))) raw = '';
+      if (raw) {
+        if (!/^(https?:\/\/|\/)/i.test(raw)) {
+          raw = (/^(localhost|127\.0\.0\.1|\[::1\]|(\d{1,3}\.){3}\d{1,3})(:\d+)?(\/|$)/i.test(raw) ? 'http://' : 'https://') + raw;
+        }
+        if (raw.indexOf('#') >= 0) {
+          return raw.replace(/(#\/)(bp|nb)(\/|$)/, '$1' + f + '$3');
+        }
+        return raw.replace(/\/+$/, '') + route;
+      }
+    } catch (e) { /* fall back to automatic detection */ }
+    var loc = W.location || {};
+    var proto = loc.protocol || '';
+    var host = loc.hostname || '';
+    var port = String(loc.port || '');
+    if (proto === 'file:') {
+      return 'http://localhost:5180' + route;
+    }
+    var isLocalOrLan = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1' ||
+      /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || /\.local$/i.test(host);
+    if (isLocalOrLan && port === '5190') {
+      return (proto === 'https:' ? 'https:' : 'http:') + '//' + host + ':5180' + route;
+    }
+    return '/admin' + route;
+  }
+
+  function adminButtonHtml(S, opts) {
+    var fest = S && S.festival === 'nb' ? 'nb' : 'bp';
+    var festName = fest === 'nb' ? 'NIBIRU' : 'Beach, Please!';
+    var url = resolveAdminUrl(fest);
+    var id = (opts && opts.id) || 'open-admin-btn';
+    var cls = 'stagebar__admin' + (opts && opts.compact ? ' stagebar__admin--sm' : '');
+    var label = (opts && opts.label) || 'Admin Panel';
+    var tip = 'Open ' + festName + ' Admin Panel in a new tab';
+    return '<a id="' + id + '" class="' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" data-festival="' + fest + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+      icon('shield', 'stagebar__admin-ic') +
+      '<span class="stagebar__admin-label">' + esc(label) + '</span>' +
+      '<span class="stagebar__admin-ext" aria-hidden="true">↗</span>' +
+    '</a>';
+  }
+
+  function mobileAdminBarHtml(S) {
+    var fest = S && S.festival === 'nb' ? 'nb' : 'bp';
+    return '<div class="mobile-adminbar" id="mobile-adminbar" data-festival="' + fest + '" aria-label="Festival & Admin quick bar">' +
+      '<div class="mobile-adminbar__fests" role="group" aria-label="Festival">' +
+        '<button type="button" class="mobile-adminbar__fest' + on(fest === 'bp') + '" data-act="set-festival" data-value="bp" aria-pressed="' + (fest === 'bp') + '">Beach, Please!</button>' +
+        '<button type="button" class="mobile-adminbar__fest' + on(fest === 'nb') + '" data-act="set-festival" data-value="nb" aria-pressed="' + (fest === 'nb') + '">NIBIRU</button>' +
+      '</div>' +
+      adminButtonHtml(S, { id: 'open-admin-btn-mobile', label: 'Admin', compact: true }) +
+    '</div>';
+  }
+
+  function syncAdminLinks(S) {
+    var fest = S && S.festival === 'nb' ? 'nb' : 'bp';
+    var festName = fest === 'nb' ? 'NIBIRU' : 'Beach, Please!';
+    var url = resolveAdminUrl(fest);
+    var tip = 'Open ' + festName + ' Admin Panel in a new tab';
+    var bar = doc.getElementById('mobile-adminbar');
+    if (bar) {
+      if (bar.getAttribute('data-festival') !== fest) bar.setAttribute('data-festival', fest);
+      var btns = bar.querySelectorAll('.mobile-adminbar__fest');
+      for (var i = 0; i < btns.length; i++) {
+        var isOn = btns[i].getAttribute('data-value') === fest;
+        btns[i].classList.toggle('is-on', isOn);
+        btns[i].setAttribute('aria-pressed', String(isOn));
+      }
+    }
+    ['open-admin-btn', 'open-admin-btn-mobile'].forEach(function (id) {
+      var el = doc.getElementById(id);
+      if (!el) return;
+      if (el.getAttribute('href') !== url) el.setAttribute('href', url);
+      if (el.getAttribute('data-festival') !== fest) el.setAttribute('data-festival', fest);
+      if (el.getAttribute('title') !== tip) el.setAttribute('title', tip);
+      if (el.getAttribute('aria-label') !== tip) el.setAttribute('aria-label', tip);
+    });
+  }
+
+  var baseStagebar = V.stagebar;
+  if (typeof baseStagebar === 'function') {
+    V.stagebar = function (S) {
+      return baseStagebar(S) + adminButtonHtml(S, { id: 'open-admin-btn', label: 'Admin Panel' });
+    };
+  }
+
+  var baseApp = V.app;
+  if (typeof baseApp === 'function') {
+    V.app = function (S) {
+      var html = baseApp(S);
+      var at = html.indexOf('<div class="phone-wrap"');
+      return at >= 0 ? html.slice(0, at) + mobileAdminBarHtml(S) + html.slice(at) : html;
+    };
+  }
+
+  /* =====================================================================================================
      V10_EXT REGISTRATION
      ===================================================================================================== */
   (W.V10_EXT = W.V10_EXT || { list: [] }).list.push({
@@ -267,6 +372,12 @@
       if (D.activities) D.activities.panes = ACT_PANES.slice();
       if (D.discover) D.discover.panes = DISC_PANES.slice();
       if (S.discover) S.discover.pane = 'crews';
+    },
+    afterPaint: function (ctx) {
+      syncAdminLinks(ctx.S);
+    },
+    onSetting: function (ctx, name) {
+      if (name === 'festival') syncAdminLinks(ctx.S);
     },
     actions: {
       'ig-mode': function (p, ctx) {
@@ -335,10 +446,11 @@
   });
 
   W.V12_UX = {
-    version: '12.0',
+    version: '12.1',
     activitiesPanes: ACT_PANES,
     discoverPanes: DISC_PANES,
     meInfoSection: meInfoSection,
-    shareSheet: shareSheet
+    shareSheet: shareSheet,
+    resolveAdminUrl: resolveAdminUrl
   };
 })();

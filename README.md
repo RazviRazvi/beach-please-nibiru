@@ -47,7 +47,7 @@ That immediately launches both the Mobile Apps and the Admin Panel (plus the liv
   - **Guardian AI Real-Time Safety Agent (EN + RO):** Automatically screens every message in real time. Flags borderline hostility inline (Level 1) and automatically **pauses & locks the thread** on escalation or critical threats/scams/harassment/underage risk (Level 2), rendering an Intervention Card and dispatching a live alert (`kind: "guardian"`) straight to the Admin Panel **Safety** Control Room.
   - **Clickable Chat Profile & Reporting:** Tapping the top-left profile in any chat opens the profile sheet (shared artists, verified wristband status, group members) with a **Report this chat** flow that dispatches live `chat_report` alerts to festival safety staff.
   - **Live Meetup Beacons:** Agreed meeting points pin onto the 3D map and sync unique beacon colors across devices via `admin/beacons.mjs`.
-- **Profile (`Me`):** Wristband QR, cashless wallet, **Festival Info & Guide** directly above **Preferences**, and theme/age-band toggles.
+- **Profile (`Me`):** Wristband QR, **Battle Pass reward balance** with on-site **Top-Up Booth finder** (physical wristbands are loaded/exchanged in person at festival booths, with no in-app top-up), **Festival Info & Guide** directly above **Preferences**, and theme/age-band toggles.
 
 ---
 

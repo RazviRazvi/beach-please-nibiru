@@ -52,6 +52,12 @@ rep("      btn({ label: C.signOut, act: 'sign-out'", credits + "      btn({ labe
 # Queue Radar: a top-up point showed the padlock of the lockers category
 rep("icon: c ? c.icon : 'pin', title: L.markerName(m, S.festival),", "icon: m.kind === 'topup' ? 'wallet' : c ? c.icon : 'pin', title: L.markerName(m, S.festival),")
 
+# Cashless copy: physical wristband top-up happens only at on-site booths (app shows Battle Pass reward balance)
+rep("The festival is cashless. Top up your wristband online or at the Top-Up Points, then tap it at any bar or stand.", "The festival is cashless. Wristbands are topped up in person at on-site Top-Up Booths — exchange your Battle Pass reward balance or load credit at any booth, then tap your wristband to pay.")
+rep("3% of each top-up, online or on site", "3% of each top-up at on-site booths")
+rep("The festival is cashless: top up your wristband online or on site and tap it to pay. What you do not spend can be refunded.", "The festival is cashless: top up your wristband or exchange your Battle Pass reward balance in person at any on-site Top-Up Booth, then tap it to pay. What you do not spend can be refunded.")
+rep("The festival is cashless. Top up your wristband online or at the Top-Up Points, then tap it at any stand.", "The festival is cashless. Wristbands are topped up in person at on-site Top-Up Booths — exchange your Battle Pass reward balance or load credit at any booth, then tap to pay.")
+
 # 3a · NIBIRU's 74-day season: the day slider, month names where a day stands alone, and a line for evenings with no concert listed
 rep("  function dayPills(S) {\n", "  function dayPills(S) {\n    if (window.V11_SEASON && window.V11_SEASON.long()) return window.V11_SEASON.strip(S, window.V6_VIEWS.h);\n", 2)
 rep("esc((d ? d.dow + ' ' + d.num : '') + ' · ')", "esc((d ? d.dow + ' ' + d.num + (d.mon ? ' ' + d.mon : '') : '') + ' · ')")

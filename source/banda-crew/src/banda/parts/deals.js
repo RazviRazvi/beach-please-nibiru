@@ -145,15 +145,15 @@
       cat: 'tech',
       xp: 250,
       deal: '+5% cashback',
-      sub: 'Instant BT Wristband Top-Up',
-      nbSub: 'Instant BT Card Top-Up',
-      spot: 'BT Pay Hub · Top-Up Zone',
+      sub: 'BT Top-Up Booth Perks & Fast-Lane',
+      nbSub: 'BT Card Point Perks & Cashback',
+      spot: 'BT Pay Hub · On-Site Top-Up Booth',
       nbSpot: 'BT Pay Point · NIBIRU Arena',
       bg: 'linear-gradient(135deg, #0A3D91 0%, #072257 100%)',
       products: [
-        { id: 'bt_top200', name: '200 lei Wristband Top-Up', desc: 'Instant top-up via BT Pay + 10 lei bonus credit', orig: '200 lei', price: '210 lei value', badge: '+5% back', xp: 250 },
-        { id: 'bt_top500', name: '500 lei Weekend Top-Up', desc: 'Full festival budget + 25 lei instant BT cashback', orig: '500 lei', price: '525 lei value', badge: '+5% back', xp: 250 },
-        { id: 'bt_fast', name: 'BT Pay Fast-Lane Voucher', desc: 'Priority wristband top-up lane & BT Recharge Lounge', orig: '60 lei', price: 'Free w/ BT', badge: 'BT Perk', xp: 250 },
+        { id: 'bt_top200', name: '200 lei Booth Top-Up Bonus', desc: 'Show voucher at any BT Top-Up Booth when loading 200 lei onto your wristband for +10 lei bonus', orig: '200 lei', price: '210 lei at booth', badge: '+5% back', xp: 250 },
+        { id: 'bt_top500', name: '500 lei Weekend Booth Bonus', desc: 'Load 500 lei in person at a BT Top-Up Booth & receive +25 lei extra credit on your band', orig: '500 lei', price: '525 lei at booth', badge: '+5% back', xp: 250 },
+        { id: 'bt_fast', name: 'BT Fast-Lane Booth Voucher', desc: 'Skip the line at physical wristband top-up booths & access the BT Recharge Lounge', orig: '60 lei', price: 'Free w/ BT', badge: 'BT Perk', xp: 250 },
         { id: 'bt_split', name: 'Crew Split Cashback Pack', desc: 'Split group orders in BT Pay and get 5% credited back', orig: '300 lei', price: '285 lei net', badge: '+5% back', xp: 250 }
       ]
     },

@@ -70,10 +70,48 @@
     return section('Festival Info & Guide', list(chunks.join(''), 'me-info-list'), 'me-info-section', aside);
   }
 
+  function walletBoothCard(S) {
+    var nb = S.festival === 'nb';
+    var label = nb ? 'Season Pass reward balance' : 'Battle Pass reward balance';
+    var note = nb
+      ? 'Earned from Season Pass rewards. Physical NIBIRU cards are not synced with your phone — visit a Card Point at NIBIRU Arena to exchange or load credit.'
+      : 'Earned from Battle Pass rewards. Wristbands are not synced with your phone — visit any Top-Up Booth on site to exchange or load credit onto your band.';
+    var boothTarget = 'topup_1';
+    return '<article class="wallet wallet--booth card" id="wallet">' +
+      '<div class="wallet__top">' +
+        '<div class="wallet__text">' +
+          '<p class="wallet__label">' + esc(label) + '</p>' +
+          '<p class="wallet__amount"><span id="balance">' + S.balance + '</span> lei</p>' +
+        '</div>' +
+        '<button type="button" class="btn btn--secondary wallet__boothbtn" id="topup-booth-btn" data-act="map-focus" data-value="' + boothTarget + '">' +
+          icon('pin') + '<span>' + (nb ? 'Card points' : 'Find booth') + '</span>' +
+        '</button>' +
+      '</div>' +
+      '<p class="wallet__boothnote">' + esc(note) + '</p>' +
+    '</article>';
+  }
+
+  /* Defensive fallback: if anything ever tries to render the old topup sheet, show on-site booth info only */
+  if (V.sheets) {
+    V.sheets.topup = function (S) {
+      var nb = S.festival === 'nb';
+      return '<h2 class="sheet__title">' + esc(nb ? 'On-site Card Points' : 'On-site Top-Up Booths') + '</h2>' +
+        '<p class="sheet__line">' + esc(nb
+          ? 'Your Season Pass reward balance (' + S.balance + ' lei) is kept in the app. Visit a Card Point at NIBIRU Arena to exchange it or top up your physical card.'
+          : 'Your Battle Pass reward balance (' + S.balance + ' lei) is kept in the app. Physical wristbands are not synced with your phone — visit a Top-Up Booth on site to exchange credit or top up your wristband.') + '</p>' +
+        '<div class="sheet__actions">' +
+          '<button type="button" class="btn btn--primary btn--block" data-act="map-focus" data-value="topup_1">' + icon('pin') + '<span>Show Top-Up Booth on map</span></button>' +
+          '<button type="button" class="btn btn--quiet btn--block" data-act="close-sheet">Close</button>' +
+        '</div>';
+    };
+  }
+
   var baseMe = V.pages.me;
   if (typeof baseMe === 'function') {
     V.pages.me = function (S) {
       var html = baseMe(S);
+      /* Replace in-app Top Up button card with Battle Pass reward balance + on-site booth finder */
+      html = html.replace(/<article class="wallet card" id="wallet">[\s\S]*?<\/article>/, walletBoothCard(S));
       var infoHtml = meInfoSection(S);
       if (!infoHtml) return html;
       var prefsListAt = html.indexOf('id="prefs"');
@@ -266,6 +304,18 @@
           ctx.S.sheet.igMode = 'direct';
         }
         return r;
+      },
+      'open-topup': function (p, ctx) {
+        ctx.closeSheet();
+        ctx.act('map-focus', { value: 'topup_1' });
+        ctx.toast(ctx.S.festival === 'nb'
+          ? 'Visit a Card Point on site to exchange or top up your physical card'
+          : 'Visit a Top-Up Booth on site to exchange credit or top up your wristband', false, 'pin');
+      },
+      'topup': function (p, ctx) {
+        ctx.closeSheet();
+        ctx.act('map-focus', { value: 'topup_1' });
+        ctx.toast('Wristbands are topped up at physical Top-Up Booths on site', false, 'pin');
       },
       'share': function (p, ctx, base) {
         if (p.value === 'instagram') {

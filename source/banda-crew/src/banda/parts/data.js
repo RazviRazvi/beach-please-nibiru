@@ -3809,7 +3809,7 @@ window.V6_DATA = {
    "blocks": [
     {
      "t": "lead",
-     "text": "The festival is cashless. Top up your wristband online or at the Top-Up Points, then tap it at any bar or stand."
+     "text": "The festival is cashless. Wristbands are topped up in person at on-site Top-Up Booths — exchange your Battle Pass reward balance or load credit at any booth, then tap your wristband to pay."
     },
     {
      "t": "facts",
@@ -3836,7 +3836,7 @@ window.V6_DATA = {
       },
       {
        "k": "Top-up fee",
-       "v": "3% of each top-up, online or on site"
+       "v": "3% of each top-up at on-site booths"
       }
      ]
     },
@@ -4044,7 +4044,7 @@ window.V6_DATA = {
       },
       {
        "q": "How does the top-up system work?",
-       "a": "The festival is cashless: top up your wristband online or on site and tap it to pay. What you do not spend can be refunded."
+       "a": "The festival is cashless: top up your wristband or exchange your Battle Pass reward balance in person at any on-site Top-Up Booth, then tap it to pay. What you do not spend can be refunded."
       },
       {
        "q": "What items are prohibited?",
@@ -6230,7 +6230,7 @@ window.V6_DATA = {
      whichever template prints them. The two pass lines come from tier.minor (V6_LOGIC.tierLine reads the same field). */
   var MINOR_COPY = {
     'pages#stay.blocks.1.items.2': 'Lockers, food and a lounge area',
-    'pages#cashless.blocks.0.text': 'The festival is cashless. Top up your wristband online or at the Top-Up Points, then tap it at any stand.',
+    'pages#cashless.blocks.0.text': 'The festival is cashless. Wristbands are topped up in person at on-site Top-Up Booths — exchange your Battle Pass reward balance or load credit at any booth, then tap to pay.',
     'pages#vip.blocks.0.text': 'The Golden Circle is the zone right in front of the main stage. The VIP and Ultra VIP platforms are raised decks next to it, with their own restrooms.',
     'pages#vip.blocks.1.rows.4.0': 'VIP restrooms',
     'pages#age.blocks.1.text': 'Some products are not sold to anyone under 18. Some areas are closed to minors.',

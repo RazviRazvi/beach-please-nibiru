@@ -95,7 +95,7 @@ type Copy = {
 const COPY: Record<Fest, Copy> = {
   bp: {
     clips: { a3: ['lasers', 'filter:hue-rotate(-60deg) saturate(1.4)'], a4: ['dj', 'animation:ob-kb 10s ease-in-out infinite alternate'], a5: ['fireworks', ''], a6: ['stage', 'filter:blur(6px) saturate(1.3);transform:scale(1.1)'] },
-    bandLine: 'Hold the top of your phone on the band. Your ticket, your age check and your cashless wallet connect in one second.',
+    bandLine: 'Hold the top of your phone on the band. Your ticket, your age check and your Battle Pass rewards connect in one second.',
     receipt: { title: 'BEACH, PLEASE! 2026', place: 'COSTINEȘTI · WED 8 JUL', adult: [['ȘATRA B.E.N.Z.', '1x'], ['SETS SEEN', '4x'], ['STEPS', '18,420'], ['SHAORMA', '2x'], ['HOURS SLEEP', '0']], minor: [['SETS SEEN', '3x'], ['STEPS', '14,120'], ['SHAORMA', '1x'], ['NEW FRIENDS', '2']] },
     storyLine: 'Every morning, one story of last night: the sets you saw, your photos, your steps. Pick a look, post it in one tap. Watching it earns 150 XP.',
     unlockMap: 'The map works without signal', confetti: ['var(--accent)', '#52EFFF', '#FFA0D1', '#FFD84D', '#F4F7F2'],
@@ -110,7 +110,7 @@ const COPY: Record<Fest, Copy> = {
   },
   nb: {
     clips: { a3: ['club', 'filter:saturate(1.3)'], a4: ['dj', 'animation:ob-kb 10s ease-in-out infinite alternate'], a5: ['crowd', ''], a6: ['lasers', 'filter:blur(6px) saturate(1.3);transform:scale(1.1)'] },
-    bandLine: 'Hold the top of your phone on the band. Your ticket, your age check and your NIBIRU card balance connect in one second.',
+    bandLine: 'Hold the top of your phone on the band. Your ticket, your age check and your Season Pass rewards connect in one second.',
     receipt: { title: 'NIBIRU 2027', place: 'COSTINEȘTI · WED 14 JUL', adult: [['THEO ROSE', '1x'], ['FERRIS WHEEL', '2x'], ['STEPS', '14,960'], ['SHAORMA', '1x'], ['HOURS SLEEP', '0']], minor: [['SETS SEEN', '2x'], ['FERRIS WHEEL', '1x'], ['STEPS', '14,960'], ['NEW FRIENDS', '2']] },
     storyLine: 'Every morning, one story of last night: the concerts you saw, the Ferris Wheel, your photos, your steps. Pick a look, post it in one tap. Watching it earns 150 XP.',
     unlockMap: 'The Promenade map works without signal', confetti: ['var(--accent)', '#C9A7FF', '#FFD3EA', '#FFE27A', '#F4F7F2'],

@@ -1100,6 +1100,38 @@
   font-weight: 600;
   color: var(--text-faint);
 }
+
+/* ───────────── Profile Wallet Card · On-Site Booth Exchange (No In-App Top Up) ───────────── */
+.banda-app .wallet--booth {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.banda-app .wallet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.banda-app .wallet__boothbtn {
+  flex: none;
+  min-width: 0;
+  padding: 0 14px;
+  gap: 6px;
+}
+.banda-app .wallet__boothbtn .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-text);
+}
+.banda-app .wallet__boothnote {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--text-muted);
+}
 /* assets/v11 · Chat Top-Left Profile + Red `!` Report Button + Guardian AI Chat Safety Agent
    Works across all 4 themes: Beach, Please! (dark & light) and NIBIRU (dark & light), plus data-motion="reduced". */
 
